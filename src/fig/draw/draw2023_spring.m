@@ -1,7 +1,7 @@
 %%
 % 2023春
 clear; clc;
-n = 70;
+n = 150;
 
 colors = [
     "#0072BD";
@@ -38,6 +38,25 @@ counter = 1;
 surplus_counter = 0;
 disp('start');
 
+hold on;
+xc = linspace(0, 1, 150);
+yc = sqrt(xc - xc.^2);
+% xl = linspace(1, 0, 100);
+% yl = 0 * ones(100);
+z = 0 * ones(100);
+% plot3(xc, yc, z, 'Color', '#0072DB', 'LineWidth', 0.05);
+% plot3(xl, yl, z, 'Color', '#0072DB', 'LineWidth', 0.05);
+
+f = fill([xc],[yc],[0.0 0.445 0.85]);
+alpha(f, 0.3)
+
+x = linspace(0, 1, 100);
+y = sqrt(x - x.^2);
+z = 2 * sqrt(x);
+plot3(x, y, z, 'Color', '#909090')
+
+hold off;
+
 for i = 1:(n+1)
     % 一周期終わったらcounterをリセット・1だけ多い区間のカウントを増やす
     if counter > span
@@ -46,13 +65,13 @@ for i = 1:(n+1)
             surplus_counter = surplus_counter + 1;
         end
         color_index = color_index + 1;
-        disp('chipi chapa');
+        % disp('chipi chapa');
     end
     % ちょっと多い区間を終える
     if surplus_counter == surp_size
         span = span - 1;
         surplus_counter = -1;
-        disp('-')
+        % disp('-')
     end
 
     scolor = colors(color_index);
@@ -73,7 +92,7 @@ for i = 1:(n+1)
     plot3(x3, y3, z3, 'Color',scolor);
     hold off
 
-    disp([color_index counter]);
+    % disp([color_index counter]);
     counter = counter + 1;
 end
 hold on;
