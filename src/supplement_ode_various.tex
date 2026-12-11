@@ -1,0 +1,79 @@
+\newpage
+\section{変数分離法}
+右辺が$x$の関数と$y$の関数の積に分けられる一階常微分方程式
+\begin{gather}
+  \frac{dy}{dx} = f(x)g(y) \label{eq:supplement-sep}
+\end{gather}
+を変数分離形という。
+$g(y)\neq 0$のとき両辺を$g(y)$で割り、左辺に$y$、右辺に$x$を集めて両辺を積分すればよい。
+\begin{remark}{変数分離法}{separation-of-variables}
+  \begin{gather}
+    \int\frac{dy}{g(y)} = \int f(x)\,dx + C \quad\text{（$C$は任意定数）}
+  \end{gather}
+\end{remark}
+ただし、$g(y_0) = 0$となる$y_0$があれば、定数関数$y = y_0$も
+Eq.~\eqref{eq:supplement-sep}の解である。
+割り算で落とした解なので、一般解に含まれるかどうかを確認しておく。
+
+\begin{practice*}
+  \dm{(1 + x^2)y' = xy}
+\end{practice*}
+\begin{ans*}
+  $y\neq 0$のとき変数を分離して
+  \begin{gather}
+    \int\frac{dy}{y} = \int\frac{x}{1 + x^2}\,dx \\
+    \log|y| = \frac{1}{2}\log(1 + x^2) + C'
+  \end{gather}
+  $C = \pm e^{C'}$とおけば$y = C\sqrt{1 + x^2}$である。
+  $y = 0$も解であり、これは$C = 0$の場合に含まれる。
+  よって、$C$を任意定数として
+  \begin{gather}
+    y = C\sqrt{1 + x^2}
+  \end{gather}
+\end{ans*}
+
+\section{同次形}
+右辺が$y/x$だけの関数で表される一階常微分方程式
+\begin{gather}
+  \frac{dy}{dx} = f\Bigl(\frac{y}{x}\Bigr) \label{eq:supplement-homogeneous}
+\end{gather}
+を同次形という。
+\dm{u = \frac{y}{x}}とおくと$y = ux$であるので
+\begin{gather}
+  \frac{dy}{dx} = u + x\frac{du}{dx}
+\end{gather}
+これをEq.~\eqref{eq:supplement-homogeneous}に代入すると
+\begin{gather}
+  x\frac{du}{dx} = f(u) - u
+\end{gather}
+となり、$u$と$x$についての変数分離形になる。
+\begin{remark}{同次形の解法}{homogeneous-ode}
+  \dm{u = \frac{y}{x}}とおいて
+  \begin{gather}
+    \int\frac{du}{f(u) - u} = \log|x| + C
+  \end{gather}
+  を計算し、最後に$u = y/x$を戻す。
+\end{remark}
+$f(u) - u = 0$となる$u_0$があれば、$y = u_0x$も解である。
+
+\begin{practice*}
+  \dm{y' = \frac{x^2 + y^2}{2xy}}
+\end{practice*}
+\begin{ans*}
+  右辺は\dm{\frac{1 + (y/x)^2}{2(y/x)}}と書けるので同次形である。
+  \dm{u = \frac{y}{x}}とおくと
+  \begin{gather}
+    x\frac{du}{dx} = \frac{1 + u^2}{2u} - u = \frac{1 - u^2}{2u}
+  \end{gather}
+  $u^2\neq 1$のとき変数を分離して
+  \begin{gather}
+    \int\frac{2u}{1 - u^2}\,du = \int\frac{dx}{x} \\
+    -\log|1 - u^2| = \log|x| + C'
+  \end{gather}
+  $C = \pm e^{-C'}$とおけば$x(1 - u^2) = C$である。
+  $u = y/x$を戻して、$C$を任意定数として
+  \begin{gather}
+    x^2 - y^2 = Cx
+  \end{gather}
+  を得る。$u^2 = 1$すなわち$y = \pm x$は$C = 0$の場合に含まれる。
+\end{ans*}

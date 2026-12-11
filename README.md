@@ -1,4 +1,4 @@
-# 青葉山院試ノート（tohoku-civil-graduate-exam）
+# 東北大学土木系院試 tohoku civil graduate exam
 
 ## Overview
 東北大学 土木系 大学院試験の問題と解答を順次作成します。\
@@ -7,7 +7,7 @@
 - 📄[基礎科目 (basic.pdf)](./basic.pdf)
 - 📄[専門科目 (specialized.pdf)](./specialized.pdf)
 - 📄[小論文 (essay.pdf)](./essay.pdf)（解答は作成しません。）
-- 📄[付録 (appendix.pdf)](./appendix.pdf)
+- 📄[補足 (supplement.pdf)](./supplement.pdf)
 - 📂[過去問 (PastExamPapers/)](./PastExamPapers/)
 
 > [!NOTE]
@@ -25,7 +25,8 @@
 ## 収録範囲
 - 基礎科目：2000〜2026年の微分積分と線形代数（2015春は問題が手元にありません）
 - 専門科目：2019〜2023年の一部の問題のみ（解答はありません）
-- 小論文：問題のみ
+- 小論文：2005〜2026年の問題のみ（2000〜2004、2014春、2015春はありません）
+- 補足：解答で使う定理や解法のまとめ
 
 試験問題そのものに誤りがあると考えられる箇所は、問題文を原文のまま載せ、直後の「問題文の修正」で修正内容と理由を示しています。
 
@@ -33,7 +34,7 @@
 `src`フォルダ内のファイルはpdfを作成するためのものなので直接関係ありません。\
 `.gitignore`も直接関係ありません。
 
-- `basic.tex`, `specialized.tex`, `essay.tex`, `appendix.tex`：各pdfの本体
+- `basic.tex`, `specialized.tex`, `essay.tex`, `supplement.tex`：各pdfの本体
 - `src/basic_2023_autumn.tex`など：年度ごとの問題と解答（`科目_年_季節.tex`）
 - `src/fig/`：図。図示の問題の図は`src/fig/draw/*.py`（matplotlib、書式は paperplot）で作成し、`src/fig/basic/*.pdf`を読み込んでいます。
 

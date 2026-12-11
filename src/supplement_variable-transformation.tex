@@ -1,0 +1,64 @@
+\newpage
+\section{重積分の変数変換}
+2重積分で$x = x(u,v),\,y = y(u,v)$と変数変換し、$uv$平面の領域$E$が$xy$平面の領域$D$に1対1に移るとする。
+このとき、微小面積は$dxdy = |J|\,dudv$と変わる。
+\begin{remark}{重積分の変数変換}{change-of-variables}
+  \begin{gather}
+    \iint_{D} f(x,y)\,dxdy = \iint_{E} f\bigl(x(u,v),\,y(u,v)\bigr)\,|J|\,dudv \\
+    J = \frac{\pd(x,y)}{\pd(u,v)} := \det\bmat{
+      \pd x/\pd u & \pd x/\pd v \\
+      \pd y/\pd u & \pd y/\pd v
+    }
+  \end{gather}
+\end{remark}
+$J$をヤコビアン（Jacobian）という。
+$J$は負になることもあるので、積分では絶対値$|J|$をとる。
+3重積分でも同様に、$3\tm 3$の行列式$J = \pd(x,y,z)/\pd(u,v,w)$を用いる。
+
+逆の変換$u = u(x,y),\,v = v(x,y)$の方が書きやすい場合は
+\begin{gather}
+  \frac{\pd(x,y)}{\pd(u,v)} = \biggl(\frac{\pd(u,v)}{\pd(x,y)}\biggr)^{-1}
+\end{gather}
+を使えばよい。
+たとえば1次変換$u = ax + by,\,v = cx + dy$では$\pd(u,v)/\pd(x,y) = ad - bc$であるので、
+\dm{|J| = \frac{1}{|ad - bc|}}である。
+
+よく使う座標変換とそのヤコビアンは次のとおりである。
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lll}
+    \toprule
+    座標系 & 変換 & ヤコビアン \\
+    \midrule
+    極座標 & $x = r\cos\grt,\ y = r\sin\grt$ & $J = r$ \\
+    円柱座標 & $x = r\cos\grt,\ y = r\sin\grt,\ z = z$ & $J = r$ \\
+    球座標 & $x = r\sin\grt\cos\grp,\ y = r\sin\grt\sin\grp,\ z = r\cos\grt$ & $J = r^2\sin\grt$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+積分範囲は、極座標と円柱座標では$r\geq 0,\,0\leq\grt < 2\pi$、
+球座標では$r\geq 0,\,0\leq\grt\leq\pi,\,0\leq\grp < 2\pi$である。
+極座標のヤコビアンは
+\begin{gather}
+  J = \det\bmat{
+    \cos\grt & -r\sin\grt \\
+    \sin\grt & r\cos\grt
+  } = r\cos^2\grt + r\sin^2\grt = r
+\end{gather}
+と計算できる。
+
+\begin{practice*}
+  \dm{I = \int_{-\infty}^{\infty}e^{-x^2}\,dx}を求めよ。
+\end{practice*}
+\begin{ans*}
+  $I > 0$である。$I^2$を2重積分として書き、極座標に変換すると
+  \begin{align}
+    I^2
+    &= \int_{-\infty}^{\infty}e^{-x^2}\,dx\int_{-\infty}^{\infty}e^{-y^2}\,dy
+    = \iint_{\bbR^2}e^{-(x^2 + y^2)}\,dxdy \\
+    &= \int_{0}^{2\pi}\int_{0}^{\infty}e^{-r^2}\,r\,drd\grt \\
+    &= 2\pi\biggl[-\frac{1}{2}e^{-r^2}\biggr]_{0}^{\infty} \\
+    &= \pi
+  \end{align}
+  よって$I = \sqrt{\pi}$である。
+\end{ans*}
