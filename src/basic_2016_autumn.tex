@@ -1,0 +1,219 @@
+\section{2016秋}
+\subsection{微分積分}
+\prob{
+  以下の問いに答えなさい。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+    \item $g(x)=x\sin x$とする。このとき、$g(x)>0$を満たす$x$において$f(x)=\log_{e}g(x)$を微分しなさい。
+    \item $f(x,y) = \exp(x\cos y)$について、\dm{\ppar{f}{x},\,\ppar{f}{y},\,\ppar{^2f}{x\partial y}}を求めなさい。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $f(x) = \log_{e}(x\sin x)$より
+    \begin{align}
+      f'(x)
+      &= \frac{(x\sin x)'}{x\sin x} \\
+      &= \frac{\sin x + x\cos x}{x\sin x} \\
+      &= \frac{1}{x} + \frac{\cos x}{\sin x}
+    \end{align}
+    \item
+    \begin{align}
+      \ppar{f}{x} &= \cos y\exp(x\cos y) \\
+      \ppar{f}{y} &= -x\sin y\exp(x\cos y) \\
+      \begin{split}
+        \ppar{^2f}{x\partial y}
+        &= \ppar{}{x}\bigl(-x\sin y\exp(x\cos y)\bigr) \\
+        &= -\sin y(1 + x\cos y)\exp(x\cos y)
+      \end{split}
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  以下の式を全て満足する2次関数$f(x)$を求めなさい。
+  \begin{gather}
+    \int_{-1}^{1}f(x)\,dx = 1,\quad
+    \int_{-1}^{1}xf(x)\,dx = 0,\quad
+    \int_{-1}^{1}x^2f(x)\,dx = 1.
+  \end{gather}
+}
+\begin{ans*}
+  ${}$
+  $f(x) = ax^2 + bx + c\:(a\neq 0)$とおくと、奇関数の積分が0になることに注意して
+  \begin{gather}
+    \int_{-1}^{1}f(x)\,dx = \frac{2}{3}a + 2c = 1 \\
+    \int_{-1}^{1}xf(x)\,dx = \frac{2}{3}b = 0 \\
+    \int_{-1}^{1}x^2f(x)\,dx = \frac{2}{5}a + \frac{2}{3}c = 1
+  \end{gather}
+  これを解いて
+  \begin{gather}
+    a = \frac{15}{4},\quad b = 0,\quad c = -\frac{3}{4}
+  \end{gather}
+  以上より、求める2次関数は
+  \begin{gather}
+    f(x) = \frac{15}{4}x^2 - \frac{3}{4}
+  \end{gather}
+\end{ans*}
+
+\prob{
+  以下の微分方程式の一般解を求めなさい。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+    \item \dm{\frac{dy}{dx} = (1-y^2)\tan x}
+    \item \dm{\frac{dy}{dx} + 2y\tan x = \sin x}
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $y\neq\pm 1$のとき、変数分離して
+    \begin{gather}
+      \frac{dy}{1-y^2} = \tan x\,dx \\
+      \frac{1}{2}\biggl(\frac{1}{1+y} + \frac{1}{1-y}\biggr)dy = \frac{\sin x}{\cos x}\,dx \\
+      \frac{1}{2}\log\left|\frac{1+y}{1-y}\right| = -\log|\cos x| + c \\
+      \frac{1+y}{1-y} = \frac{C}{\cos^2 x} \\
+      \therefore y = \frac{C - \cos^2 x}{C + \cos^2 x}\quad(\text{$C$は任意定数})
+    \end{gather}
+    また、$y = \pm 1$も解であり、$y = -1$は$C = 0$の場合に含まれる。
+    以上より一般解は上式で、ほかに特異解$y = 1$がある。
+    \item 1階線形微分方程式であり、積分因子は
+    \begin{gather}
+      \exp\biggl(\int 2\tan x\,dx\biggr) = \exp\bigl(-2\log|\cos x|\bigr) = \frac{1}{\cos^2 x}
+    \end{gather}
+    である。両辺に掛けて
+    \begin{gather}
+      \frac{d}{dx}\biggl(\frac{y}{\cos^2 x}\biggr) = \frac{\sin x}{\cos^2 x} \\
+      \frac{y}{\cos^2 x} = \frac{1}{\cos x} + C \\
+      \therefore y = \cos x + C\cos^2 x\quad(\text{$C$は任意定数})
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+\newpage
+\subsection{線形代数}
+\prob{
+  行列$\bC$とその逆$\bC^{-1}$について、次の関係を証明しなさい。
+  \begin{gather}
+    \det\bigl(\bC^{-1}\bigr) = \bigl(\det\bC\bigr)^{-1}
+  \end{gather}
+}
+\begin{ans*}
+  ${}$
+  $\bC\bC^{-1} = \bI$（$\bI$は単位行列）の両辺の行列式をとると、
+  行列式の積の性質$\det(\bA\bB) = \det\bA\det\bB$より
+  \begin{gather}
+    \det\bC\det\bigl(\bC^{-1}\bigr) = \det\bI = 1
+  \end{gather}
+  である。よって$\det\bC\neq 0$であり、
+  \begin{gather}
+    \det\bigl(\bC^{-1}\bigr) = \bigl(\det\bC\bigr)^{-1}
+  \end{gather}
+\end{ans*}
+
+\prob{
+  実数$\gra$に依存する次の行列の階数を求めなさい。
+  \begin{gather}
+    \bA = \bmat{
+      5-\gra & 4 & -2 \\
+      4 & 5-\gra & -2 \\
+      -2 & -2 & 3-2\gra
+    }
+  \end{gather}
+}
+\begin{ans*}
+  ${}$
+  第1行から第2行を引き、さらに第1列を第2列に加えると
+  \begin{align}
+    \det\bA
+    &= \vmat{
+      1-\gra & -(1-\gra) & 0 \\
+      4 & 5-\gra & -2 \\
+      -2 & -2 & 3-2\gra
+    } \\
+    &= (1-\gra)\vmat{
+      1 & 0 & 0 \\
+      4 & 9-\gra & -2 \\
+      -2 & -4 & 3-2\gra
+    } \\
+    &= (1-\gra)\bigl\{(9-\gra)(3-2\gra) - 8\bigr\} \\
+    &= -(\gra - 1)^2(2\gra - 19)
+  \end{align}
+  である。
+  \begin{enumerate}[label=(\roman*)]
+    \item $\gra\neq 1,\,\frac{19}{2}$のとき、$\det\bA\neq 0$より$\rank\bA = 3$。
+    \item $\gra = 1$のとき
+    \begin{gather}
+      \bA = \bmat{
+        4 & 4 & -2 \\
+        4 & 4 & -2 \\
+        -2 & -2 & 1
+      }
+    \end{gather}
+    であり、各行は$(2,\,2,\,-1)$の定数倍であるので$\rank\bA = 1$。
+    \item \dm{\gra = \frac{19}{2}}のとき$\det\bA = 0$であり、
+    \begin{gather}
+      \bA = \bmat{
+        \disp -\frac{9}{2} & 4 & -2 \\
+        4 & \disp -\frac{9}{2} & -2 \\
+        -2 & -2 & -16
+      }
+    \end{gather}
+    の左上の2次の小行列式が\dm{\frac{81}{4} - 16 = \frac{17}{4}\neq 0}であるので$\rank\bA = 2$。
+  \end{enumerate}
+  以上より、
+  \begin{gather}
+    \rank\bA =
+    \begin{dcases*}
+      1 & ($\gra = 1$) \\
+      2 & ($\gra = 19/2$) \\
+      3 & (otherwise)
+    \end{dcases*}
+  \end{gather}
+\end{ans*}
+
+\prob{
+  行列$\bA$の固有値と対応する固有ベクトルを、それぞれ$\grl$と$\bn$で表す。すなわち、
+  \begin{gather}
+    \bA\bn = \grl \bn
+  \end{gather}
+  のとき、以下の問いに答えなさい。
+  \begin{enumerate}[label=(\alph*), ref=(\alph*), itemsep=0pt]
+    \item 次の関係を証明しなさい。
+    \begin{gather}
+      \bA^2\bn = \grl^2\bn
+    \end{gather}
+    \item $N$個のスカラー値$C_1,\,C_2,\,\cdots ,\,C_{N}$を用いて、行列$\bP$が
+    \begin{gather}
+      \bP = C_{1}\bA + C_{2}\bA^2 + \cdots + C_{N}\bA^{N}
+    \end{gather}
+    のように与えられるとき、$\bP$の固有値と固有ベクトルを$\grl$と$\bn$を用いて表しなさい。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\alph*)]
+    \item $\bA\bn = \grl\bn$より
+    \begin{align}
+      \bA^2\bn
+      &= \bA(\bA\bn) \\
+      &= \bA(\grl\bn) \\
+      &= \grl\bA\bn \\
+      &= \grl^2\bn
+    \end{align}
+    \item (a)と同様にして、$\bA^{k}\bn = \grl^{k}\bn$が成り立つとき
+    \begin{gather}
+      \bA^{k+1}\bn = \bA(\grl^{k}\bn) = \grl^{k}\bA\bn = \grl^{k+1}\bn
+    \end{gather}
+    であるので、数学的帰納法より任意の自然数$k$について$\bA^{k}\bn = \grl^{k}\bn$である。
+    よって、
+    \begin{align}
+      \bP\bn
+      &= C_{1}\bA\bn + C_{2}\bA^2\bn + \cdots + C_{N}\bA^{N}\bn \\
+      &= \bigl(C_{1}\grl + C_{2}\grl^2 + \cdots + C_{N}\grl^{N}\bigr)\bn
+    \end{align}
+    であり、$\bn\neq\bzv$であるので、$\bP$の固有値は
+    \dm{C_{1}\grl + C_{2}\grl^2 + \cdots + C_{N}\grl^{N} = \sum_{k=1}^{N}C_{k}\grl^{k}}、
+    対応する固有ベクトルは$\bn$である。
+  \end{enumerate}
+\end{ans*}
+

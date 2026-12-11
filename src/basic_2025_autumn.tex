@@ -1,0 +1,262 @@
+\section{2025秋}
+
+\setcounter{yearcounter}{2025}
+
+\subsection{微分積分}
+\prob{%
+  \dm{x=0,\,n=2025}のとき次の導関数の値を求めよ。
+  \begin{gather}
+    \frac{d^n}{dx^n}\bigl\{(x^2+x)\cos x\bigr\}\quad(n\geq 3)
+  \end{gather}
+  その際、以下に示すライプニッツの公式を用いよ。\\
+  関数\dm{f,g}が開区間\dm{I}で\dm{n}階微分可能ならば、積\dm{fg}も\dm{I}で\dm{n}階微分可能であり、
+  \begin{align}
+    \frac{d^n}{dx^n}(fg)
+    &= (fg)^{(n)} \\
+    &= \sum_{k=0}^{n}\binom{n}{k}f^{(n-k)}g^{(k)} \\
+    &= f^{(n)}g + \binom{n}{1}f^{(n-1)}g' + \binom{n}{2}f^{(n-2)}g'' + \cdots + \binom{n}{n-1}f'g^{(n-1)} + fg^{(n)}
+  \end{align}
+  が成立する。
+}
+\begin{ans*}
+  ${}$
+  $f(x) = x^2 + x,\,g(x) = \cos x$とおくと
+  \begin{gather}
+    f'(x) = 2x + 1,\quad f''(x) = 2,\quad f^{(m)}(x) = 0\quad(m\geq 3) \\
+    g^{(k)}(x) = \cos\Bigl(x + \frac{k\pi}{2}\Bigr)
+  \end{gather}
+  である。
+  ライプニッツの公式において$f^{(n-k)}\neq 0$となるのは$k = n-2,\,n-1,\,n$のみであり、$f(0) = 0$であるので
+  \begin{align}
+    \frac{d^n}{dx^n}\bigl\{(x^2+x)\cos x\bigr\}\bigg|_{x=0}
+    &= \binom{n}{n-2}f''(0)g^{(n-2)}(0) + \binom{n}{n-1}f'(0)g^{(n-1)}(0) + f(0)g^{(n)}(0) \\
+    &= n(n-1)\cos\frac{(n-2)\pi}{2} + n\cos\frac{(n-1)\pi}{2}
+  \end{align}
+  $n = 2025$のとき
+  \begin{gather}
+    \cos\frac{2023\pi}{2} = 0,\quad \cos\frac{2024\pi}{2} = \cos1012\pi = 1
+  \end{gather}
+  であるので、求める値は
+  \begin{gather}
+    2025\cdot2024\cdot0 + 2025\cdot1 = 2025
+  \end{gather}
+\end{ans*}
+
+\prob{%
+  以下の極限を求めよ。
+  \begin{gather}
+    \lim_{n\to\infty}\int_{1}^{n}\frac{\ln(x)}{n\ln(n)}\,dx
+  \end{gather}
+}
+\begin{ans*}
+  ${}$
+  \begin{gather}
+    \int_{1}^{n}\ln x\,dx = \Bigl[x\ln x - x\Bigr]_{1}^{n} = n\ln n - n + 1
+  \end{gather}
+  より
+  \begin{align}
+    \lim_{n\to\infty}\int_{1}^{n}\frac{\ln(x)}{n\ln(n)}\,dx
+    &= \lim_{n\to\infty}\frac{n\ln n - n + 1}{n\ln n} \\
+    &= \lim_{n\to\infty}\biggl(1 - \frac{1}{\ln n} + \frac{1}{n\ln n}\biggr) \\
+    &= 1
+  \end{align}
+\end{ans*}
+
+\prob{%
+  以下の微分方程式を解け。
+  \begin{gather}
+    -3y' + y'' + 2y - e^{2x}\sin x = 0
+  \end{gather}
+}
+\begin{ans*}
+  ${}$
+  与式は
+  \begin{gather}
+    y'' - 3y' + 2y = e^{2x}\sin x
+  \end{gather}
+  である。
+  同次方程式の特性方程式は
+  \begin{gather}
+    \grl^2 - 3\grl + 2 = (\grl - 1)(\grl - 2) = 0
+  \end{gather}
+  より$\grl = 1,\,2$であるので、同次方程式の一般解は
+  \begin{gather}
+    y = C_1e^{x} + C_2e^{2x}
+  \end{gather}
+  また、特解を$y = e^{2x}(A\cos x + B\sin x)$とおくと
+  \begin{align}
+    y' &= e^{2x}\bigl\{(2A + B)\cos x + (2B - A)\sin x\bigr\} \\
+    y'' &= e^{2x}\bigl\{(3A + 4B)\cos x + (3B - 4A)\sin x\bigr\}
+  \end{align}
+  より
+  \begin{gather}
+    y'' - 3y' + 2y = e^{2x}\bigl\{(B - A)\cos x - (A + B)\sin x\bigr\} = e^{2x}\sin x
+  \end{gather}
+  であるので、$B - A = 0,\,-(A + B) = 1$より\dm{A = B = -\frac{1}{2}}である。
+  以上より、求める一般解は
+  \begin{gather}
+    y = C_1e^{x} + C_2e^{2x} - \frac{1}{2}e^{2x}(\sin x + \cos x)\quad(\text{$C_1,\,C_2$は任意定数})
+  \end{gather}
+\end{ans*}
+
+
+\newpage
+\subsection{線形代数}
+\prob{%
+  次に示す連立1次方程式について以下の問に答えよ。
+  ただし、\dm{p}はある実数である。
+  \begin{gather}
+    \begin{dcases*}
+      x + py + 2z = 0 \\
+      x + y - 2z = -1 \\
+      2x + y + pz = -1
+    \end{dcases*}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*)]
+    \item この連立1次方程式がただひとつの解をもつための実数\dm{p}に関する条件を求めよ。
+    \item 実数\dm{p}が(1)で求めた条件を満たすとき、この連立1次方程式の解を\dm{p}を用いて表せ。
+    \item この連立1次方程式の解が存在しないための実数\dm{p}に関する条件を求めよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 係数行列を$\bA$とおくと、ただひとつの解をもつ条件は$\det\bA\neq 0$である。
+    \begin{align}
+      \det\bA
+      &= \vmat{
+        1 & p & 2 \\
+        1 & 1 & -2 \\
+        2 & 1 & p
+      } \\
+      &= (p + 2) - p(p + 4) + 2(1 - 2) \\
+      &= -p(p + 3)
+    \end{align}
+    より、求める条件は$p\neq 0$かつ$p\neq -3$
+    \item 第3式から第2式を引くと$x + (p + 2)z = 0$より
+    \begin{gather}
+      x = -(p + 2)z
+    \end{gather}
+    これを第2式に代入して
+    \begin{gather}
+      y = (p + 4)z - 1
+    \end{gather}
+    これらを第1式に代入すると
+    \begin{gather}
+      -(p + 2)z + p\bigl\{(p + 4)z - 1\bigr\} + 2z = 0 \\
+      p(p + 3)z = p \label{eq:2025a-l-1}
+    \end{gather}
+    $p\neq 0,\,-3$のとき\dm{z = \frac{1}{p + 3}}であるので
+    \begin{gather}
+      x = -\frac{p + 2}{p + 3},\quad y = \frac{1}{p + 3},\quad z = \frac{1}{p + 3}
+    \end{gather}
+    \item 与えられた連立方程式は(2)の$x,\,y$の式とEq.~\eqref{eq:2025a-l-1}を合わせたものと同値である。
+    $p = 0$のときEq.~\eqref{eq:2025a-l-1}は$0 = 0$となり解は無数に存在し、
+    $p = -3$のときEq.~\eqref{eq:2025a-l-1}は$0 = -3$となり解は存在しない。
+    よって、求める条件は$p = -3$
+  \end{enumerate}
+\end{ans*}
+
+\prob{%
+  次に示す4次元実ベクトル空間\dm{\bbR^4}の部分空間\dm{W}について以下の問に答えよ。
+  \begin{gather}
+    W = \Dset{\pmat{x \\ y \\ z \\ w}\relmiddle x - y - z + w = 0,\,x - y + z + w = 0}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 部分空間\dm{W}の正規直交基底をひとつ求めよ。
+    \item 部分空間\dm{W}の直交補空間\dm{W^{\perp}}の正規直交基底をひとつ求めよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 2式の差と和をとると
+    \begin{gather}
+      z = 0,\quad x - y + w = 0
+    \end{gather}
+    であるので
+    \begin{gather}
+      W = \Dset{s\pmat{1 \\ 1 \\ 0 \\ 0} + t\pmat{-1 \\ 0 \\ 0 \\ 1}\relmiddle s,\,t\in\bbR}
+    \end{gather}
+    と表せる。
+    \dm{\bv_1 = \{1,\,1,\,0,\,0\}^{\top},\,\bv_2 = \{-1,\,0,\,0,\,1\}^{\top}}としてグラム・シュミットの直交化を行うと
+    \begin{gather}
+      \bu_1 = \frac{\bv_1}{\|\bv_1\|} = \frac{1}{\sqrt{2}}\pmat{1 \\ 1 \\ 0 \\ 0} \\
+      \bv_2 - \ip{\bv_2,\bu_1}\bu_1 = \pmat{-1 \\ 0 \\ 0 \\ 1} + \frac{1}{2}\pmat{1 \\ 1 \\ 0 \\ 0} = \frac{1}{2}\pmat{-1 \\ 1 \\ 0 \\ 2},\quad
+      \bu_2 = \frac{1}{\sqrt{6}}\pmat{-1 \\ 1 \\ 0 \\ 2}
+    \end{gather}
+    よって、$W$の正規直交基底のひとつは$\{\bu_1,\,\bu_2\}$である。
+    \item $W$は2つの法線ベクトル$\{1,\,-1,\,-1,\,1\}^{\top},\,\{1,\,-1,\,1,\,1\}^{\top}$の両方に直交するベクトルの集合であるので、
+    $W^{\perp}$はこの2つのベクトルが張る部分空間である。
+    この2つのベクトルの和と差から
+    \begin{gather}
+      W^{\perp} = \Dset{s\pmat{1 \\ -1 \\ 0 \\ 1} + t\pmat{0 \\ 0 \\ 1 \\ 0}\relmiddle s,\,t\in\bbR}
+    \end{gather}
+    であり、この2つのベクトルは互いに直交するので、正規化して$W^{\perp}$の正規直交基底のひとつは
+    \begin{gather}
+      \Bigl\{\frac{1}{\sqrt{3}}\pmat{1 \\ -1 \\ 0 \\ 1},\,\pmat{0 \\ 0 \\ 1 \\ 0}\Bigr\}
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+\prob{%
+  次に示す行列\dm{\bA}について以下の問に答えよ。
+  \begin{gather}
+    \bA = \pmat{
+      0 & 0 & 1 \\
+      1 & 0 & -3 \\
+      0 & 1 & 3
+    }
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 行列\dm{\bA}のすべての固有値を求めよ。
+    \item 行列\dm{\bA}の各固有値に対する固有ベクトルおよび固有空間の次元を求めよ。
+    \item 行列\dm{\bA}が対角化可能であるか否かを示せ。
+    その根拠も示すこと。
+    対角化可能である場合は対角化せよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 固有方程式$\det(\grl\bE - \bA) = 0$より
+    \begin{align}
+      \det(\grl\bE - \bA)
+      &= \vmat{
+        \grl & 0 & -1 \\
+        -1 & \grl & 3 \\
+        0 & -1 & \grl - 3
+      } \\
+      &= \grl\bigl\{\grl(\grl - 3) + 3\bigr\} - 1 \\
+      &= \grl^3 - 3\grl^2 + 3\grl - 1 \\
+      &= (\grl - 1)^3 = 0
+    \end{align}
+    \begin{gather}
+      \therefore \grl = 1\quad(\text{3重解})
+    \end{gather}
+    \item $\grl = 1$のとき、固有ベクトル$\bu = \{x,\,y,\,z\}^{\top}$は
+    \begin{gather}
+      (\bA - \bE)\bu = \pmat{
+        -1 & 0 & 1 \\
+        1 & -1 & -3 \\
+        0 & 1 & 2
+      }\bu = \bzv \\
+      \pmat{
+        -1 & 0 & 1 \\
+        1 & -1 & -3 \\
+        0 & 1 & 2
+      }
+      \lra \pmat{
+        1 & 0 & -1 \\
+        0 & 1 & 2 \\
+        0 & 0 & 0
+      } \\
+      \bu = t\pmat{1 \\ -2 \\ 1}\quad(t\in\bbR\backslash\{0\})
+    \end{gather}
+    よって、$\rank(\bA - \bE) = 2$より固有空間の次元は$3 - 2 = 1$である。
+    \item $\bA$が対角化可能であるためには1次独立な固有ベクトルが3つ必要であるが、
+    (2)より固有値$\grl = 1$の固有空間の次元は1であり、重複度3と一致しない。
+    よって、$\bA$は対角化可能でない。
+  \end{enumerate}
+\end{ans*}
+

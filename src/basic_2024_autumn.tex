@@ -1,0 +1,321 @@
+\section{2024秋}
+
+\setcounter{yearcounter}{2024}
+
+\subsection{微分積分}
+\prob{%
+  次の関数の導関数を求めよ。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+    \item \dm{(\sin x)^{\cos x}}
+    \item \dm{e^{\arctan x}\quad\text{ここで}\quad\arctan x = \tan^{-1}x}
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $y = (\sin x)^{\cos x}$とおき、$\sin x>0$で両辺の対数をとって微分すると
+    \begin{gather}
+      \log y = \cos x\log(\sin x) \\
+      \frac{y'}{y} = -\sin x\log(\sin x) + \cos x\cdot\frac{\cos x}{\sin x}
+    \end{gather}
+    よって、
+    \begin{gather}
+      y' = (\sin x)^{\cos x}\biggl(\frac{\cos^2 x}{\sin x} - \sin x\log(\sin x)\biggr)
+    \end{gather}
+    \item \dm{(\arctan x)' = \frac{1}{1+x^2}}より
+    \begin{gather}
+      \frac{d}{dx}e^{\arctan x} = \frac{e^{\arctan x}}{1+x^2}
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+\prob{%
+  次の定積分の値を求めよ。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+    \item \dm{\int_{0}^{a/2}\frac{dx}{\sqrt{a^2 - x^2}}\quad(a>0)}
+    \item \dm{\int_{1}^{2}xe^{x^2}\,dx}
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $x = a\sin\grt$とおくと、$dx = a\cos\grt\,d\grt$であり、$x: 0\to a/2$のとき$\grt: 0\to\pi/6$であるので
+    \begin{align}
+      \int_{0}^{a/2}\frac{dx}{\sqrt{a^2 - x^2}}
+      &= \int_{0}^{\pi/6}\frac{a\cos\grt}{a\cos\grt}\,d\grt \\
+      &= \frac{\pi}{6}
+    \end{align}
+    \item
+    \begin{align}
+      \int_{1}^{2}xe^{x^2}\,dx
+      &= \frac{1}{2}\int_{1}^{4}e^{t}\,dt\quad(t = x^2) \\
+      &= \frac{1}{2}\bigl(e^4 - e\bigr)
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+
+\prob{%
+  曲線$C$を$r = f(\grt),\,(\gra\leq\grt\leq\beta)$と極座標表示する。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+    \item $C$の長さが以下の式で与えられることを示せ。
+    \begin{gather}
+      l(C) = \int_{\gra}^{\beta}\sqrt{\{f(\grt)\}^2 + \{f'(\grt)\}^2}\,d\grt
+    \end{gather}
+    \item $l(C)$を用いて次の曲線の長さを求めよ。
+    \begin{gather}
+      r = e^{-a\grt}\quad\text{ここで}\quad 0\leq\grt<\infty\quad\text{と}\quad a>0
+    \end{gather}
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 曲線$C$は$\grt$を媒介変数として
+    \begin{gather}
+      x = f(\grt)\cos\grt,\quad y = f(\grt)\sin\grt
+    \end{gather}
+    と表せて、
+    \begin{align}
+      \frac{dx}{d\grt} &= f'(\grt)\cos\grt - f(\grt)\sin\grt \\
+      \frac{dy}{d\grt} &= f'(\grt)\sin\grt + f(\grt)\cos\grt
+    \end{align}
+    である。よって
+    \begin{gather}
+      \biggl(\frac{dx}{d\grt}\biggr)^2 + \biggl(\frac{dy}{d\grt}\biggr)^2 = \{f(\grt)\}^2 + \{f'(\grt)\}^2
+    \end{gather}
+    であり、媒介変数表示された曲線の長さの公式より
+    \begin{align}
+      l(C)
+      &= \int_{\gra}^{\beta}\sqrt{\biggl(\frac{dx}{d\grt}\biggr)^2 + \biggl(\frac{dy}{d\grt}\biggr)^2}\,d\grt \\
+      &= \int_{\gra}^{\beta}\sqrt{\{f(\grt)\}^2 + \{f'(\grt)\}^2}\,d\grt
+    \end{align}
+    \item $f(\grt) = e^{-a\grt}$より$f'(\grt) = -ae^{-a\grt}$であるので
+    \begin{align}
+      l(C)
+      &= \lim_{R\to\infty}\int_{0}^{R}\sqrt{e^{-2a\grt} + a^2e^{-2a\grt}}\,d\grt \\
+      &= \sqrt{1+a^2}\lim_{R\to\infty}\left[-\frac{1}{a}e^{-a\grt}\right]_{0}^{R} \\
+      &= \frac{\sqrt{1+a^2}}{a}
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+
+\newpage
+\subsection{線形代数}
+\prob{%
+  次に示す3次元ベクトル$\ba_{1},\,\ba_{2},\,\ba_{3}$、および$\bp$を考える。以下の問いに答えよ。
+  \begin{gather}
+    \ba_{1} = \pmat{2 \\ 1 \\ -2},\quad
+    \ba_{2} = \pmat{0 \\ 1 \\ -3},\quad
+    \ba_{3} = \pmat{1 \\ 2 \\ -2},\quad
+    \bp = \pmat{2 \\ 1 \\ 1}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item ベクトルの集合$\{\ba_{1},\,\ba_{2},\,\ba_{3}\}$は3次元実ベクトル空間$\bbR^3$の基底であることを示せ。
+    \item 基底$\{\ba_{1},\,\ba_{2},\,\ba_{3}\}$によって定められる座標系におけるベクトル$\bp$の座標を求めよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item
+    \begin{align}
+      \det[\ba_{1},\,\ba_{2},\,\ba_{3}]
+      &= \vmat{
+        2 & 0 & 1 \\
+        1 & 1 & 2 \\
+        -2 & -3 & -2
+      } \\
+      &= 2(-2 + 6) + (-3 + 2) \\
+      &= 7 \neq 0
+    \end{align}
+    より、$\ba_{1},\,\ba_{2},\,\ba_{3}$は1次独立である。
+    $\bbR^3$の次元は3であるので、1次独立な3つのベクトル$\{\ba_{1},\,\ba_{2},\,\ba_{3}\}$は$\bbR^3$の基底である。
+    \item $\bp = x_1\ba_{1} + x_2\ba_{2} + x_3\ba_{3}$とおき、拡大係数行列を行基本変形すると
+    \begin{align}
+      \left(\begin{array}{ccc|c}
+        2 & 0 & 1 & 2 \\
+        1 & 1 & 2 & 1 \\
+        -2 & -3 & -2 & 1
+      \end{array}\right)
+      &\lra \left(\begin{array}{ccc|c}
+        1 & 1 & 2 & 1 \\
+        0 & -2 & -3 & 0 \\
+        0 & -1 & 2 & 3
+      \end{array}\right) \\
+      &\lra \left(\begin{array}{ccc|c}
+        1 & 1 & 2 & 1 \\
+        0 & 1 & -2 & -3 \\
+        0 & 0 & -7 & -6
+      \end{array}\right) \\
+      &\lra \left(\begin{array}{ccc|c}
+        1 & 0 & 0 & 4/7 \\
+        0 & 1 & 0 & -9/7 \\
+        0 & 0 & 1 & 6/7
+      \end{array}\right)
+    \end{align}
+    より、求める座標は
+    \begin{gather}
+      (x_1,\,x_2,\,x_3) = \biggl(\frac{4}{7},\,-\frac{9}{7},\,\frac{6}{7}\biggr)
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+\prob{%
+  次に示す連立1次方程式の解空間の次元および基底を求めよ。
+  \begin{gather}
+    \begin{dcases*}
+      x_1 + 7x_3 - x_4 + 2x_5 = 0 \\
+      x_1 + 3x_2 - 2x_3 + 5x_4 - x_5 = 0 \\
+      2x_1 + 3x_2 + 5x_3 + 4x_4 + x_5 = 0 \\
+      x_1 + 2x_2 + x_3 + 3x_4 = 0
+    \end{dcases*}
+  \end{gather}
+}
+\begin{ans*}
+  ${}$
+  係数行列を行基本変形すると
+  \begin{align}
+    \pmat{
+      1 & 0 & 7 & -1 & 2 \\
+      1 & 3 & -2 & 5 & -1 \\
+      2 & 3 & 5 & 4 & 1 \\
+      1 & 2 & 1 & 3 & 0
+    }
+    &\lra \pmat{
+      1 & 0 & 7 & -1 & 2 \\
+      0 & 3 & -9 & 6 & -3 \\
+      0 & 3 & -9 & 6 & -3 \\
+      0 & 2 & -6 & 4 & -2
+    } \\
+    &\lra \pmat{
+      1 & 0 & 7 & -1 & 2 \\
+      0 & 1 & -3 & 2 & -1 \\
+      0 & 0 & 0 & 0 & 0 \\
+      0 & 0 & 0 & 0 & 0
+    }
+  \end{align}
+  より、係数行列の階数は2であり、解空間の次元は$5 - 2 = 3$である。
+  $x_3 = s,\,x_4 = t,\,x_5 = u\:(s,t,u\in\bbR)$とおくと
+  \begin{gather}
+    x_1 = -7s + t - 2u,\quad x_2 = 3s - 2t + u
+  \end{gather}
+  であるので、解は
+  \begin{gather}
+    \pmat{x_1 \\ x_2 \\ x_3 \\ x_4 \\ x_5}
+    = s\pmat{-7 \\ 3 \\ 1 \\ 0 \\ 0}
+    + t\pmat{1 \\ -2 \\ 0 \\ 1 \\ 0}
+    + u\pmat{-2 \\ 1 \\ 0 \\ 0 \\ 1}
+  \end{gather}
+  と表せる。よって、解空間の次元は3であり、基底として
+  \begin{gather}
+    \Dset{
+      \pmat{-7 \\ 3 \\ 1 \\ 0 \\ 0},\,
+      \pmat{1 \\ -2 \\ 0 \\ 1 \\ 0},\,
+      \pmat{-2 \\ 1 \\ 0 \\ 0 \\ 1}
+    }
+  \end{gather}
+  がとれる。
+\end{ans*}
+
+\prob{%
+  次に示す行列$\bA$について以下の問いに答えよ。
+  \begin{gather}
+    \bA = \pmat{
+      -1 & 4 \\
+      -6 & 9
+    }
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item 行列$\bA$のすべての固有値を求めよ。
+    \item 行列$\bA$の各固有値に対する固有ベクトルを求めよ。
+    \item $\bP^{-1}\bA\bP$により行列$\bA$を対角化するような行列$\bP$を求めよ。
+    \item 次の連立微分方程式を考える。
+    \begin{gather}
+      \dot{\by} = \bA\by\quad\text{ここで、}\quad
+      \by = \pmat{y_{1} \\ y_{2}},\,\dot{\by} = \pmat{\dot{y}_{1} \\ \dot{y}_{2}}
+    \end{gather}
+    $y_{1}$および$y_{2}$は変数$t$の関数である。
+    $\dot{y}_{1},\,\dot{y}_{2}$はそれぞれ$y_{1},\,y_{2}$の$t$に関する1階導関数を表す。
+    $z_{1}$および$z_{2}$を$t$の関数とし、\dm{\bz = \pmat{z_{1} \\ z_{2}}}とする。
+    $\by = \bP\bz$とおくことにより、上に示した連立微分方程式を解け。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 固有方程式$\det(\bA - \grl\bE) = 0$より
+    \begin{align}
+      \det(\bA - \grl\bE)
+      &= (-1 - \grl)(9 - \grl) + 24 \\
+      &= \grl^2 - 8\grl + 15 \\
+      &= (\grl - 3)(\grl - 5) = 0
+    \end{align}
+    \begin{gather}
+      \therefore \grl = 3,\,5
+    \end{gather}
+    \item
+    \begin{enumerate}[label=(\roman*)]
+      \item $\grl = 3$のとき、固有ベクトル$\bu_{1}$は
+      \begin{gather}
+        \pmat{
+          -4 & 4 \\
+          -6 & 6
+        }\bu_{1} = \bzv \\
+        \bu_{1} = s\pmat{1 \\ 1}\quad(s\in\bbR\backslash\{0\})
+      \end{gather}
+      \item $\grl = 5$のとき、固有ベクトル$\bu_{2}$は
+      \begin{gather}
+        \pmat{
+          -6 & 4 \\
+          -6 & 4
+        }\bu_{2} = \bzv \\
+        \bu_{2} = s\pmat{2 \\ 3}\quad(s\in\bbR\backslash\{0\})
+      \end{gather}
+    \end{enumerate}
+    \item 固有ベクトルを並べて
+    \begin{gather}
+      \bP = \pmat{
+        1 & 2 \\
+        1 & 3
+      }
+    \end{gather}
+    とすると、
+    \begin{gather}
+      \bP^{-1}\bA\bP
+      = \pmat{
+        3 & -2 \\
+        -1 & 1
+      }\pmat{
+        -1 & 4 \\
+        -6 & 9
+      }\pmat{
+        1 & 2 \\
+        1 & 3
+      }
+      = \pmat{
+        3 & 0 \\
+        0 & 5
+      }
+    \end{gather}
+    と対角化できる。
+    \item $\by = \bP\bz$を代入すると、$\bP$は定数行列であるので
+    \begin{gather}
+      \bP\dot{\bz} = \bA\bP\bz \\
+      \dot{\bz} = \bP^{-1}\bA\bP\bz = \pmat{
+        3 & 0 \\
+        0 & 5
+      }\bz
+    \end{gather}
+    すなわち$\dot{z}_{1} = 3z_{1},\,\dot{z}_{2} = 5z_{2}$であり、任意定数$C_1,\,C_2$を用いて
+    \begin{gather}
+      z_{1} = C_1e^{3t},\quad z_{2} = C_2e^{5t}
+    \end{gather}
+    である。よって、
+    \begin{gather}
+      \by = \bP\bz = \pmat{
+        C_1e^{3t} + 2C_2e^{5t} \\
+        C_1e^{3t} + 3C_2e^{5t}
+      }
+    \end{gather}
+  \end{enumerate}
+\end{ans*}

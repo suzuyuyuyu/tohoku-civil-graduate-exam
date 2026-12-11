@@ -172,6 +172,8 @@
 \newtheorem*{supple*}{Supplement}
 \newtheorem*{append*}{Appendix}
 \newtheorem*{practice*}{例題}
+% 試験問題そのものの誤りと、解答で採用した修正
+\newtheorem*{correction*}{問題文の修正}
 
 % -------------------------------------------------------%
 
@@ -204,11 +206,40 @@
 \newcommand{\pd}{\partial}
 
 % -------------------------------------------------------%
+% 問題文の枠（~/template/latex-template/common/preamble.tex の Question 環境を元にした）
+\definecolor{myb}{RGB}{45,111,177}
+\makeatletter
+\newtcolorbox{probbox}[1]{enhanced,
+  breakable,
+  colback=white,
+  colframe=myb!80!black,
+  attach boxed title to top left={yshift*=-\tcboxedtitleheight},
+  fonttitle=\bfseries,
+  title={#1},
+  boxed title size=title,
+  boxed title style={%
+    sharp corners,
+    rounded corners=northwest,
+    colback=tcbcolframe,
+    boxrule=0pt,
+  },
+  underlay boxed title={%
+    \path[fill=tcbcolframe] (title.south west)--(title.south east)
+    to[out=0, in=180] ([xshift=5mm]title.east)--
+    (title.center-|frame.east)
+    [rounded corners=\kvtcb@arc] |-
+    (frame.north) -| cycle;
+  },
+}
+\makeatother
+
 % 問題(problem)
 % セクションやサブセクションのあと以外は改ページする
+% 番号は subsubsection のカウンタで振り、見出しは枠のタイトルに出す
 \newcommand{\prob}[1]{%
   \clearpageornot
-  \subsubsection{}\begin{leftbar}#1\end{leftbar}%
+  \refstepcounter{subsubsection}%
+  \begin{probbox}{\thesubsubsection}#1\end{probbox}%
   \setcounter{cpornot}{0}
 }
 % 小論文
@@ -243,3 +274,6 @@
 
 % 内積
 \newcommand{\ip}[1]{\langle#1\rangle}
+
+% 人名
+\newcommand{\lhopital}{L'H\^{o}pital}

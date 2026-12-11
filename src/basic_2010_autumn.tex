@@ -1,0 +1,283 @@
+\section{2010秋}
+\subsection{微分積分}
+\prob{
+  次の関数の導関数を求めなさい。
+  ただし、逆三角関数は主値を考慮するものとする。
+  \begin{gather}
+    \frac{1}{2}\Bigl( x\sqrt{1-x^2} + \sin^{-1}x \Bigr)
+  \end{gather}
+}
+\begin{ans*}
+  \begin{align}
+    \frac{d}{dx}\frac{1}{2}\Bigl( x\sqrt{1-x^2} + \sin^{-1}x \Bigr)
+    &= \frac{1}{2}\biggl( \sqrt{1-x^2} - \frac{x^2}{\sqrt{1-x^2}} + \frac{1}{\sqrt{1-x^2}} \biggr) \\
+    &= \frac{1}{2}\cdot\frac{(1-x^2) - x^2 + 1}{\sqrt{1-x^2}} \\
+    &= \frac{1-x^2}{\sqrt{1-x^2}} \\
+    &= \sqrt{1-x^2}
+  \end{align}
+\end{ans*}
+
+\prob{
+  次の極限値を求めなさい。
+  \begin{gather}
+    \lim_{x\to 0} \frac{1}{x} \biggl( \frac{1}{x} - \frac{1}{\sin x} \biggr)
+  \end{gather}
+}
+\begin{ans*}
+  \dm{\sin x = x - \frac{x^3}{6} + O(x^5)}を用いて
+  \begin{align}
+    \lim_{x\to 0} \frac{1}{x} \biggl( \frac{1}{x} - \frac{1}{\sin x} \biggr)
+    &= \lim_{x\to 0} \frac{\sin x - x}{x^2\sin x} \\
+    &= \lim_{x\to 0} \frac{-\cfrac{x^3}{6} + O(x^5)}{x^3 + O(x^5)} \\
+    &= \lim_{x\to 0} \frac{-\cfrac{1}{6} + O(x^2)}{1 + O(x^2)} \\
+    &= -\frac{1}{6}
+  \end{align}
+\end{ans*}
+
+\prob{
+  次の定積分を求めなさい。
+  \begin{gather}
+    \int_{0}^{\infty} \frac{dx}{e^x + e^{-x}}
+  \end{gather}
+}
+\begin{ans*}
+  \begin{align}
+    \int_{0}^{\infty} \frac{dx}{e^x + e^{-x}}
+    &= \int_{0}^{\infty} \frac{e^x}{e^{2x} + 1}\,dx \\
+    &= \int_{1}^{\infty} \frac{dt}{t^2 + 1} \quad(t=e^x) \\
+    &= \Bigl[ \tan^{-1}t \Bigr]_{1}^{\infty} \\
+    &= \frac{\pi}{2} - \frac{\pi}{4} \\
+    &= \frac{\pi}{4}
+  \end{align}
+\end{ans*}
+
+\prob{
+  次の微分方程式を解きなさい。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+    \item $\disp \frac{dy}{dx} = \frac{x^2 + y^2}{2xy}$
+    \item $\disp \frac{dy}{dx} - \frac{y}{x} = \frac{1}{x^2}$
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 同次形より$y = ux$とおく。\dm{\frac{dy}{dx} = \frac{du}{dx}x + u}を用いて
+    \begin{gather}
+      x\frac{du}{dx} + u = \frac{1 + u^2}{2u} \\
+      x\frac{du}{dx} = \frac{1 - u^2}{2u} \\
+      \frac{2u}{1 - u^2}\,du = \frac{dx}{x} \\
+      -\log|1 - u^2| = \log|x| + C
+    \end{gather}
+    よって、$C$を改めて任意定数として$x(1-u^2) = C$であり、$u = y/x$を戻して
+    \begin{gather}
+      x^2 - y^2 = Cx \quad(\text{$C$は任意定数})
+    \end{gather}
+    \item 一階線形微分方程式であるので、積分因子
+    \dm{\exp\biggl( -\int\frac{dx}{x} \biggr) = \frac{1}{x}}を両辺にかけて
+    \begin{gather}
+      \frac{d}{dx}\biggl( \frac{y}{x} \biggr) = \frac{1}{x^3} \\
+      \frac{y}{x} = -\frac{1}{2x^2} + C
+    \end{gather}
+    よって、求める解は
+    \begin{gather}
+      y = Cx - \frac{1}{2x} \quad(\text{$C$は任意定数})
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+
+\newpage
+\subsection{線形代数}
+\prob{
+  行列$\disp \bA = \begin{bmatrix}
+    1 & -2 & 0 \\
+    0 & 3 & -3 \\
+    0 & -1 & 1
+  \end{bmatrix}$
+  の固有値と固有ベクトルを求めよ。
+}
+\begin{ans*}
+  固有方程式$\det(\bA - \grl\bE) = 0$より
+  \begin{align}
+    \det(\bA - \grl\bE)
+    &= (1-\grl)\bigl\{(3-\grl)(1-\grl) - 3\bigr\} \\
+    &= (1-\grl)(\grl^2 - 4\grl) \\
+    &= -\grl(\grl - 1)(\grl - 4) = 0
+  \end{align}
+  より固有値は$\grl = 0,\,1,\,4$である。
+  固有ベクトルを$\bu = \{x,\,y,\,z\}^{\top}$とする。
+  \begin{enumerate}[label=(\roman*)]
+    \item $\grl = 0$のとき
+    \begin{gather}
+      \bmat{
+        1 & -2 & 0 \\
+        0 & 3 & -3 \\
+        0 & -1 & 1
+      }\bu = \bzv \\
+      \begin{dcases*}
+        x - 2y = 0 \\
+        y - z = 0
+      \end{dcases*} \\
+      \bu = t\Bmat{
+        2 \\ 1 \\ 1
+      }\quad(t\in\bbR\backslash\{0\})
+    \end{gather}
+    \item $\grl = 1$のとき
+    \begin{gather}
+      \bmat{
+        0 & -2 & 0 \\
+        0 & 2 & -3 \\
+        0 & -1 & 0
+      }\bu = \bzv \\
+      y = z = 0 \\
+      \bu = t\Bmat{
+        1 \\ 0 \\ 0
+      }\quad(t\in\bbR\backslash\{0\})
+    \end{gather}
+    \item $\grl = 4$のとき
+    \begin{gather}
+      \bmat{
+        -3 & -2 & 0 \\
+        0 & -1 & -3 \\
+        0 & -1 & -3
+      }\bu = \bzv \\
+      \begin{dcases*}
+        3x + 2y = 0 \\
+        y + 3z = 0
+      \end{dcases*} \\
+      \bu = t\Bmat{
+        2 \\ -3 \\ 1
+      }\quad(t\in\bbR\backslash\{0\})
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+
+\prob{
+  次の2次曲線の方程式について、以下の問いに答えなさい。
+  \begin{gather}
+    x^2 - 4xy - 2y^2 + 12 = 0
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item この方程式を2次形式で表しなさい。
+    \item 標準形を求めなさい。
+    \item この方程式が示す曲線を描きなさい。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\bx = \{x,\,y\}^{\top}$とおくと
+    \begin{gather}
+      \bx^{\top}\bA\bx + 12 = 0,\quad
+      \bA = \bmat{
+        1 & -2 \\
+        -2 & -2
+      }
+    \end{gather}
+    と表せる。
+    \item 固有方程式$\det(\bA - \grl\bE) = 0$より
+    \begin{gather}
+      (1-\grl)(-2-\grl) - 4 = \grl^2 + \grl - 6 = (\grl + 3)(\grl - 2) = 0 \\
+      \grl = -3,\,2
+    \end{gather}
+    それぞれの正規化された固有ベクトルは
+    \begin{gather}
+      \grl = -3\colon\ \bu_{1} = \frac{1}{\sqrt{5}}\Bmat{
+        1 \\ 2
+      },\quad
+      \grl = 2\colon\ \bu_{2} = \frac{1}{\sqrt{5}}\Bmat{
+        -2 \\ 1
+      }
+    \end{gather}
+    である。
+    回転行列$\bP := [\bu_{1},\,\bu_{2}]$を用いて$\bx = \bP\bX,\,\bX = \{X,\,Y\}^{\top}$とおくと、
+    $\bP^{\top}\bA\bP = \mathrm{diag}(-3,\,2)$より
+    \begin{gather}
+      -3X^2 + 2Y^2 + 12 = 0
+    \end{gather}
+    ゆえに、求める標準形は
+    \begin{gather}
+      \frac{X^2}{4} - \frac{Y^2}{6} = 1
+    \end{gather}
+    \item (2)より、この曲線は$X$軸（方向\dm{\bu_{1}}）上に頂点\dm{X = \pm 2}をもち、
+    漸近線が\dm{Y = \pm\frac{\sqrt{6}}{2}X}の双曲線である。
+    $xy$座標では頂点は\dm{\pm\biggl(\frac{2}{\sqrt{5}},\,\frac{4}{\sqrt{5}}\biggr)}、
+    漸近線は$x^2 - 4xy - 2y^2 = 0$すなわち\dm{x = (2\pm\sqrt{6})y}である。
+    曲線は下図（破線は$X,\,Y$軸、点線は漸近線）。
+    \begin{figure}[H]\centering
+      \includegraphics[width=.5\linewidth]{./src/fig/basic/basic_2010_autumn_hyperbola.pdf}
+    \end{figure}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  2次正方行列$\bA = \begin{bmatrix}
+    a & c \\
+    b & d
+  \end{bmatrix}$
+  について、次の問いに答えなさい。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item 次の式の値を求めなさい。
+    \begin{gather}
+      \bA^2 - (a + d)\bA + (ad - bc)\bE
+    \end{gather}
+    ここで、$\disp \bE = \begin{bmatrix}
+      1 & 0 \\
+      0 & 1
+    \end{bmatrix}$とする。
+    \item $\bA^2 = \bA$を満足する2次正方行列$\bA$を求めなさい。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item
+    \begin{align}
+      &\bA^2 - (a + d)\bA + (ad - bc)\bE \notag \\
+      &= \bmat{
+        a^2 + bc & ac + cd \\
+        ab + bd & bc + d^2
+      }
+      - \bmat{
+        a^2 + ad & ac + cd \\
+        ab + bd & ad + d^2
+      }
+      + \bmat{
+        ad - bc & 0 \\
+        0 & ad - bc
+      } \\
+      &= \bmat{
+        0 & 0 \\
+        0 & 0
+      }
+    \end{align}
+    \item (1)の結果に$\bA^2 = \bA$を代入して
+    \begin{gather}
+      (1 - a - d)\bA = -(ad - bc)\bE
+    \end{gather}
+    \begin{enumerate}[label=(\roman*)]
+      \item $a + d \neq 1$のとき、$\bA = k\bE\,(k\in\bbR)$と表せる。
+      $\bA^2 = \bA$より$k^2 = k$すなわち$k = 0,\,1$であり、
+      このとき$a + d = 0,\,2$でたしかに$a + d \neq 1$を満たす。
+      よって$\bA = \bm{O},\,\bE$である。
+      \item $a + d = 1$のとき、$ad - bc = 0$である。
+      逆に$a + d = 1,\,ad - bc = 0$ならば(1)より$\bA^2 = \bA$が成り立つ。
+    \end{enumerate}
+    以上より、求める行列$\bA$は
+    \begin{gather}
+      \bA = \bmat{
+        0 & 0 \\
+        0 & 0
+      },\quad
+      \bA = \bmat{
+        1 & 0 \\
+        0 & 1
+      },\quad
+      \bA = \bmat{
+        a & c \\
+        b & 1 - a
+      }\ \bigl(a(1 - a) = bc\bigr)
+    \end{gather}
+  \end{enumerate}
+\end{ans*}

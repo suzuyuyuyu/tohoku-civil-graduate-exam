@@ -1,0 +1,259 @@
+\section{2014秋}
+\subsection{微分積分}
+
+\prob{
+  次の極限を求めよ。
+  \begin{gather}
+    \lim_{x\to 0} \frac{\sqrt{4+x} - 2}{x}
+  \end{gather}
+}
+\begin{ans*}
+  分子を有理化して
+  \begin{align}
+    \lim_{x\to 0} \frac{\sqrt{4+x} - 2}{x}
+    &= \lim_{x\to 0} \frac{(4 + x) - 4}{x\bigl(\sqrt{4+x} + 2\bigr)} \\
+    &= \lim_{x\to 0} \frac{1}{\sqrt{4+x} + 2} \\
+    &= \frac{1}{4}
+  \end{align}
+\end{ans*}
+
+\prob{
+  $e^{xy}+y\ln x = \cos 2x$のとき、\dm{\frac{dy}{dx}}を求めよ。
+  ただし、$\ln$は自然対数を表し、$e$はその底である。
+}
+\begin{ans*}
+  両辺を$x$で微分して
+  \begin{gather}
+    e^{xy}\biggl(y + x\frac{dy}{dx}\biggr) + \frac{dy}{dx}\ln x + \frac{y}{x} = -2\sin 2x \\
+    \frac{dy}{dx} = -\frac{\disp 2\sin 2x + ye^{xy} + \frac{y}{x}}{xe^{xy} + \ln x}
+  \end{gather}
+\end{ans*}
+
+\prob{
+  次の不定積分と定積分を求めよ。
+  \begin{enumerate}[label=(\alph*), ref=(\alph*), itemsep=5pt]
+    \item $\disp \int (x+2)\sin(x^2+4x-6)\,dx$
+    \item $\disp \int_{e}^{e^2} \frac{1}{x(\ln x)^{3}}\,dx$（ただし、$\ln$は自然対数を表し、$e$はその底である。）
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\alph*)]
+    \item $t = x^2 + 4x - 6$とおくと$dt = 2(x + 2)\,dx$であるので
+    \begin{align}
+      \int (x+2)\sin(x^2+4x-6)\,dx
+      &= \frac{1}{2}\int \sin t\,dt \\
+      &= -\frac{1}{2}\cos(x^2+4x-6) + C
+    \end{align}
+    \item $t = \ln x$とおくと\dm{dt = \frac{dx}{x}}であるので
+    \begin{align}
+      \int_{e}^{e^2} \frac{1}{x(\ln x)^{3}}\,dx
+      &= \int_{1}^{2} \frac{dt}{t^3} \\
+      &= \biggl[-\frac{1}{2t^2}\biggr]_{1}^{2} \\
+      &= \frac{3}{8}
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  微分方程式
+  \begin{gather}
+    \frac{dy}{dt} = (y-1)y
+  \end{gather}
+  を初期条件
+  \begin{gather}
+    y(0) = \frac{1}{2}
+  \end{gather}
+  のもとで解き、$y(t)$の概形を描け。
+}
+\begin{ans*}
+  $y\neq 0,\,1$として変数分離すると
+  \begin{gather}
+    \int\frac{dy}{(y - 1)y} = \int dt \\
+    \int\biggl(\frac{1}{y - 1} - \frac{1}{y}\biggr)dy = t + C \\
+    \log\left|\frac{y - 1}{y}\right| = t + C \\
+    \frac{y - 1}{y} = Ke^{t}\quad(K = \pm e^{C})
+  \end{gather}
+  初期条件より$K = -1$であるので
+  \begin{gather}
+    y = \frac{1}{1 + e^{t}}
+  \end{gather}
+  このとき\dm{\frac{dy}{dt} = (y - 1)y < 0}であり、
+  $t\to -\infty$で$y\to 1$、$t\to\infty$で$y\to 0$となる。
+  概形は下図。
+  \begin{figure}[H]\centering
+    \includegraphics[width=.5\linewidth]{./src/fig/basic/basic_2014_autumn_y.pdf}
+  \end{figure}
+\end{ans*}
+
+\prob{
+  次の連立微分方程式を解け。
+  \begin{gather}
+    \begin{dcases*}
+      \frac{dx}{dt} - 3\frac{dy}{dt} + 2y = 0 \\
+      \frac{dx}{dt} + 4x - 5\frac{dy}{dt} = 0
+    \end{dcases*}
+  \end{gather}
+}
+\begin{ans*}
+  第2式から第1式を引くと
+  \begin{gather}
+    4x - 2\frac{dy}{dt} - 2y = 0 \\
+    x = \frac{1}{2}\biggl(\frac{dy}{dt} + y\biggr) \label{eq:2014_autumn_x}
+  \end{gather}
+  これを第1式に代入して
+  \begin{gather}
+    \frac{1}{2}\biggl(\frac{d^2y}{dt^2} + \frac{dy}{dt}\biggr) - 3\frac{dy}{dt} + 2y = 0 \\
+    \frac{d^2y}{dt^2} - 5\frac{dy}{dt} + 4y = 0
+  \end{gather}
+  補助方程式$\grl^2 - 5\grl + 4 = (\grl - 1)(\grl - 4) = 0$より、
+  任意定数$C_1,\,C_2$を用いて
+  \begin{gather}
+    y = C_1e^{t} + C_2e^{4t}
+  \end{gather}
+  Eq.~\eqref{eq:2014_autumn_x}より
+  \begin{gather}
+    x = C_1e^{t} + \frac{5}{2}C_2e^{4t}
+  \end{gather}
+\end{ans*}
+
+
+\newpage
+\subsection{線形代数}
+正方行列$\bA = \bmat{\disp\frac{34}{25} & \disp-\frac{12}{25} \\[10pt]  \disp-\frac{12}{25} & \disp\frac{41}{25}}$
+について以下の問いに答えよ。
+
+\prob{
+  $\bA$の固有値$\grl_1,\,\grl_2~(\grl_1\geq\grl_2)$と、それらに対する単位長さの固有ベクトル\\
+  $\bn_1 = \Bmat{n_{1x} \\ n_{1y}},\,\bn_2 = \Bmat{n_{2x} \\ n_{2y}}$を求めよ。
+}
+\begin{ans*}
+  固有方程式$\det(\bA - \grl\bE) = 0$より
+  \begin{align}
+    \det(\bA - \grl\bE)
+    &= \biggl(\frac{34}{25} - \grl\biggr)\biggl(\frac{41}{25} - \grl\biggr) - \frac{144}{625} \\
+    &= \grl^2 - 3\grl + 2 \\
+    &= (\grl - 1)(\grl - 2) = 0
+  \end{align}
+  \begin{gather}
+    \therefore \grl_1 = 2,\quad \grl_2 = 1
+  \end{gather}
+  \begin{enumerate}[label=(\roman*)]
+    \item $\grl = \grl_1$のとき
+    \begin{gather}
+      \frac{1}{25}\bmat{-16 & -12 \\ -12 & -9}\bn_1 = \bzv \\
+      \bn_1 = \frac{1}{5}\Bmat{3 \\ -4}
+    \end{gather}
+    \item $\grl = \grl_2$のとき
+    \begin{gather}
+      \frac{1}{25}\bmat{9 & -12 \\ -12 & 16}\bn_2 = \bzv \\
+      \bn_2 = \frac{1}{5}\Bmat{4 \\ 3}
+    \end{gather}
+  \end{enumerate}
+  ただし、$\bn_1,\,\bn_2$はそれぞれ$-1$倍したものも単位長さの固有ベクトルである。
+\end{ans*}
+
+\prob{
+  次の$\bA$の多項式を計算せよ。
+    \begin{gather}
+      f(\bA) = \bA^6 - 4\bA^5 + 5\bA^4 - 2\bA^3 + \bA^2 - 2\bA + 2\bI
+    \end{gather}
+  ただし、$\disp \bI = \bmat{1 & 0 \\ 0 & 1}$である。
+}
+\begin{ans*}
+  $\bA$の固有多項式は$\grl^2 - 3\grl + 2$であるので、
+  ケーリー・ハミルトンの定理より
+  \begin{gather}
+    \bA^2 - 3\bA + 2\bI = \bm{O}
+  \end{gather}
+  ここで、
+  \begin{gather}
+    \grl^6 - 4\grl^5 + 5\grl^4 - 2\grl^3 + \grl^2 - 2\grl + 2
+    = (\grl^2 - 3\grl + 2)(\grl^4 - \grl^3 + 1) + \grl
+  \end{gather}
+  であるので
+  \begin{gather}
+    f(\bA) = \bA = \bmat{\disp\frac{34}{25} & \disp-\frac{12}{25} \\[10pt]  \disp-\frac{12}{25} & \disp\frac{41}{25}}
+  \end{gather}
+\end{ans*}
+
+\prob{
+  次式を満たす平面上の点$\bP = \Bmat{x \\ y}$の集合は楕円である。
+  $x$-軸を水平方向に、$y$-軸を鉛直方向に取った座標系を設定してその楕円を描け。
+  楕円の長軸および短軸の長さ、それらの水平方向からの角度あるいは傾きを図中に示すこと。
+  \begin{gather}
+    \Bmat{x&y}\bmat{
+      34 & -12 \\
+      -12 & 41
+    }\Bmat{x \\ y} = 25
+  \end{gather}
+}
+\begin{ans*}
+  与式は
+  \begin{gather}
+    \Bmat{x & y}\bA\Bmat{x \\ y} = 1
+  \end{gather}
+  である。
+  問1の固有ベクトルを並べた行列$\bP := [\bn_1,\,\bn_2]$は回転行列であり、
+  \dm{\Bmat{x \\ y} = \bP\Bmat{X \\ Y}}と変換すると
+  \begin{gather}
+    \Bmat{X & Y}\bP^{\top}\bA\bP\Bmat{X \\ Y}
+    = \Bmat{X & Y}\bmat{2 & 0 \\ 0 & 1}\Bmat{X \\ Y}
+    = 2X^2 + Y^2 = 1
+  \end{gather}
+  となる。
+  よって、長軸は$\bn_2$方向で長さ$2$、短軸は$\bn_1$方向で長さ$\sqrt{2}$である。
+  また、水平方向からの角度は、長軸が\dm{\tan^{-1}\frac{3}{4}}（傾き\dm{\frac{3}{4}}）、
+  短軸が\dm{-\tan^{-1}\frac{4}{3}}（傾き\dm{-\frac{4}{3}}）である。
+  楕円は下図。
+  \begin{figure}[H]\centering
+    \includegraphics[width=.5\linewidth]{./src/fig/basic/basic_2014_autumn_ellipse.pdf}
+  \end{figure}
+\end{ans*}
+
+\prob{
+  互いに直交する単位長さの3次元ベクトル
+  \begin{gather}
+    \bbm_1 = \Bmat{
+      \disp \frac{n_{1x}}{\sqrt{2}} \\[10pt]
+      \disp \frac{1}{\sqrt{2}} \\[10pt]
+      \disp \frac{n_{1y}}{\sqrt{2}}
+    },\quad
+    \bbm_2 = \Bmat{
+      n_{2x} \\
+      0 \\
+      n_{2y}
+    }
+  \end{gather}
+  が張る平面を考える。
+  ここに、$n_{1x},\,n_{1y},\,n_{2x},\,n_{2y}$はそれぞれ$\bA$の固有ベクトル
+  $\disp \bn_{1} = \Bmat{n_{1x}\\n_{1y}}$と
+  $\disp \bn_{2} = \Bmat{n_{2x}\\n_{2y}}$の成分である。
+  いま、与えられた3次元ベクトル$\disp \bp = \Bmat{10 \\ 3 \\ -5}$を
+  この平面上のベクトル$\bar{\bp} = \gra\bbm_{1} + \beta\bbm_{2}$で近似するとき、
+  内積で測った誤差ノルム
+  \begin{gather}
+    e^2 = \|\bp - \bar{\bp}\|^2 = (\bp - \bar{\bp})^{\top}(\bp - \bar{\bp})\label{aaaaaa}
+  \end{gather}
+  を最小にする係数$\gra$と$\beta$の値を求めよ。
+}
+\begin{ans*}
+  $\bbm_1,\,\bbm_2$は正規直交であるので
+  \begin{align}
+    e^2
+    &= \bp^{\top}\bp - 2\gra\bbm_1^{\top}\bp - 2\beta\bbm_2^{\top}\bp + \gra^2 + \beta^2 \\
+    &= (\gra - \bbm_1^{\top}\bp)^2 + (\beta - \bbm_2^{\top}\bp)^2 + \bp^{\top}\bp - (\bbm_1^{\top}\bp)^2 - (\bbm_2^{\top}\bp)^2
+  \end{align}
+  より、$e^2$を最小にするのは$\gra = \bbm_1^{\top}\bp,\,\beta = \bbm_2^{\top}\bp$のときである。
+  問1の$\bn_1,\,\bn_2$を用いると
+  \begin{gather}
+    \bbm_1 = \frac{1}{5\sqrt{2}}\Bmat{3 \\ 5 \\ -4},\quad
+    \bbm_2 = \frac{1}{5}\Bmat{4 \\ 0 \\ 3}
+  \end{gather}
+  であるので
+  \begin{gather}
+    \gra = \frac{30 + 15 + 20}{5\sqrt{2}} = \frac{13\sqrt{2}}{2},\quad
+    \beta = \frac{40 - 15}{5} = 5
+  \end{gather}
+  ただし、固有ベクトルの向きを逆にとった場合は、対応する係数の符号が逆になる。
+\end{ans*}

@@ -1,0 +1,352 @@
+\section{2017秋}
+
+
+\subsection{微分積分}
+\prob{
+  次の極限値を求めなさい。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+    \item \dm{\lim_{x\to\infty} \bigl(\sqrt{x^2 + 2x - 3} - x - 3\bigr)}
+    \item \dm{\lim_{x\to 0} (\sin x + \cos x)^{1/x}}
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item
+    \begin{align}
+      \lim_{x\to\infty}\bigl(\sqrt{x^2+2x-3} - x - 3\bigr)
+      &= \lim_{x\to\infty}\biggl(\frac{(x^2+2x-3) - x^2}{\sqrt{x^2+2x-3} + x} - 3\biggr) \\
+      &= \lim_{x\to\infty}\Biggl(\frac{2 - \cfrac{3}{x}}{\sqrt{1 + \cfrac{2}{x} - \cfrac{3}{x^2}} + 1} - 3\Biggr) \\
+      &= 1 - 3 \\
+      &= -2
+    \end{align}
+    \item 求める極限を$L$とおき、対数をとると
+    \begin{align}
+      \log L
+      &= \lim_{x\to 0}\frac{\log(\sin x + \cos x)}{x} \\
+      &= \lim_{x\to 0}\frac{\cos x - \sin x}{\sin x + \cos x}\quad(\because \text{\lhopital の定理}) \\
+      &= 1
+    \end{align}
+    よって、$L = e$である。
+  \end{enumerate}
+\end{ans*}
+
+
+\prob{
+  次の重積分について、以下の問に答えなさい。
+  $e$は自然対数の底（ネイピア数）である。
+  \begin{gather}
+    \iint_{D} y^2e^{xy}\,dxdy,\quad D = \Dset{(x,y) \relmiddle 0<x\leq y\leq 2x,\,1\leq xy\leq 4}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+    \item 積分領域$D$を図示しなさい。
+    \item \label{item:2017a-cal-2-2}次の変数変換のヤコビアン\dm{\frac{\partial(s,t)}{\partial(x,y)}}を求めなさい。
+    \begin{align*}
+        \left\{\begin{aligned}
+          s = xy \\
+          t = \frac{y}{x}
+        \end{aligned}\right.
+        \quad (x>0,\,y>0)
+    \end{align*}
+    \item 問\ref{item:2017a-cal-2-2}の変数変換によって積分領域$D$が
+    $(s,t)$平面の領域$\bar{D}$へうつされるとする。
+    上記の重積分を領域$\bar{D}$での重積分に書きかえなさい。
+    \item この重積分を計算しなさい。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 積分領域$D$は直線$y=x,\,y=2x$と双曲線$xy=1,\,xy=4$で囲まれた下図の領域で、
+    頂点は$(1,1),\,(2,2),\,\bigl(1/\sqrt{2},\,\sqrt{2}\bigr),\,\bigl(\sqrt{2},\,2\sqrt{2}\bigr)$である。
+    \begin{figure}[H]\centering
+      \includegraphics[width=.5\linewidth]{./src/fig/basic/basic_2017_autumn_d.pdf}
+    \end{figure}
+    \item
+    \begin{align}
+      \frac{\partial(s,t)}{\partial(x,y)}
+      &= \vmat{
+        \disp\ppar{s}{x} & \disp\ppar{s}{y} \\[7pt]
+        \disp\ppar{t}{x} & \disp\ppar{t}{y}
+      } \\
+      &= \vmat{
+        y & x \\[5pt]
+        \disp -\frac{y}{x^2} & \disp\frac{1}{x}
+      } \\
+      &= \frac{2y}{x}
+    \end{align}
+    \item 領域$D$は$s,\,t$を用いて
+    \begin{gather}
+      \bar{D} = \Dset{(s,t)\relmiddle 1\leq s\leq 4,\,1\leq t\leq 2}
+    \end{gather}
+    とうつされる。
+    また、(2)より
+    \begin{gather}
+      \frac{\partial(x,y)}{\partial(s,t)} = \biggl(\frac{\partial(s,t)}{\partial(x,y)}\biggr)^{-1} = \frac{x}{2y} = \frac{1}{2t}
+    \end{gather}
+    であり、$y^2 = xy\cdot\frac{y}{x} = st$であるので
+    \begin{align}
+      \iint_{D} y^2e^{xy}\,dxdy
+      &= \iint_{\bar{D}} st\,e^{s}\left|\frac{\partial(x,y)}{\partial(s,t)}\right|\,dsdt \\
+      &= \iint_{\bar{D}} \frac{s}{2}e^{s}\,dsdt
+    \end{align}
+    \item (3)より
+    \begin{align}
+      \iint_{\bar{D}} \frac{s}{2}e^{s}\,dsdt
+      &= \frac{1}{2}\int_{1}^{2}dt\int_{1}^{4}se^{s}\,ds \\
+      &= \frac{1}{2}\Bigl[(s-1)e^{s}\Bigr]_{1}^{4} \\
+      &= \frac{3}{2}e^{4}
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+% (3)で使うヤコビアンは$\frac{\partial (x,y)}{\partial(s,t)}$？
+
+\prob{
+  次の微分方程式を解きなさい。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+    \item \dm{1 - y^2 - 2xyy' = 0}
+    \item \dm{x^2y' + y - 2xy - x^2 = 0}
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $x\neq 0,\,y\neq\pm 1$のとき、変数分離して
+    \begin{gather}
+      \frac{2y}{1-y^2}\,dy = \frac{dx}{x} \\
+      -\log|1-y^2| = \log|x| + c \\
+      \therefore x(1 - y^2) = C\quad(\text{$C$は任意定数})
+    \end{gather}
+    なお、$y=\pm 1$は$C=0$の場合に含まれる。
+    \item 与式を$x^2$で割ると
+    \begin{gather}
+      y' + \frac{1-2x}{x^2}y = 1
+    \end{gather}
+    の1階線形微分方程式であり、積分因子は
+    \begin{gather}
+      \exp\biggl(\int\frac{1-2x}{x^2}\,dx\biggr) = \exp\biggl(-\frac{1}{x} - 2\log|x|\biggr) = \frac{e^{-1/x}}{x^2}
+    \end{gather}
+    である。両辺に掛けて
+    \begin{gather}
+      \frac{d}{dx}\biggl(\frac{e^{-1/x}}{x^2}y\biggr) = \frac{e^{-1/x}}{x^2} \\
+      \frac{e^{-1/x}}{x^2}y = e^{-1/x} + C \\
+      \therefore y = x^2\bigl(1 + Ce^{1/x}\bigr)\quad(\text{$C$は任意定数})
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+\newpage
+\subsection{線形代数}
+
+\prob{
+  $\gro$を$\gro^3 = 1$を満たすある数とするとき、下記の行列式を求めよ。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=10pt]
+    \item \dm{
+      a = \vmat{
+        1 & \gro & \gro^2 \\[5pt]
+        \gro & \gro^2 & \gro^3 \\[5pt]
+        \gro^2 & \gro^3 & 1
+      }
+    }
+    \item \dm{
+      b = \vmat{
+        1 & \gro & \gro^2 & \gro^3 \\[5pt]
+        \gro & \gro^2 & \gro^3 & 1 \\[5pt]
+        \gro^2 & \gro^3 & 1 & \gro \\[5pt]
+        \gro^3 & 1 & \gro & \gro^2
+      }
+    }
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 第2行は第1行の$\gro$倍であるので
+    \begin{gather}
+      a = 0
+    \end{gather}
+    \item $\gro^3 = 1,\,\gro^4 = \gro$を用いて、第2行から第1行の$\gro$倍、
+    第3行から第1行の$\gro^2$倍、第4行から第1行を引くと
+    \begin{align}
+      b
+      &= \vmat{
+        1 & \gro & \gro^2 & 1 \\
+        \gro & \gro^2 & 1 & 1 \\
+        \gro^2 & 1 & 1 & \gro \\
+        1 & 1 & \gro & \gro^2
+      } \\
+      &= \vmat{
+        1 & \gro & \gro^2 & 1 \\
+        0 & 0 & 0 & 1-\gro \\
+        0 & 0 & 1-\gro & \gro(1-\gro) \\
+        0 & 1-\gro & \gro(1-\gro) & \gro^2-1
+      } \\
+      &= \vmat{
+        0 & 0 & 1-\gro \\
+        0 & 1-\gro & \gro(1-\gro) \\
+        1-\gro & \gro(1-\gro) & \gro^2-1
+      } \\
+      &= -(1-\gro)^3 \\
+      &= (\gro - 1)^3
+    \end{align}
+    さらに$\gro^3 = 1$より$(\gro-1)^3 = 3\gro - 3\gro^2$であるので、
+    $\gro = 1$のとき$b = 0$、
+    \dm{\gro = \frac{-1\pm\sqrt{3}i}{2}}のとき$b = \pm 3\sqrt{3}i$（複号同順）である。
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item 下記の行列の階数を求めよ。
+    \begin{gather}
+      \bA = \pmat{
+        1 & 2 & -1 \\
+        2 & -1 & 2 \\
+        3 & 1 & 1 \\
+        4 & 3 & 0 \\
+        1 & -3 & 3
+      }
+    \end{gather}
+    \item ある定数$a$を含む下記の連立方程式を解け。
+    \begin{gather}
+      \pmat{
+        1 & 2 & -1 \\
+        2 & -1 & 2 \\
+        4 & 3 & 0
+      }\pmat{
+        x \\ y \\ z
+      } = \pmat{
+        4 \\ 2 \\ a
+      }
+    \end{gather}
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 行基本変形より
+    \begin{align}
+      \bA
+      &\lra \pmat{
+        1 & 2 & -1 \\
+        0 & -5 & 4 \\
+        0 & -5 & 4 \\
+        0 & -5 & 4 \\
+        0 & -5 & 4
+      } \\
+      &\lra \pmat{
+        1 & 2 & -1 \\
+        0 & -5 & 4 \\
+        0 & 0 & 0 \\
+        0 & 0 & 0 \\
+        0 & 0 & 0
+      }
+    \end{align}
+    であるので、$\rank\bA = 2$。
+    \item 拡大係数行列を行基本変形すると
+    \begin{align}
+      \left(\begin{array}{ccc|c}
+        1 & 2 & -1 & 4 \\
+        2 & -1 & 2 & 2 \\
+        4 & 3 & 0 & a
+      \end{array}\right)
+      &\lra \left(\begin{array}{ccc|c}
+        1 & 2 & -1 & 4 \\
+        0 & -5 & 4 & -6 \\
+        0 & -5 & 4 & a-16
+      \end{array}\right) \\
+      &\lra \left(\begin{array}{ccc|c}
+        1 & 2 & -1 & 4 \\
+        0 & -5 & 4 & -6 \\
+        0 & 0 & 0 & a-10
+      \end{array}\right)
+    \end{align}
+    となる。
+    \begin{enumerate}[label=(\roman*)]
+      \item $a\neq 10$のとき、係数行列の階数2と拡大係数行列の階数3が一致しないので、解なし。
+      \item $a = 10$のとき、$z = 5k\:(k\in\bbR)$とおくと、$-5y + 20k = -6,\,x + 2y - 5k = 4$より
+      \begin{gather}
+        \pmat{x \\ y \\ z} = \pmat{
+          \disp\frac{8}{5} \\[7pt] \disp\frac{6}{5} \\[7pt] 0
+        } + k\pmat{-3 \\ 4 \\ 5}\quad(k\in\bbR)
+      \end{gather}
+    \end{enumerate}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  以下の行列に対する以下の問いに答えよ。
+  \begin{gather}
+    \bA = \pmat{
+      \disp\frac{5}{2} & 1 \\[7pt]
+      1 & 1
+    }
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item この行列$\bA$の固有値と固有ベクトルを求めよ。
+    \item $\bA^n$を求めよ。ただし、$n$は任意の自然数とする。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 固有方程式$\det(\bA - \grl\bE) = 0$より
+    \begin{align}
+      \det(\bA - \grl\bE)
+      &= \biggl(\frac{5}{2} - \grl\biggr)(1 - \grl) - 1 \\
+      &= \frac{1}{2}(2\grl - 1)(\grl - 3) = 0
+    \end{align}
+    \begin{gather}
+      \therefore \grl = 3,\,\frac{1}{2}
+    \end{gather}
+    \begin{enumerate}[label=(\roman*)]
+      \item $\grl = 3$のとき、固有ベクトル$\bu_{1}$は
+      \begin{gather}
+        \pmat{
+          \disp -\frac{1}{2} & 1 \\[7pt]
+          1 & -2
+        }\bu_{1} = \bzv \\
+        \bu_{1} = t\pmat{2 \\ 1}\quad(t\in\bbR\backslash\{0\})
+      \end{gather}
+      \item \dm{\grl = \frac{1}{2}}のとき、固有ベクトル$\bu_{2}$は
+      \begin{gather}
+        \pmat{
+          2 & 1 \\[7pt]
+          1 & \disp\frac{1}{2}
+        }\bu_{2} = \bzv \\
+        \bu_{2} = t\pmat{1 \\ -2}\quad(t\in\bbR\backslash\{0\})
+      \end{gather}
+    \end{enumerate}
+    \item 固有ベクトルを並べた行列$\bP$とその逆行列は
+    \begin{gather}
+      \bP = \pmat{
+        2 & 1 \\
+        1 & -2
+      },\quad
+      \bP^{-1} = \frac{1}{5}\pmat{
+        2 & 1 \\
+        1 & -2
+      }
+    \end{gather}
+    であり、
+    \dm{\bP^{-1}\bA\bP = \pmat{3 & 0 \\ 0 & 1/2}}と対角化できるので
+    \begin{align}
+      \bA^n
+      &= \bP\pmat{
+        3^n & 0 \\
+        0 & 2^{-n}
+      }\bP^{-1} \\
+      &= \frac{1}{5}\pmat{
+        2 & 1 \\
+        1 & -2
+      }\pmat{
+        2\cdot 3^n & 3^n \\
+        2^{-n} & -2\cdot 2^{-n}
+      } \\
+      &= \frac{1}{5}\pmat{
+        4\cdot 3^n + 2^{-n} & 2\cdot 3^n - 2^{1-n} \\
+        2\cdot 3^n - 2^{1-n} & 3^n + 2^{2-n}
+      }
+    \end{align}
+  \end{enumerate}
+\end{ans*}

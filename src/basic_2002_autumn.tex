@@ -1,0 +1,222 @@
+\section{2002秋}
+\subsection{微分積分}
+\prob{
+  次の式を$x$について微分せよ。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item $\disp\ln \frac{2x + 1}{x - 2}$
+    \item $x^{x}$
+    \item $\arctan x$\qquad （$\arctan\colon \tan\text{の逆関数}$）
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item
+    \begin{align}
+      \frac{d}{dx}\ln\frac{2x + 1}{x - 2}
+      &= \frac{d}{dx}\bigl(\ln|2x + 1| - \ln|x - 2|\bigr) \\
+      &= \frac{2}{2x + 1} - \frac{1}{x - 2} \\
+      &= -\frac{5}{(2x + 1)(x - 2)}
+    \end{align}
+    \item $y = x^{x}\,(x>0)$とおき、両辺の対数をとって微分すると
+    \begin{gather}
+      \ln y = x\ln x \\
+      \frac{y'}{y} = \ln x + 1 \\
+      \therefore y' = x^{x}(\ln x + 1)
+    \end{gather}
+    \item $y = \arctan x$とおくと$x = \tan y$であるので、
+    \begin{gather}
+      \frac{dx}{dy} = \frac{1}{\cos^{2}y} = 1 + \tan^{2}y = 1 + x^{2} \\
+      \therefore \frac{dy}{dx} = \frac{1}{1 + x^{2}}
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  次の定積分を求めよ。必要ならば
+  \begin{gather}
+    \int_{0}^{\infty} e^{-x^{2}}dx = \sqrt{\pi}/2,\quad \lim_{x\to\infty}x e^{-x^{2}} = 0
+  \end{gather}
+  の関係を用いよ。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+    \item $\disp  \int_{0}^{\infty} e^{-4x^{2}} dx$
+    \item $\disp  \int_{0}^{\infty} x e^{-4x^{2}} dx$
+    \item $\disp  \int_{0}^{\infty} x^2 e^{-4x^{2}} dx$
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $t = 2x$とおくと
+    \begin{align}
+      \int_{0}^{\infty} e^{-4x^{2}}\,dx
+      &= \frac{1}{2}\int_{0}^{\infty} e^{-t^{2}}\,dt \\
+      &= \frac{\sqrt{\pi}}{4}
+    \end{align}
+    \item
+    \begin{align}
+      \int_{0}^{\infty} x e^{-4x^{2}}\,dx
+      &= \left[-\frac{1}{8}e^{-4x^{2}}\right]_{0}^{\infty} \\
+      &= \frac{1}{8}
+    \end{align}
+    \item 部分積分と(1)の結果を用いて
+    \begin{align}
+      \int_{0}^{\infty} x^{2} e^{-4x^{2}}\,dx
+      &= \left[-\frac{1}{8}x e^{-4x^{2}}\right]_{0}^{\infty} + \frac{1}{8}\int_{0}^{\infty} e^{-4x^{2}}\,dx \\
+      &= 0 + \frac{1}{8}\cdot\frac{\sqrt{\pi}}{4}\quad\Bigl(\because \lim_{x\to\infty}x e^{-4x^{2}} = 0\Bigr) \\
+      &= \frac{\sqrt{\pi}}{32}
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+
+\newpage
+\subsection{線形代数}
+\prob{
+  行列$\bA$および列ベクトル$\bx,\,\by,\,\bb$が次式で表されるとする。以下の問に答えよ。
+  \begin{gather}
+    \bA = \begin{bmatrix}
+      1 & -1 & k \\
+      0 & 2 & k \\
+      1 & 1 & -2
+    \end{bmatrix},\,
+    \bx = \begin{bmatrix}
+      x_{1} \\ x_{2} \\ x_{3}
+    \end{bmatrix},\,
+    \by = \begin{bmatrix}
+      y_{1} \\ y_{2} \\ y_{3}
+    \end{bmatrix},\,
+    \bb = \begin{bmatrix}
+      2 \\ 1 \\ q
+    \end{bmatrix}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item \label{2002autumn_l1_1}$\bx$に関する方程式系$\bA\bx = 0$が自明でない（ゼロでない）解を持つとき、$k$を求めよ。
+    \item \ref{2002autumn_l1_1}が成立するとする。
+    $\by$に関する方程式系$\bA\by = \bb$が解を持つとき、$q$を求めよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\bA\bx = \bzv$が自明でない解を持つのは$\det\bA = 0$のときである。
+    第1列で余因子展開して
+    \begin{align}
+      \det\bA
+      &= 1\cdot(-4 - k) + 1\cdot(-k - 2k) \\
+      &= -4(k + 1) = 0
+    \end{align}
+    \begin{gather}
+      \therefore k = -1
+    \end{gather}
+    \item $k = -1$のとき、拡大係数行列$[\bA|\bb]$を行基本変形すると
+    \begin{align}
+      [\bA|\bb]
+      &= \left[\begin{array}{ccc|c}
+        1 & -1 & -1 & 2 \\
+        0 & 2 & -1 & 1 \\
+        1 & 1 & -2 & q
+      \end{array}\right] \\
+      &\lra \left[\begin{array}{ccc|c}
+        1 & -1 & -1 & 2 \\
+        0 & 2 & -1 & 1 \\
+        0 & 2 & -1 & q - 2
+      \end{array}\right] \\
+      &\lra \left[\begin{array}{ccc|c}
+        1 & -1 & -1 & 2 \\
+        0 & 2 & -1 & 1 \\
+        0 & 0 & 0 & q - 3
+      \end{array}\right]
+    \end{align}
+    $\rank\bA = 2$であり、解を持つのは$\rank[\bA|\bb] = \rank\bA$のときであるので、
+    \begin{gather}
+      q = 3
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  次の行列$\bM$について以下の問に答えよ。
+  \begin{gather}
+    \bM = \begin{bmatrix}
+      2 & 1 & 0 \\
+      1 & 2 & 0 \\
+      0 & 0 & 1
+    \end{bmatrix}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item \label{2002autumn_l2_1}
+    行列$\bM$の固有値および対応する固有ベクトルを全て求めよ。
+    \item \ref{2002autumn_l2_1}で求めた固有値および固有ベクトルを用いて、行列$\bM$を対角化せよ。
+    \item 上の結果を用いて2次形式$Q = 2x^2 + 2y^2 + z^2 + 2xy$を標準形になおせ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 固有方程式$\det(\bM - \grl\bI) = 0$より
+    \begin{align}
+      \det(\bM - \grl\bI)
+      &= (1 - \grl)\bigl\{(2 - \grl)^{2} - 1\bigr\} \\
+      &= -(\grl - 1)^{2}(\grl - 3) = 0
+    \end{align}
+    \begin{gather}
+      \therefore \grl = 3,\,1
+    \end{gather}
+    \begin{enumerate}[label=(\roman*)]
+      \item $\grl = 3$のとき固有ベクトル$\bu = \{x,\,y,\,z\}^{\rm{T}}$は
+      \begin{gather}
+        \bmat{
+          -1 & 1 & 0 \\
+          1 & -1 & 0 \\
+          0 & 0 & -2
+        }\bu = \bzv \\
+        \bu = t\Bmat{1 \\ 1 \\ 0}\quad(t\in\bbR\backslash\{0\})
+      \end{gather}
+      \item $\grl = 1$のとき固有ベクトル$\bu = \{x,\,y,\,z\}^{\rm{T}}$は
+      \begin{gather}
+        \bmat{
+          1 & 1 & 0 \\
+          1 & 1 & 0 \\
+          0 & 0 & 0
+        }\bu = \bzv \\
+        x + y = 0 \\
+        \bu = s\Bmat{1 \\ -1 \\ 0} + t\Bmat{0 \\ 0 \\ 1}\quad(s,t\in\bbR \land (s,t)\neq(0,0))
+      \end{gather}
+    \end{enumerate}
+    \item (1)の固有ベクトルは互いに直交するので、正規化して並べた行列$\bP$は直交行列であり、
+    \begin{gather}
+      \bP = \bmat{
+        1/\sqrt{2} & 1/\sqrt{2} & 0 \\
+        1/\sqrt{2} & -1/\sqrt{2} & 0 \\
+        0 & 0 & 1
+      },\quad \bP^{-1} = \bP^{\rm{T}}
+    \end{gather}
+    である。よって、
+    \begin{align}
+      \bP^{\rm{T}}\bM\bP
+      &= \bmat{
+        3/\sqrt{2} & 3/\sqrt{2} & 0 \\
+        1/\sqrt{2} & -1/\sqrt{2} & 0 \\
+        0 & 0 & 1
+      }\bP \\
+      &= \bmat{
+        3 & 0 & 0 \\
+        0 & 1 & 0 \\
+        0 & 0 & 1
+      }
+    \end{align}
+    と対角化できる。
+    \item $\bx = \{x,\,y,\,z\}^{\rm{T}}$とおくと$Q = \bx^{\rm{T}}\bM\bx$と表せる。
+    ここで、$\bx = \bP\{X,\,Y,\,Z\}^{\rm{T}}$と変数変換すると、(2)より
+    \begin{align}
+      Q
+      &= \{X,\,Y,\,Z\}\bP^{\rm{T}}\bM\bP\{X,\,Y,\,Z\}^{\rm{T}} \\
+      &= 3X^{2} + Y^{2} + Z^{2}
+    \end{align}
+    を得る。ただし、
+    \begin{gather}
+      X = \frac{x + y}{\sqrt{2}},\quad Y = \frac{x - y}{\sqrt{2}},\quad Z = z
+    \end{gather}
+    である。
+  \end{enumerate}
+\end{ans*}

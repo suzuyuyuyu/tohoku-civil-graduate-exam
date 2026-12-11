@@ -1,0 +1,271 @@
+\section{2017春}
+
+\subsection{微分積分}
+\prob{
+  次の関数$f(x)$について、以下の問いに答えなさい。
+  $e$は自然対数の底（ネイピア数）である。
+  \begin{gather}
+    f(x) =\Bigl\{ e^{(\sqrt{x+9} - 3)} \Bigr\}^{1/x}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item $\log f(x)$を分数の形で表しなさい。ただし、$\log$は自然対数を表す。
+    \item 次の極限値を求めなさい。
+    \begin{gather}
+      \lim_{x\to 0}f(x)
+    \end{gather}
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item
+    \begin{gather}
+      \log f(x) = \frac{1}{x}\log e^{(\sqrt{x+9} - 3)} = \frac{\sqrt{x+9} - 3}{x}
+    \end{gather}
+    \item (1)より
+    \begin{align}
+      \lim_{x\to 0}\log f(x)
+      &= \lim_{x\to 0}\frac{\sqrt{x+9} - 3}{x} \\
+      &= \lim_{x\to 0}\frac{(x+9) - 9}{x(\sqrt{x+9} + 3)} \\
+      &= \lim_{x\to 0}\frac{1}{\sqrt{x+9} + 3} \\
+      &= \frac{1}{6}
+    \end{align}
+    であるので、指数関数の連続性より
+    \begin{gather}
+      \lim_{x\to 0}f(x) = e^{1/6}
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  次の不定積分を求めなさい。
+  \begin{gather}
+    \int \frac{x(3x - 1)}{(x - 1)(x^2 + 1)}\,dx
+  \end{gather}
+}
+\begin{ans*}
+  ${}$
+  被積分関数を
+  \begin{gather}
+    \frac{x(3x - 1)}{(x - 1)(x^2 + 1)} = \frac{A}{x - 1} + \frac{Bx + C}{x^2 + 1}
+  \end{gather}
+  と部分分数分解すると
+  \begin{gather}
+    3x^2 - x = (A + B)x^2 + (C - B)x + (A - C)
+  \end{gather}
+  より$A = 1,\,B = 2,\,C = 1$である。
+  よって
+  \begin{align}
+    \int \frac{x(3x - 1)}{(x - 1)(x^2 + 1)}\,dx
+    &= \int \biggl(\frac{1}{x - 1} + \frac{2x}{x^2 + 1} + \frac{1}{x^2 + 1}\biggr)dx \\
+    &= \log|x - 1| + \log(x^2 + 1) + \tan^{-1}x + C
+  \end{align}
+\end{ans*}
+
+\prob{
+  次の重積分について、以下の問いに答えなさい。
+  \begin{gather}
+    \iint_{D} \frac{1}{\sqrt{x^2+y}}\,dxdy,\quad D\colon 0\leq y\leq x^2,\,1\leq x\leq 2
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item 積分領域$D$を図示しなさい。
+    \item この重積分を計算しなさい。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 積分領域$D$は下図
+    \begin{figure}[H]\centering
+      \includegraphics[width=.5\linewidth]{./src/fig/basic/basic_2017_spring_d.pdf}
+    \end{figure}
+    \item
+    \begin{align}
+      \iint_{D} \frac{1}{\sqrt{x^2+y}}\,dxdy
+      &= \int_{1}^{2}\int_{0}^{x^2}\frac{1}{\sqrt{x^2+y}}\,dydx \\
+      &= \int_{1}^{2}dx\Bigl[2\sqrt{x^2+y}\Bigr]_{0}^{x^2} \\
+      &= \int_{1}^{2}\bigl(2\sqrt{2}x - 2x\bigr)dx \quad(\because x>0) \\
+      &= (\sqrt{2} - 1)\Bigl[x^2\Bigr]_{1}^{2} \\
+      &= 3(\sqrt{2} - 1)
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  次の微分方程式を解きなさい。
+  \begin{gather}
+    y'' - 4y' + 4y = 5
+  \end{gather}
+}
+\begin{ans*}
+  ${}$
+  同次方程式$y'' - 4y' + 4y = 0$の特性方程式は
+  \begin{gather}
+    \grl^2 - 4\grl + 4 = (\grl - 2)^2 = 0
+  \end{gather}
+  より$\grl = 2$（重解）であるので、同次方程式の一般解は
+  \begin{gather}
+    y = (C_1 + C_2x)e^{2x}
+  \end{gather}
+  また、特解として定数$y = k$とおくと$4k = 5$より\dm{y = \frac{5}{4}}である。
+  以上より、求める一般解は
+  \begin{gather}
+    y = (C_1 + C_2x)e^{2x} + \frac{5}{4}\quad(\text{$C_1,\,C_2$は任意定数})
+  \end{gather}
+\end{ans*}
+
+\newpage
+\subsection{線形代数}
+\prob{
+  行列
+  \begin{gather}
+    \bA = \pmat{
+      a & b & c & b \\
+      b & c & b & c \\
+      c & b & c & b \\
+      b & c & b & a
+    }
+  \end{gather}
+  に関する下記の問いに答えよ。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item $a=c$の時に$\det \bA$を求めよ。
+    \item $a\neq c$の時に$\det \bA$を求めよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $a=c$のとき$\bA$の第1行と第3行はともに$(c,\,b,\,c,\,b)$で等しいので
+    \begin{gather}
+      \det\bA = 0
+    \end{gather}
+    \item 第1行から第3行を、第4行から第2行を引くと
+    \begin{align}
+      \det\bA
+      &= \vmat{
+        a - c & 0 & 0 & 0 \\
+        b & c & b & c \\
+        c & b & c & b \\
+        0 & 0 & 0 & a - c
+      } \\
+      &= (a - c)\vmat{
+        c & b & c \\
+        b & c & b \\
+        0 & 0 & a - c
+      } \\
+      &= (a - c)^2\vmat{
+        c & b \\
+        b & c
+      } \\
+      &= (a - c)^2(c^2 - b^2)
+    \end{align}
+    なお、この結果は$a=c$のとき(1)の結果と一致する。
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  パラメータ$\gra,\,\beta$を含む一次方程式
+  \begin{gather}
+    \pmat{
+      \gra & 1 & 1 \\
+      1 & \gra & 1 \\
+      1 & 1 & \gra
+    }\pmat{
+      x \\ y \\ z
+    } = \pmat{
+      \beta \\ \beta \\ \beta
+    }
+  \end{gather}
+  を$x,\,y,\,z$について解け。
+}
+\begin{ans*}
+  ${}$
+  係数行列を$\bA$とおくと
+  \begin{gather}
+    \det\bA = \gra^3 - 3\gra + 2 = (\gra - 1)^2(\gra + 2)
+  \end{gather}
+  である。
+  \begin{enumerate}[label=(\roman*)]
+    \item $\gra\neq 1,\,-2$のとき、$\bA$は正則で解はただ一つ定まる。
+    3式を辺々足すと$(\gra + 2)(x + y + z) = 3\beta$であり、
+    また第1式から第2式を引くと$(\gra - 1)(x - y) = 0$より$x = y$、同様に$y = z$であるので
+    \begin{gather}
+      x = y = z = \frac{\beta}{\gra + 2}
+    \end{gather}
+    \item $\gra = 1$のとき、3式はすべて$x + y + z = \beta$となるので
+    \begin{gather}
+      \Bmat{x \\ y \\ z} = \Bmat{\beta - s - t \\ s \\ t}\quad(s,\,t\in\bbR)
+    \end{gather}
+    \item $\gra = -2$のとき、3式を辺々足すと$0 = 3\beta$となる。
+    よって、$\beta\neq 0$のとき解なし。
+    $\beta = 0$のとき
+    \begin{gather}
+      \bmat{
+        -2 & 1 & 1 \\
+        1 & -2 & 1 \\
+        1 & 1 & -2
+      }
+      \lra \bmat{
+        1 & 0 & -1 \\
+        0 & 1 & -1 \\
+        0 & 0 & 0
+      }
+    \end{gather}
+    より
+    \begin{gather}
+      \Bmat{x \\ y \\ z} = t\Bmat{1 \\ 1 \\ 1}\quad(t\in\bbR)
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  行列
+  \begin{gather}
+    \bA = \pmat{
+      4 & 0 & 3 \\
+      1 & -1 & 1 \\
+      3 & 1 & 2
+    }
+  \end{gather}
+  に関する下記の問いに答えよ。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item 固有値を全て求めよ。
+    \item ある一つの固有値の固有ベクトルを求めよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 固有方程式$\det(\bA - \grl\bE) = 0$より
+    \begin{align}
+      \det(\bA - \grl\bE)
+      &= (4 - \grl)\bigl\{(-1 - \grl)(2 - \grl) - 1\bigr\} + 3\bigl\{1 - 3(-1 - \grl)\bigr\} \\
+      &= (4 - \grl)(\grl^2 - \grl - 3) + 3(3\grl + 4) \\
+      &= -\grl^3 + 5\grl^2 + 8\grl \\
+      &= -\grl(\grl^2 - 5\grl - 8) = 0
+    \end{align}
+    \begin{gather}
+      \therefore \grl = 0,\,\frac{5\pm\sqrt{57}}{2}
+    \end{gather}
+    \item $\grl = 0$のとき、固有ベクトル$\bu = \{x,\,y,\,z\}^{\top}$は
+    \begin{gather}
+      \bmat{
+        4 & 0 & 3 \\
+        1 & -1 & 1 \\
+        3 & 1 & 2
+      }\bu = \bzv \\
+      \begin{dcases*}
+        4x + 3z = 0 \\
+        x - y + z = 0 \\
+        3x + y + 2z = 0
+      \end{dcases*} \\
+      \bu = t\Bmat{
+        3 \\ -1 \\ -4
+      }\quad(t\in\bbR\backslash\{0\})
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+
+
+

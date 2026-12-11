@@ -1,0 +1,244 @@
+\section{2018春}
+
+\subsection{微分積分}
+以下の問いに答えなさい。
+\vspace{-.5\baselineskip}
+\prob{
+  次の関数の一階微分$dy/dx$を求めよ。
+  ただし、$a$は定数である。\\
+  また、$\sinh^{-1}$は$\sinh$の逆関数である。
+  さらに、$\cosh^2\grt - \sinh^2\grt = 1$とせよ。
+  \begin{gather}
+    y = \sinh^{-1}\Bigl(\frac{x}{a}\Bigr)
+  \end{gather}
+}
+\begin{ans*}
+  ${}$
+  \begin{gather}
+    \sinh x = \frac{e^x - e^{-x}}{2}
+  \end{gather}
+  より
+  \begin{gather}
+    y = \sinh^{-1} \Bigl(\frac{x}{a}\Bigr) = \log\biggl(\frac{x}{a} + \sqrt{\frac{x^2+a^2}{a^2}}\biggr)
+  \end{gather}
+  であるので
+  \begin{align}
+    \frac{dy}{dx}
+    &=
+    \frac{
+      \cfrac{1}{a} + \cfrac{\cfrac{2x}{a^2}}{2\sqrt{\cfrac{x^2+a^2}{a^2}}}
+    }{
+      \cfrac{x}{a} + \sqrt{\cfrac{x^2+a^2}{a^2}}
+    } \\[3pt]
+    &=
+    \frac{
+      1+\cfrac{x}{\pm \sqrt{x^2+a^2}}
+    }{
+      x\pm \sqrt{x^2+a^2}
+    } \\[5pt]
+    &=
+    \frac{\pm x + \sqrt{x^2+a^2}}{(x\pm\sqrt{x^2+a^2})\sqrt{x^2+a^2}} = \pm\frac{1}{\sqrt{x^2+a^2}} \\[7pt]
+    &= \begin{dcases*}
+      \frac{1}{\sqrt{x^2+a^2}} & (if~ $a>0$) \\
+      -\frac{1}{\sqrt{x^2+a^2}} & (if~ $a<0$)
+    \end{dcases*}
+  \end{align}
+\end{ans*}
+\prob{
+  次の関数の積分(a),\,(b)を極座標系で求めなさい。
+  \begin{gather}
+    f(x,y) = \frac{x}{\sqrt{x^2+y^2}}e^{\sqrt{x^2+y^2}}
+  \end{gather}
+  \begin{enumerate}[label=(\alph*), ref=(\alph*), itemsep=5pt]
+    \item \label{item:2018s-cal-2-a}
+    \dm{\iint_E f(x,y)\,dxdy,\quad E = \Dset{(x,y)\in\bbR^2\colon x^2+(y-1)^2\leq 1}}
+    \item \label{item:2018s-cal-2-b}
+    \dm{\iint_H f(x,y)\,dxdy,\quad H = \Dset{(x,y)\in\bbR^2\colon x^2+(y-1)^2\leq 1,\,0\leq x}}
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  積分領域$E,\,H$は下図
+  \begin{figure}[H]\centering
+    \includegraphics[width=.5\linewidth]{./src/fig/basic/basic_2018_spring_eh.pdf}
+  \end{figure}
+  極座標変換$x = r\cos\grt,\,y = r\sin\grt$を考えると、$x^2+(y-1)^2\leq 1$は$r\leq 2\sin\grt$であり、
+  \begin{gather}
+    f(x,y) = \cos\grt\,e^{r},\quad dxdy = r\,drd\grt
+  \end{gather}
+  である。ここで、
+  \begin{gather}
+    \int_{0}^{2\sin\grt} re^{r}\,dr = \Bigl[(r - 1)e^{r}\Bigr]_{0}^{2\sin\grt} = (2\sin\grt - 1)e^{2\sin\grt} + 1
+  \end{gather}
+  であり、$t = 2\sin\grt$とおくと$dt = 2\cos\grt\,d\grt$より
+  \begin{align}
+    \int \cos\grt\Bigl\{(2\sin\grt - 1)e^{2\sin\grt} + 1\Bigr\}d\grt
+    &= \frac{1}{2}\int \bigl\{(t - 1)e^{t} + 1\bigr\}dt \\
+    &= \frac{1}{2}\bigl\{(t - 2)e^{t} + t\bigr\} + C \\
+    &= \frac{1}{2}\bigl\{(2\sin\grt - 2)e^{2\sin\grt} + 2\sin\grt\bigr\} + C
+  \end{align}
+  である。これを$F(\grt)$とおく。
+  \begin{enumerate}[label=(\alph*)]
+    \item $E = \Dset{(r,\grt)\relmiddle 0\leq\grt\leq\pi,\,0\leq r\leq 2\sin\grt}$であるので
+    \begin{align}
+      \iint_E f(x,y)\,dxdy
+      &= \int_{0}^{\pi}\int_{0}^{2\sin\grt}\cos\grt\,e^{r}\,r\,drd\grt \\
+      &= \Bigl[F(\grt)\Bigr]_{0}^{\pi} \\
+      &= \frac{1}{2}(-2) - \frac{1}{2}(-2) \\
+      &= 0
+    \end{align}
+    \item $H = \Dset{(r,\grt)\relmiddle 0\leq\grt\leq\pi/2,\,0\leq r\leq 2\sin\grt}$であるので
+    \begin{align}
+      \iint_H f(x,y)\,dxdy
+      &= \int_{0}^{\pi/2}\int_{0}^{2\sin\grt}\cos\grt\,e^{r}\,r\,drd\grt \\
+      &= \Bigl[F(\grt)\Bigr]_{0}^{\pi/2} \\
+      &= \frac{1}{2}(0 + 2) - \frac{1}{2}(-2) \\
+      &= 2
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  次の微分方程式の一般解を求めよ。
+  \begin{gather}
+    (2e^{2x}y - 4x)dx + e^{2x}dy = 0
+  \end{gather}
+}
+\begin{ans*}
+  ${}$
+  \begin{gather}
+    \ppar{}{y}(2e^{2x}y - 4x) = 2e^{2x} = \ppar{}{x}e^{2x}
+  \end{gather}
+  より与えられた微分方程式は完全微分方程式である。
+  \begin{align}
+    \int (2e^{2x}y - 4x)\,dx
+    &= e^{2x}y - 2x^2 + f(y) \\
+    \int e^{2x}\,dy
+    &= e^{2x}y + g(x)
+  \end{align}
+  ただし、$f(y),\,g(x)$は任意に取れる関数である。
+
+  よって、関数\dm{U(x,y) = e^{2x}y - 2x^2}とおけば
+  \begin{gather}
+    (2e^{2x}y - 4x)dx + e^{2x}dy = 0 \\
+    \eqa dU = \ppar{U}{x}dx + \ppar{U}{y}dy = 0 \\
+    \therefore e^{2x}y - 2x^2 = C \\
+    y = (2x^2 + C)e^{-2x}\quad(\text{$C$は任意定数})
+  \end{gather}
+\end{ans*}
+
+\newpage
+\subsection{線形代数}
+
+\prob{
+  次の行列$\bA$について、以下の問題に答えなさい。
+  ただし、$\gra$はある実数である。
+  \begin{gather}
+    \bA = \frac{1}{5}\bmat{
+      36 & -12 & 0 \\
+      -12 & 29 & 0 \\
+      0 & 0 & 5\gra
+    }
+  \end{gather}
+  \begin{enumerate}[label=(\alph*), ref=(\alph*), itemsep=0pt]
+    \item 行列$\bA$の対角化行列$\bP$と対角化後の行列$\bB$を求めなさい。
+    \item $\bA^n$と$\bB^n$の関係を示しなさい。
+    \item \label{item:2018s-l-1-c}行列$\bB$が逆行列を持つ条件を答え、逆行列$\bB^{-1}$を求めなさい。
+    \item \ref{item:2018s-l-1-c}の条件のとき、行列$\bA$の逆行列$\bA^{-1}$と$\bB^{-1}$との関係を示しなさい。
+    \item \ref{item:2018s-l-1-c}の条件が満たされないとき、行列$\bA$の零空間（核）の次元を答えなさい。
+    \item \ref{item:2018s-l-1-c}の条件が満たされないとき、行列$\bA$の階数（ランク）を答えなさい。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\alph*)]
+    \item 固有方程式$\det(\bA - \grl\bE) = 0$より
+    \begin{align}
+      \det(\bA - \grl\bE)
+      &= (\gra - \grl)\biggl\{\biggl(\frac{36}{5} - \grl\biggr)\biggl(\frac{29}{5} - \grl\biggr) - \frac{144}{25}\biggr\} \\
+      &= (\gra - \grl)(\grl^2 - 13\grl + 36) \\
+      &= (\gra - \grl)(\grl - 4)(\grl - 9) = 0
+    \end{align}
+    \begin{gather}
+      \therefore \grl = 4,\,9,\,\gra
+    \end{gather}
+    \begin{enumerate}[label=(\roman*)]
+      \item $\grl = 4$のとき、固有ベクトル$\bu_1 = \{x,\,y,\,z\}^{\top}$は
+      \begin{gather}
+        \frac{1}{5}\bmat{
+          16 & -12 & 0 \\
+          -12 & 9 & 0 \\
+          0 & 0 & 5\gra - 20
+        }\bu_1 = \bzv
+      \end{gather}
+      より$4x - 3y = 0,\,(\gra - 4)z = 0$であるので、正規化して
+      \begin{gather}
+        \bu_1 = \frac{1}{5}\Bmat{3 \\ 4 \\ 0}
+      \end{gather}
+      \item $\grl = 9$のとき、固有ベクトル$\bu_2 = \{x,\,y,\,z\}^{\top}$は
+      \begin{gather}
+        \frac{1}{5}\bmat{
+          -9 & -12 & 0 \\
+          -12 & -16 & 0 \\
+          0 & 0 & 5\gra - 45
+        }\bu_2 = \bzv
+      \end{gather}
+      より$3x + 4y = 0,\,(\gra - 9)z = 0$であるので、正規化して
+      \begin{gather}
+        \bu_2 = \frac{1}{5}\Bmat{-4 \\ 3 \\ 0}
+      \end{gather}
+      \item $\grl = \gra$のとき、$\bA$の第3列は$\gra\{0,\,0,\,1\}^{\top}$であるので
+      \begin{gather}
+        \bu_3 = \Bmat{0 \\ 0 \\ 1}
+      \end{gather}
+    \end{enumerate}
+    なお、$\gra = 4,\,9$のときも$\bu_1,\,\bu_2,\,\bu_3$は互いに直交する固有ベクトルである。
+    よって、対角化行列$\bP := [\bu_1,\,\bu_2,\,\bu_3]$は直交行列で$\bP^{-1} = \bP^{\top}$であり
+    \begin{gather}
+      \bP = \frac{1}{5}\bmat{
+        3 & -4 & 0 \\
+        4 & 3 & 0 \\
+        0 & 0 & 5
+      },\quad
+      \bB = \bP^{-1}\bA\bP = \bmat{
+        4 & 0 & 0 \\
+        0 & 9 & 0 \\
+        0 & 0 & \gra
+      }
+    \end{gather}
+    \item $\bB = \bP^{-1}\bA\bP$より
+    \begin{gather}
+      \bB^n = (\bP^{-1}\bA\bP)(\bP^{-1}\bA\bP)\cdots(\bP^{-1}\bA\bP) = \bP^{-1}\bA^n\bP
+    \end{gather}
+    すなわち
+    \begin{gather}
+      \bA^n = \bP\bB^n\bP^{-1} = \bP\bmat{
+        4^n & 0 & 0 \\
+        0 & 9^n & 0 \\
+        0 & 0 & \gra^n
+      }\bP^{\top}
+    \end{gather}
+    \item $\det\bB = 36\gra$より、$\bB$が逆行列を持つ条件は$\gra\neq 0$であり、このとき
+    \begin{gather}
+      \bB^{-1} = \bmat{
+        1/4 & 0 & 0 \\
+        0 & 1/9 & 0 \\
+        0 & 0 & 1/\gra
+      }
+    \end{gather}
+    \item $\gra\neq 0$のとき$\det\bA = \det\bB\neq 0$より$\bA^{-1}$は存在し、
+    \begin{gather}
+      \bA^{-1} = (\bP\bB\bP^{-1})^{-1} = \bP\bB^{-1}\bP^{-1}
+    \end{gather}
+    すなわち$\bB^{-1} = \bP^{-1}\bA^{-1}\bP$である。
+    \item $\gra = 0$のとき
+    \begin{gather}
+      \Ker\bA = \Dset{\bx\in\bbR^3\relmiddle \bA\bx = \bzv} = \Dset{t\bu_3\relmiddle t\in\bbR}
+    \end{gather}
+    であるので、零空間の次元は$\dim\Ker\bA = 1$
+    \item 次元定理より
+    \begin{gather}
+      \rank\bA = 3 - \dim\Ker\bA = 2
+    \end{gather}
+  \end{enumerate}
+\end{ans*}

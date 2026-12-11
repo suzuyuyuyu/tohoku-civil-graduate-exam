@@ -1,0 +1,221 @@
+\section{2000秋}
+\subsection{微分積分}
+\prob{
+  微分せよ。
+  \begin{gather}
+    y(x) = \sin(\cos x) \label{eq:q-2000a-calculus-1}
+  \end{gather}
+}
+\begin{ans*}
+  \begin{gather}
+    y'(x) = -\cos(\cos x)\sin x
+  \end{gather}
+\end{ans*}
+
+\prob{
+  関数$f(x,y)$が
+  \begin{gather}
+    \nabla^{2}f = 0,\quad \nabla^{2} = \frac{\pd^2}{\pd x^2} + \frac{\pd^2}{\pd y^2}
+  \end{gather}
+  を満たしているとき、次の値を求めよ。
+  \begin{gather}
+    \nabla^{4}(yf),\quad \nabla^{4} = \nabla^{2}\cdot \nabla^{2}
+  \end{gather}
+}
+\begin{ans*}
+  $\nabla^{2}y = 0$および$\nabla^{2}f = 0$より
+  \begin{align}
+    \nabla^{2}(yf)
+    &= y\nabla^{2}f + 2\frac{\pd y}{\pd x}\frac{\pd f}{\pd x} + 2\frac{\pd y}{\pd y}\frac{\pd f}{\pd y} + f\nabla^{2}y \\
+    &= 2\frac{\pd f}{\pd y}
+  \end{align}
+  である。ゆえに、
+  \begin{align}
+    \nabla^{4}(yf)
+    &= \nabla^{2}\biggl(2\frac{\pd f}{\pd y}\biggr) \\
+    &= 2\frac{\pd}{\pd y}\bigl(\nabla^{2}f\bigr) \\
+    &= 0
+  \end{align}
+\end{ans*}
+
+\prob{
+  積分せよ。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+    \item $\disp \int x\sqrt{4x^2 + 9}dx$
+    \item $\disp \int \frac{1}{\sqrt{a^2 - x^2}}dx$
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $t = 4x^2 + 9$とおくと$dt = 8x\,dx$より
+    \begin{align}
+      \int x\sqrt{4x^2 + 9}\,dx
+      &= \frac{1}{8}\int \sqrt{t}\,dt \\
+      &= \frac{1}{12}t^{3/2} + C \\
+      &= \frac{1}{12}\bigl(4x^2 + 9\bigr)^{3/2} + C
+    \end{align}
+    \item $a > 0$として、$x = a\sin\grt\,(-\pi/2 < \grt < \pi/2)$とおくと
+    $dx = a\cos\grt\,d\grt$、$\sqrt{a^2 - x^2} = a\cos\grt$より
+    \begin{align}
+      \int \frac{1}{\sqrt{a^2 - x^2}}\,dx
+      &= \int \frac{a\cos\grt}{a\cos\grt}\,d\grt \\
+      &= \grt + C \\
+      &= \sin^{-1}\frac{x}{a} + C
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+
+\newpage
+\subsection{線形代数}
+\prob{
+  $n\tm n$の行列$[\bA]^{2} = [\bA][\bA]$の逆が$n\tm n$の行列$[\bB]$のとき、
+  $[\bA]$の逆が$[\bA\bB]$であることを示せ。
+}
+\begin{ans*}
+  $[\bA]^{2}[\bB] = [\bI]$より
+  \begin{gather}
+    \bigl(\det[\bA]\bigr)^{2}\det[\bB] = \det\bigl([\bA]^{2}[\bB]\bigr) = 1
+  \end{gather}
+  であるので、$\det[\bA]\neq 0$であり$[\bA]$の逆$[\bA]^{-1}$が存在する。ゆえに、
+  \begin{align}
+    [\bA]^{-1}
+    &= [\bA]^{-1}[\bA]^{2}[\bB] \\
+    &= [\bA][\bB] \\
+    &= [\bA\bB]
+  \end{align}
+  より、$[\bA]$の逆は$[\bA\bB]$である。
+\end{ans*}
+
+\prob{
+  ベクトル$[\bd]^{\rm{T}} = [1 ~ -1 ~ 1]$と次の$3\tm 3$の正方行列$[\bC]$について以下の問いに答えよ。
+  \begin{gather}
+    [\bC] = \begin{bmatrix}
+      1 & 2 & 0 \\
+      2 & 2 & 0 \\
+      0 & 0 & 1
+    \end{bmatrix}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item 行列$[\bC]$の行列式の値（$\det([\bC])$）と階数（$\rank([\bC])$）を求めよ。
+    \item 次の各演算を行え。
+    \begin{enumerate}[label=(\alph*), ref=(\alph*), itemsep=0pt]
+      \item $[\bd]^{\rm{T}}[\bd]$
+      \item $[\bd][\bd]^{\rm{T}}$
+      \item $([\bC][\bd])^{\rm{T}}[\bd]$
+    \end{enumerate}
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 第3列で余因子展開して
+    \begin{gather}
+      \det([\bC]) = 1\cdot(1\cdot 2 - 2\cdot 2) = -2
+    \end{gather}
+    であり、$\det([\bC])\neq 0$より$\rank([\bC]) = 3$である。
+    \item
+    \begin{enumerate}[label=(\alph*)]
+      \item
+      \begin{gather}
+        [\bd]^{\rm{T}}[\bd] = 1 + 1 + 1 = 3
+      \end{gather}
+      \item
+      \begin{gather}
+        [\bd][\bd]^{\rm{T}} = \bmat{
+          1 & -1 & 1 \\
+          -1 & 1 & -1 \\
+          1 & -1 & 1
+        }
+      \end{gather}
+      \item
+      \begin{gather}
+        [\bC][\bd] = \Bmat{-1 \\ 0 \\ 1}
+      \end{gather}
+      より
+      \begin{gather}
+        ([\bC][\bd])^{\rm{T}}[\bd] = -1 + 0 + 1 = 0
+      \end{gather}
+    \end{enumerate}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  次の行列について以下の問いに答えよ。
+  \begin{gather}
+    [\bA] = \begin{bmatrix}
+      1 & 0 & -1 \\
+      0 & 1 & 1 \\
+      0 & 0 & 2
+    \end{bmatrix}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item すべての固有値とその重複度を求めよ。
+    \item 対応する固有ベクトルを求めよ。
+    \item 固有値を用いてこの行列$[\bA]$を対角化せよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $[\bA]$は上三角行列であるので、固有方程式は
+    \begin{gather}
+      \det([\bA] - \grl[\bI]) = (1 - \grl)^{2}(2 - \grl) = 0
+    \end{gather}
+    よって、固有値は$\grl = 1$（重複度2）、$\grl = 2$（重複度1）である。
+    \item
+    \begin{enumerate}[label=(\roman*)]
+      \item $\grl = 1$のとき固有ベクトル$\bu = \{x,\,y,\,z\}^{\rm{T}}$は
+      \begin{gather}
+        \bmat{
+          0 & 0 & -1 \\
+          0 & 0 & 1 \\
+          0 & 0 & 1
+        }\bu = \bzv \\
+        z = 0 \\
+        \bu = s\Bmat{1 \\ 0 \\ 0} + t\Bmat{0 \\ 1 \\ 0}\quad(s,t\in\bbR \land (s,t)\neq(0,0))
+      \end{gather}
+      \item $\grl = 2$のとき固有ベクトル$\bu = \{x,\,y,\,z\}^{\rm{T}}$は
+      \begin{gather}
+        \bmat{
+          -1 & 0 & -1 \\
+          0 & -1 & 1 \\
+          0 & 0 & 0
+        }\bu = \bzv \\
+        \begin{dcases*}
+          -x - z = 0 \\
+          -y + z = 0
+        \end{dcases*} \\
+        \bu = t\Bmat{-1 \\ 1 \\ 1}\quad(t\in\bbR\backslash\{0\})
+      \end{gather}
+    \end{enumerate}
+    \item (2)の固有ベクトルを並べた行列$[\bP]$とその逆行列は
+    \begin{gather}
+      [\bP] = \bmat{
+        1 & 0 & -1 \\
+        0 & 1 & 1 \\
+        0 & 0 & 1
+      },\quad
+      [\bP]^{-1} = \bmat{
+        1 & 0 & 1 \\
+        0 & 1 & -1 \\
+        0 & 0 & 1
+      }
+    \end{gather}
+    であるので、
+    \begin{align}
+      [\bP]^{-1}[\bA][\bP]
+      &= \bmat{
+        1 & 0 & 1 \\
+        0 & 1 & -1 \\
+        0 & 0 & 2
+      }[\bP] \\
+      &= \bmat{
+        1 & 0 & 0 \\
+        0 & 1 & 0 \\
+        0 & 0 & 2
+      }
+    \end{align}
+    と対角化できる。
+  \end{enumerate}
+\end{ans*}

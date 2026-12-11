@@ -54,9 +54,28 @@
 \usepackage{framed}
 \usepackage{ascmac}
 \usepackage{fancybox}
+\usepackage{tcolorbox} % 問題文の枠
+\tcbuselibrary{most}
 
 % ページスタイルのため
 \usepackage{fancyhdr}
+% ヘッダー左に section、右に subsection の見出しだけを出す（番号は付けない）
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\subsectionmark}[1]{\markright{#1}}
+% メインのページスタイル
+\fancypagestyle{mainPS}{%
+  \fancyhf{}%
+  \fancyhead[L]{\leftmark}%
+  \fancyhead[R]{\rightmark}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0.0pt}%
+}
+% appendix のページスタイル
+\fancypagestyle{appendixPS}{%
+  \fancyhf{}%
+  \fancyfoot[C]{appendix\:\raisebox{1pt}{-}\thepage}%
+  \renewcommand{\headrulewidth}{0.0pt}%
+}
 \usepackage{lastpage}
 \usepackage{color}
 
@@ -93,3 +112,7 @@
 % 2:問題番号を表示しない 3:する
 \setcounter{tocdepth}{2}
 % \setcounter{tocdepth}{3}
+
+% -------------------------------------------------------%
+% 目次の書式
+\input{toc-style}

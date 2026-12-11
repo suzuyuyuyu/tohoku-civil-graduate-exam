@@ -1,0 +1,330 @@
+\section{2026春}
+
+\setcounter{yearcounter}{2026}
+
+\subsection{微分積分}
+\prob{%
+  次の極限値をそれぞれ求めよ。
+  \begin{enumerate}[label=(\arabic*)]
+    \item \dm{\lim_{x\to 0}\frac{x - \sin x}{x^3}}
+    \item \dm{\lim_{x\to 0}\left(\frac{\tan x}{x}\right)^{1/x^2}}
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $x = 0$まわりのテイラー展開\dm{\sin x = x - \frac{x^3}{3!} + O(x^5)}より
+    \begin{align}
+      \lim_{x\to 0}\frac{x - \sin x}{x^3}
+      &= \lim_{x\to 0}\frac{\cfrac{x^3}{6} + O(x^5)}{x^3} \\
+      &= \frac{1}{6}
+    \end{align}
+    \item $x = 0$まわりのテイラー展開\dm{\tan x = x + \frac{x^3}{3} + O(x^5)}より
+    \begin{gather}
+      \frac{\tan x}{x} = 1 + \frac{x^2}{3} + O(x^4)
+    \end{gather}
+    である。$x\neq 0$の近くで$\tan x/x > 0$であるので、対数をとって
+    \begin{align}
+      \lim_{x\to 0}\frac{1}{x^2}\log\frac{\tan x}{x}
+      &= \lim_{x\to 0}\frac{1}{x^2}\log\biggl(1 + \frac{x^2}{3} + O(x^4)\biggr) \\
+      &= \lim_{x\to 0}\frac{1}{x^2}\biggl(\frac{x^2}{3} + O(x^4)\biggr) \\
+      &= \frac{1}{3}
+    \end{align}
+    ゆえに、求める極限は
+    \begin{gather}
+      \lim_{x\to 0}\left(\frac{\tan x}{x}\right)^{1/x^2} = e^{1/3}
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+\prob{%
+  次式で定められる$x$の関数$y$について、\dm{\frac{dy}{dx}}を求めよ。
+  ここで、$\log(\bullet)$は自然対数を表す。
+  \begin{gather}
+    \log xy - x + y = 0
+  \end{gather}
+}
+\begin{ans*}
+  $xy > 0$のもとで$\log xy = \log|x| + \log|y|$であるので、両辺を$x$で微分して
+  \begin{gather}
+    \frac{1}{x} + \frac{1}{y}\frac{dy}{dx} - 1 + \frac{dy}{dx} = 0 \\
+    \frac{1 + y}{y}\frac{dy}{dx} = \frac{x - 1}{x} \\
+    \therefore \frac{dy}{dx} = \frac{(x - 1)y}{x(1 + y)}
+  \end{gather}
+\end{ans*}
+
+\prob{%
+  次に示す$xyz$空間の領域$D$を考える。以下の問いに答えよ。
+  \begin{gather}
+    D = \Dset{(x,y,z)\relmiddle x\geq 0,\, y\geq 0,\, z\geq 0,\, \sqrt{x} + \sqrt{y}\leq 1,\, z^2\leq xy}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 領域$D$を図示せよ。
+    \item 領域$D$の体積を求めよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $z\geq 0$より$z^2\leq xy \eqa 0\leq z\leq\sqrt{xy}$であるので、
+    領域$D$は$xy$平面上の領域
+    \begin{gather}
+      E = \Dset{(x,y)\relmiddle x\geq 0,\, y\geq 0,\, \sqrt{x} + \sqrt{y}\leq 1}
+    \end{gather}
+    の上で、曲面$z = \sqrt{xy}$と平面$z = 0$で挟まれた部分であり、下図。
+    \begin{figure}[H]\centering
+      \includegraphics[width=.5\linewidth]{./src/fig/basic/basic_2026_spring_d.pdf}
+    \end{figure}
+    \item (1)より求める体積$V$は
+    \begin{gather}
+      V = \iint_{E}\sqrt{xy}\,dxdy
+    \end{gather}
+    である。ここで、$x = u^2,\,y = v^2\,(u,v\geq 0)$と変数変換すると、
+    $E$は$\Dset{(u,v)\relmiddle u\geq 0,\, v\geq 0,\, u + v\leq 1}$に移り、$dxdy = 4uv\,dudv$であるので、
+    \begin{align}
+      V
+      &= \int_{0}^{1}\int_{0}^{1-u} uv\cdot 4uv\,dvdu \\
+      &= \int_{0}^{1}du\left[\frac{4}{3}u^2v^3\right]_{0}^{1-u} \\
+      &= \frac{4}{3}\int_{0}^{1}u^2(1 - u)^3\,du \\
+      &= \frac{4}{3}\cdot\frac{2!\,3!}{6!} \\
+      &= \frac{1}{45}
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+
+\prob{%
+  次に示す微分方程式をそれぞれ解け。
+  \begin{enumerate}[label=(\arabic*)]
+    \item $y' - y^2 - y = 0$
+    \item \dm{xy' - y + x\cos^2\frac{y}{x} = 0}
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $y\neq 0,\,-1$のとき、変数分離して
+    \begin{gather}
+      \frac{dy}{y(y + 1)} = dx \\
+      \int\biggl(\frac{1}{y} - \frac{1}{y + 1}\biggr)dy = \int dx \\
+      \log\left|\frac{y}{y + 1}\right| = x + C_{0} \\
+      \frac{y}{y + 1} = Ce^{x}\quad(C = \pm e^{C_{0}})
+    \end{gather}
+    よって、一般解は$C$を任意定数として
+    \begin{gather}
+      y = \frac{Ce^{x}}{1 - Ce^{x}}
+    \end{gather}
+    である。なお、$y = 0$は$C = 0$の場合に含まれ、$y = -1$も解（特異解）である。
+    \item 同次形より$y = ux$とおく。\dm{y' = u + x\frac{du}{dx}}を用いて
+    \begin{gather}
+      x\biggl(u + x\frac{du}{dx}\biggr) - ux + x\cos^2 u = 0 \\
+      x\frac{du}{dx} = -\cos^2 u
+    \end{gather}
+    $\cos u\neq 0$のとき、変数分離して
+    \begin{gather}
+      \frac{du}{\cos^2 u} = -\frac{dx}{x} \\
+      \tan u = -\log|x| + C
+    \end{gather}
+    よって、一般解は$C$を任意定数として
+    \begin{gather}
+      \tan\frac{y}{x} = C - \log|x|
+    \end{gather}
+    である。なお、$\cos u = 0$すなわち\dm{y = \biggl(n + \frac{1}{2}\biggr)\pi x\,(n\in\bbZ)}も解である。
+  \end{enumerate}
+\end{ans*}
+
+
+\newpage
+\subsection{線形代数}
+\prob{%
+  次の行列$\bA$およびベクトル$\bb$を考える。
+  \begin{gather}
+    \bA = \pmat{
+      1 & 1 & k \\
+      1 & k & 1 \\
+      k & 1 & 1
+    },\quad
+    \bb = \pmat{
+      1 \\ 1 \\ 1
+    }
+  \end{gather}
+  ただし、$k$は実定数である。以下の問いに答えよ。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 行列式$|\bA|$を求めよ。また、行列$\bA$が特異であるような$k$の値をすべて求めよ。
+    \item 連立一次方程式$\bA\bx = \bb$の解が無限個存在するような$k$の値を特定し、そのときの一般解を求めよ。
+    加えて、解が存在しないような$k$の値を特定し、その根拠を述べよ。
+    \item $k = 0$とした行列$\bA$を$\bA_{0}$とする。
+    $\bA_{0}$のすべての固有値とそれらに対応する固有ベクトルを求めよ。
+    さらに$\bP^{-1}\bA_{0}\bP = \bD$を満たす正則行列$\bP$と対角行列$\bD$を求めよ。
+    \item $k = 2$とした行列$\bA$を$\bA_{2}$とする。
+    $\bbR^3$内の単位立方体（1辺の長さが1の立方体）が、線形写像$f(\bx) = \bA_{2}\bx$によって写された後の図形の体積$V$を求めよ。
+    \item 次のベクトル$\{\bv_{1},\,\bv_{2},\,\bv_{3}\}$が$\bbR^3$の基底であることを示せ。
+    また、ベクトル$\bb$をこの基底を用いた座標系で表せ
+    （すなわち、$\bb = c_{1}\bv_{1} + c_{2}\bv_{2} + c_{3}\bv_{3}$となる係数$c_{1},\,c_{2},\,c_{3}$を求めよ）。
+    \begin{gather}
+      \bv_{1} = \pmat{1 \\ 1 \\ 0},\quad
+      \bv_{2} = \pmat{0 \\ 1 \\ 1},\quad
+      \bv_{3} = \pmat{1 \\ 0 \\ 1}
+    \end{gather}
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item サラスの方法より
+    \begin{align}
+      |\bA|
+      &= k + k + k - k^3 - 1 - 1 \\
+      &= -k^3 + 3k - 2 \\
+      &= -(k - 1)^2(k + 2)
+    \end{align}
+    よって、$\bA$が特異（$|\bA| = 0$）であるのは$k = 1,\,-2$のときである。
+    \item (1)より$k\neq 1,\,-2$のとき$\bA$は正則で、解はただ1つ存在する。
+    \begin{enumerate}[label=(\roman*)]
+      \item $k = 1$のとき、拡大係数行列$[\bA|\bb]$は
+      \begin{align}
+        [\bA|\bb]
+        &= \left[\begin{array}{ccc|c}
+          1 & 1 & 1 & 1 \\
+          1 & 1 & 1 & 1 \\
+          1 & 1 & 1 & 1
+        \end{array}\right]
+        \lra \left[\begin{array}{ccc|c}
+          1 & 1 & 1 & 1 \\
+          0 & 0 & 0 & 0 \\
+          0 & 0 & 0 & 0
+        \end{array}\right]
+      \end{align}
+      より$\rank\bA = \rank[\bA|\bb] = 1 < 3$であるので、解は無限個存在する。
+      $\bx = \{x_{1},\,x_{2},\,x_{3}\}^{\top}$とおくと$x_{1} + x_{2} + x_{3} = 1$であるので、一般解は
+      \begin{gather}
+        \bx = \pmat{1 \\ 0 \\ 0} + s\pmat{-1 \\ 1 \\ 0} + t\pmat{-1 \\ 0 \\ 1}\quad(s,t\in\bbR)
+      \end{gather}
+      \item $k = -2$のとき、拡大係数行列$[\bA|\bb]$を行基本変形すると
+      \begin{align}
+        [\bA|\bb]
+        &= \left[\begin{array}{ccc|c}
+          1 & 1 & -2 & 1 \\
+          1 & -2 & 1 & 1 \\
+          -2 & 1 & 1 & 1
+        \end{array}\right] \\
+        &\lra \left[\begin{array}{ccc|c}
+          1 & 1 & -2 & 1 \\
+          0 & -3 & 3 & 0 \\
+          0 & 3 & -3 & 3
+        \end{array}\right] \\
+        &\lra \left[\begin{array}{ccc|c}
+          1 & 1 & -2 & 1 \\
+          0 & -3 & 3 & 0 \\
+          0 & 0 & 0 & 3
+        \end{array}\right]
+      \end{align}
+      より$\rank\bA = 2\neq\rank[\bA|\bb] = 3$であるので、解は存在しない。
+      実際、3つの式の和をとると左辺は$0$、右辺は$3$となり矛盾する。
+    \end{enumerate}
+    以上より、解が無限個存在するのは$k = 1$、解が存在しないのは$k = -2$のときである。
+    \item 固有方程式$\det(\bA_{0} - \grl\bE) = 0$より
+    \begin{align}
+      \det(\bA_{0} - \grl\bE)
+      &= \vmat{
+        1 - \grl & 1 & 0 \\
+        1 & -\grl & 1 \\
+        0 & 1 & 1 - \grl
+      } \\
+      &= -\grl(1 - \grl)^2 - 2(1 - \grl) \\
+      &= -(\grl - 2)(\grl - 1)(\grl + 1) = 0
+    \end{align}
+    \begin{gather}
+      \therefore \grl = 2,\,1,\,-1
+    \end{gather}
+    \begin{enumerate}[label=(\roman*)]
+      \item $\grl = 2$のとき固有ベクトル$\bu = \{x,\,y,\,z\}^{\top}$は
+      \begin{gather}
+        \bmat{
+          -1 & 1 & 0 \\
+          1 & -2 & 1 \\
+          0 & 1 & -1
+        }\bu = \bzv \\
+        \bu = t\pmat{1 \\ 1 \\ 1}\quad(t\in\bbR\backslash\{0\})
+      \end{gather}
+      \item $\grl = 1$のとき固有ベクトル$\bu = \{x,\,y,\,z\}^{\top}$は
+      \begin{gather}
+        \bmat{
+          0 & 1 & 0 \\
+          1 & -1 & 1 \\
+          0 & 1 & 0
+        }\bu = \bzv \\
+        \bu = t\pmat{1 \\ 0 \\ -1}\quad(t\in\bbR\backslash\{0\})
+      \end{gather}
+      \item $\grl = -1$のとき固有ベクトル$\bu = \{x,\,y,\,z\}^{\top}$は
+      \begin{gather}
+        \bmat{
+          2 & 1 & 0 \\
+          1 & 1 & 1 \\
+          0 & 1 & 2
+        }\bu = \bzv \\
+        \bu = t\pmat{1 \\ -2 \\ 1}\quad(t\in\bbR\backslash\{0\})
+      \end{gather}
+    \end{enumerate}
+    よって、固有ベクトルを並べて
+    \begin{gather}
+      \bP = \pmat{
+        1 & 1 & 1 \\
+        1 & 0 & -2 \\
+        1 & -1 & 1
+      },\quad
+      \bP^{-1} = \frac{1}{6}\pmat{
+        2 & 2 & 2 \\
+        3 & 0 & -3 \\
+        1 & -2 & 1
+      }
+    \end{gather}
+    とすると、
+    \begin{align}
+      \bP^{-1}\bA_{0}\bP
+      &= \frac{1}{6}\pmat{
+        4 & 4 & 4 \\
+        3 & 0 & -3 \\
+        -1 & 2 & -1
+      }\bP \\
+      &= \pmat{
+        2 & 0 & 0 \\
+        0 & 1 & 0 \\
+        0 & 0 & -1
+      }
+      = \bD
+    \end{align}
+    \item 線形写像$f$による図形の体積は$|\det\bA_{2}|$倍となる。(1)より
+    \begin{gather}
+      \det\bA_{2} = -(2 - 1)^2(2 + 2) = -4
+    \end{gather}
+    であるので、単位立方体（体積1）が写された図形の体積は
+    \begin{gather}
+      V = |\det\bA_{2}|\cdot 1 = 4
+    \end{gather}
+    \item
+    \begin{gather}
+      \det[\bv_{1},\,\bv_{2},\,\bv_{3}]
+      = \vmat{
+        1 & 0 & 1 \\
+        1 & 1 & 0 \\
+        0 & 1 & 1
+      }
+      = 1 + 1 = 2 \neq 0
+    \end{gather}
+    より$\bv_{1},\,\bv_{2},\,\bv_{3}$は一次独立であり、$\bbR^3$の3つの一次独立なベクトルであるので$\bbR^3$の基底である。
+
+    また、$\bb = c_{1}\bv_{1} + c_{2}\bv_{2} + c_{3}\bv_{3}$を成分で書くと
+    \begin{gather}
+      \begin{dcases*}
+        c_{1} + c_{3} = 1 \\
+        c_{1} + c_{2} = 1 \\
+        c_{2} + c_{3} = 1
+      \end{dcases*}
+    \end{gather}
+    であり、3式の和より$c_{1} + c_{2} + c_{3} = 3/2$であるので、
+    \begin{gather}
+      c_{1} = c_{2} = c_{3} = \frac{1}{2}
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+

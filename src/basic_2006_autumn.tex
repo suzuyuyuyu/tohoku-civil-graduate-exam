@@ -1,0 +1,289 @@
+\section{2006秋}
+\subsection{微分積分}
+\prob{
+  微分方程式
+  \begin{gather}
+    \frac{d^2 y}{dx^2} + 3\frac{dy}{dx} - 4y =  -4x + 3
+  \end{gather}
+  において、境界条件
+  \begin{gather}
+    y(0) = 0, \quad \frac{dy}{dx}(0) = 1
+  \end{gather}
+  を満たす解を求めなさい。
+}
+\begin{ans*}
+  与えられた微分方程式の斉次形について、特性方程式より
+  \begin{gather}
+    \grl^2 + 3\grl - 4 = 0 \eqa \grl = 1,\,-4
+  \end{gather}
+  斉次解は\dm{y = Ae^{x} + Be^{-4x}}
+
+  また、特解を\dm{y_{\rm{p}} = px + q}とおいて与えられた微分方程式に代入すると
+  \begin{gather}
+    3p - 4(px + q) = -4x + 3 \\
+    p = 1,\quad q = 0
+  \end{gather}
+  よって、一般解は$A,\,B$を任意定数として
+  \begin{gather}
+    y = Ae^{x} + Be^{-4x} + x
+  \end{gather}
+  ここに、境界条件
+  \begin{gather}
+    y(0) = A + B = 0,\qquad
+    \frac{dy}{dx}(0) = A - 4B + 1 = 1
+  \end{gather}
+  より$A = B = 0$であるので、求める解は
+  \begin{gather}
+    y = x
+  \end{gather}
+\end{ans*}
+
+\prob{
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+    \item $\disp y = e^{\sqrt{1 + x^2 + x^4} + 4}$に対して$\disp \frac{dy}{dx}$を求めなさい。
+    \item $|x| = \log y$に対して$\disp \frac{dy}{dx}$を求めなさい。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 合成関数の微分より
+    \begin{align}
+      \frac{dy}{dx}
+      &= e^{\sqrt{1 + x^2 + x^4} + 4}\cdot\frac{2x + 4x^3}{2\sqrt{1 + x^2 + x^4}} \\
+      &= \frac{x(1 + 2x^2)}{\sqrt{1 + x^2 + x^4}}e^{\sqrt{1 + x^2 + x^4} + 4}
+    \end{align}
+    \item $y = e^{|x|}$であり、$x\geq 0$のとき$y = e^{x}$、$x < 0$のとき$y = e^{-x}$であるので
+    \begin{gather}
+      \frac{dy}{dx} =
+      \begin{dcases*}
+        e^{x} & if $x > 0$ \\
+        -e^{-x} & if $x < 0$
+      \end{dcases*}
+    \end{gather}
+    なお、$x = 0$では右微分係数が$1$、左微分係数が$-1$で一致しないので微分可能でない。
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  次の不定積分を$t = \sqrt{1 + e^x}$とおくことにより求めなさい。
+  \begin{gather}
+    \int {e^{2x}}{\sqrt{1 + e^x}}dx
+  \end{gather}
+}
+\begin{ans*}
+  $t = \sqrt{1 + e^x}$とおくと、$e^x = t^2 - 1$より$e^x\,dx = 2t\,dt$であるので
+  \begin{align}
+    \int e^{2x}\sqrt{1 + e^x}\,dx
+    &= \int e^x\sqrt{1 + e^x}\cdot e^x\,dx \\
+    &= \int (t^2 - 1)\,t\cdot 2t\,dt \\
+    &= \int \bigl(2t^4 - 2t^2\bigr)\,dt \\
+    &= \frac{2}{5}t^5 - \frac{2}{3}t^3 + C \\
+    &= \frac{2}{15}t^3\bigl(3t^2 - 5\bigr) + C \\
+    &= \frac{2}{15}\bigl(1 + e^x\bigr)^{\frac{3}{2}}\bigl(3e^x - 2\bigr) + C
+  \end{align}
+\end{ans*}
+
+\prob{
+  次の定積分を求めなさい。
+  \begin{gather}
+    \int_{0}^{1} \frac{x}{\sqrt{x + 1} - \sqrt{x}} dx
+  \end{gather}
+}
+\begin{ans*}
+  分母を有理化すると\dm{\frac{1}{\sqrt{x+1} - \sqrt{x}} = \sqrt{x+1} + \sqrt{x}}であるので
+  \begin{align}
+    \int_{0}^{1}\frac{x}{\sqrt{x + 1} - \sqrt{x}}\,dx
+    &= \int_{0}^{1}x\sqrt{x + 1}\,dx + \int_{0}^{1}x^{\frac{3}{2}}\,dx \\
+    &= \int_{1}^{2}(u - 1)\sqrt{u}\,du + \biggl[\frac{2}{5}x^{\frac{5}{2}}\biggr]_{0}^{1} \quad(u = x + 1) \\
+    &= \biggl[\frac{2}{5}u^{\frac{5}{2}} - \frac{2}{3}u^{\frac{3}{2}}\biggr]_{1}^{2} + \frac{2}{5} \\
+    &= \biggl(\frac{8\sqrt{2}}{5} - \frac{4\sqrt{2}}{3}\biggr) - \biggl(\frac{2}{5} - \frac{2}{3}\biggr) + \frac{2}{5} \\
+    &= \frac{4\sqrt{2} + 10}{15}
+  \end{align}
+\end{ans*}
+
+
+\newpage
+\subsection{線形代数}
+\prob{
+  次の行列$\bA$の行列式$|\bA|$を求め、$|\bA| = 0$となる条件を求めなさい。
+  \begin{gather}
+    \bA = \begin{pmatrix}
+      \gra & \beta & \grg & 1 \\
+      \beta & \gra & \beta & 1 \\
+      \grg & \beta & \gra & 1 \\
+      1 & 1 & 1 & 0
+    \end{pmatrix}
+  \end{gather}
+}
+\begin{ans*}
+  第1行と第3行から第2行を引いて、第4列について余因子展開すると
+  \begin{align}
+    |\bA|
+    &= \vmat{
+      \gra - \beta & \beta - \gra & \grg - \beta & 0 \\
+      \beta & \gra & \beta & 1 \\
+      \grg - \beta & \beta - \gra & \gra - \beta & 0 \\
+      1 & 1 & 1 & 0
+    } \\
+    &= \vmat{
+      \gra - \beta & \beta - \gra & \grg - \beta \\
+      \grg - \beta & \beta - \gra & \gra - \beta \\
+      1 & 1 & 1
+    }
+  \end{align}
+  ここで、$p = \gra - \beta,\,q = \grg - \beta$とおくと
+  \begin{align}
+    |\bA|
+    &= \vmat{
+      p & -p & q \\
+      q & -p & p \\
+      1 & 1 & 1
+    } \\
+    &= p(-p - p) + p(q - p) + q(q + p) \\
+    &= -3p^2 + 2pq + q^2 \\
+    &= -(p - q)(3p + q) \\
+    &= -(\gra - \grg)(3\gra - 4\beta + \grg)
+  \end{align}
+  よって、$|\bA| = 0$となる条件は
+  \begin{gather}
+    \gra = \grg \quad\text{または}\quad 3\gra - 4\beta + \grg = 0
+  \end{gather}
+\end{ans*}
+
+
+\prob{
+  2次形式
+  \begin{gather}
+    ax^2 + bxy + cy^2
+  \end{gather}
+  に関する以下の問いに答えなさい。
+  ただし、$a, b, c$はある定数である。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item この2次形式を$\bx^{\rm{T}}\bA\bx$と表すとき、2次の対称行列$\bA$を成分表示で与えなさい。
+    ただし、$\bx = (x,y)^{\rm{T}}$であり、
+    $(\cdot)^{\rm{T}}$は行列あるいはベクトル$(\cdot)$の転置を表すものとする。
+    \item 座標変換
+    \begin{gather}
+      \begin{pmatrix}
+        X \\[10pt] Y
+      \end{pmatrix}
+      =
+      \begin{pmatrix}
+       \disp \frac{1}{\sqrt{2}} & \disp -\frac{1}{\sqrt{2}} \\[10pt]
+       \disp \frac{1}{\sqrt{2}} & \disp \frac{1}{\sqrt{2}}
+      \end{pmatrix}
+      \begin{pmatrix}
+        x \\[10pt] y
+      \end{pmatrix}
+    \end{gather}
+    を用いて、$a = 5,\,b = 2,\,c = 5$に対し、$\bx^{\rm{T}}\bA\bx$を$\bX = (X,Y)^{\rm{T}}$
+    に関する2次形式に書き直し、この2次形式が正値であるかどうかを調べよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $xy$の係数を対称に分けて
+    \begin{gather}
+      \bA = \bmat{
+        a & \disp \frac{b}{2} \\[10pt]
+        \disp \frac{b}{2} & c
+      }
+    \end{gather}
+    \item 座標変換の行列を$\bP$とおくと、$\bP$は直交行列であるので\dm{\bx = \bP^{\rm{T}}\bX}であり
+    \begin{gather}
+      \bx^{\rm{T}}\bA\bx = \bX^{\rm{T}}\bP\bA\bP^{\rm{T}}\bX
+    \end{gather}
+    と表せる。$a = 5,\,b = 2,\,c = 5$のとき
+    \begin{align}
+      \bP\bA\bP^{\rm{T}}
+      &= \frac{1}{2}\bmat{
+        1 & -1 \\
+        1 & 1
+      }
+      \bmat{
+        5 & 1 \\
+        1 & 5
+      }
+      \bmat{
+        1 & 1 \\
+        -1 & 1
+      } \\
+      &= \frac{1}{2}\bmat{
+        4 & -4 \\
+        6 & 6
+      }
+      \bmat{
+        1 & 1 \\
+        -1 & 1
+      } \\
+      &= \bmat{
+        4 & 0 \\
+        0 & 6
+      }
+    \end{align}
+    であるので
+    \begin{gather}
+      \bx^{\rm{T}}\bA\bx = 4X^2 + 6Y^2
+    \end{gather}
+    よって、$\bX \neq \bzv$（すなわち$\bx\neq\bzv$）のとき$4X^2 + 6Y^2 > 0$であるので、この2次形式は正値である。
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  次の連立方程式を解きなさい。ただし、$C$はある定数である。
+  \begin{gather}
+    \begin{pmatrix}
+      1 & -2 & 3 \\
+      3 & -5 & 5 \\
+      1 & -1 & -1
+    \end{pmatrix}
+    \begin{pmatrix}
+      x \\ y \\ z
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+      6 \\ C \\ -4
+    \end{pmatrix}
+  \end{gather}
+}
+\begin{ans*}
+  拡大係数行列について行基本変形を行うと
+  \begin{align}
+    \left[\begin{array}{ccc|c}
+      1 & -2 & 3 & 6 \\
+      3 & -5 & 5 & C \\
+      1 & -1 & -1 & -4
+    \end{array}\right]
+    &\lra \left[\begin{array}{ccc|c}
+      1 & -2 & 3 & 6 \\
+      0 & 1 & -4 & C - 18 \\
+      0 & 1 & -4 & -10
+    \end{array}\right] \\
+    &\lra \left[\begin{array}{ccc|c}
+      1 & -2 & 3 & 6 \\
+      0 & 1 & -4 & -10 \\
+      0 & 0 & 0 & C - 8
+    \end{array}\right]
+  \end{align}
+  係数行列の階数は2であるので、解を持つのは$C = 8$のときに限る。
+  \begin{enumerate}[label=(\roman*)]
+    \item $C\neq 8$のとき、解なし。
+    \item $C = 8$のとき
+    \begin{gather}
+      \begin{dcases}
+        x - 2y + 3z = 6 \\
+        y - 4z = -10
+      \end{dcases}
+    \end{gather}
+    であるので、$z = t$とおくと
+    \begin{gather}
+      \therefore
+      \Bmat{x \\ y \\ z} =
+      \Bmat{
+        -14 + 5t \\ -10 + 4t \\ t
+      }\quad(t\in\bbR)
+    \end{gather}
+  \end{enumerate}
+\end{ans*}

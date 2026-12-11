@@ -1,0 +1,329 @@
+\section{2012秋}
+\subsection{微分積分}
+\prob{
+  $x$と$y$の関数
+  \begin{gather}
+    f = | 4y^2 - 4xy + 2x^2 - 2x + 1 | + | 2x |
+  \end{gather}
+  に関する次の問いに答えなさい。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item この関数を絶対値記号を用いない形で表しなさい。
+    \item この関数の最小値とそれを与える$x$と$y$の値を求めなさい。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 1つめの絶対値の中身は
+    \begin{gather}
+      4y^2 - 4xy + 2x^2 - 2x + 1 = (2y - x)^2 + (x - 1)^2 \geq 0
+    \end{gather}
+    であるので、
+    \begin{gather}
+      f =
+      \begin{dcases*}
+        4y^2 - 4xy + 2x^2 + 1 & if $x \geq 0$ \\
+        4y^2 - 4xy + 2x^2 - 4x + 1 & if $x < 0$
+      \end{dcases*}
+    \end{gather}
+    \item (1)より
+    \begin{gather}
+      f =
+      \begin{dcases*}
+        (2y - x)^2 + x^2 + 1 & if $x \geq 0$ \\
+        (2y - x)^2 + (x - 2)^2 - 3 & if $x < 0$
+      \end{dcases*}
+    \end{gather}
+    と表せる。
+    $x \geq 0$のとき$f \geq 1$であり、等号は$x = 0,\,y = 0$のときに成り立つ。
+    $x < 0$のとき$(x - 2)^2 > 4$より$f > 1$である。
+    ゆえに、$f$の最小値は$1$で、それを与えるのは$x = 0,\,y = 0$である。
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  $x$と$y$が
+  \begin{gather}
+    x^4 - 4 x^2 y +y^3 = 0,\,y > 0 \label{eq:2012autumn_relation}
+  \end{gather}
+  という関係式を満たすときに、下記の問いに答えなさい。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item 変数$t$を
+    \begin{gather}
+      t = \frac{x^2}{y}
+    \end{gather}
+    とおき、この関係式\eqref{eq:2012autumn_relation}を$t$と$y$に関する方程式に書き直しなさい。
+    \item 次の極限値を求めなさい。
+    \begin{gather}
+      \lim_{y \to 0} \frac{x^2}{y}
+    \end{gather}
+  \end{enumerate}
+}
+\begin{correction*}
+  原文の(2)では\dm{t = \frac{x^2}{y}}がどちらの枝をとるか指定されておらず極限値が一意に定まらないので、以下では両方の枝について求める。
+  （(1)の方程式は$y \to 0$で$t \to 0$と$t \to 4$の2つの解をもつため。）
+\end{correction*}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $x^2 = ty$を関係式に代入して
+    \begin{gather}
+      t^2y^2 - 4ty^2 + y^3 = 0
+    \end{gather}
+    $y > 0$より両辺を$y^2$で割って
+    \begin{gather}
+      t^2 - 4t + y = 0
+    \end{gather}
+    \item (1)より$0 < y \leq 4$で
+    \begin{gather}
+      t = 2 \pm \sqrt{4 - y}
+    \end{gather}
+    であり、いずれも$t \geq 0$を満たす。
+    ゆえに、求める極限値は
+    \begin{gather}
+      \lim_{y \to 0} \frac{x^2}{y} = \lim_{y \to 0}\bigl( 2 \pm \sqrt{4 - y} \bigr) = 4,\,0
+    \end{gather}
+    すなわち、$t = 2 + \sqrt{4 - y}$の枝に沿うとき$4$、$t = 2 - \sqrt{4 - y}$の枝に沿うとき$0$である。
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  次の不定積分を求めなさい。
+  \begin{gather}
+    \int \frac{16x^3}{x^8 - 4} dx
+  \end{gather}
+}
+\begin{ans*}
+  $t = x^4$とおくと$dt = 4x^3\,dx$であるので
+  \begin{align}
+    \int \frac{16x^3}{x^8 - 4} dx
+    &= \int \frac{4}{t^2 - 4}\,dt \\
+    &= \int \biggl( \frac{1}{t - 2} - \frac{1}{t + 2} \biggr) dt \\
+    &= \log|t - 2| - \log|t + 2| + C \\
+    &= \log\left| \frac{x^4 - 2}{x^4 + 2} \right| + C
+  \end{align}
+\end{ans*}
+
+\prob{
+  次の微分方程式を解きなさい。
+  \begin{gather}
+    \frac{d^3 y}{dx^3} - \frac{d^2 y}{dx^2} - 4\frac{dy}{dx} + 4y = x - 1
+  \end{gather}
+}
+\begin{ans*}
+  補助方程式
+  \begin{gather}
+    \grl^3 - \grl^2 - 4\grl + 4 = (\grl - 1)(\grl - 2)(\grl + 2) = 0
+  \end{gather}
+  より$\grl = 1,\,2,\,-2$であるので、
+  同次方程式の一般解は任意定数$A,\,B,\,C$を用いて
+  \begin{gather}
+    y = Ae^{x} + Be^{2x} + Ce^{-2x}
+  \end{gather}
+  特解を$y = ax + b$とおくと
+  \begin{gather}
+    -4a + 4(ax + b) = x - 1 \\
+    a = \frac{1}{4},\,b = 0
+  \end{gather}
+  よって、求める一般解は
+  \begin{gather}
+    y = Ae^{x} + Be^{2x} + Ce^{-2x} + \frac{x}{4}
+  \end{gather}
+\end{ans*}
+
+\newpage
+\subsection{線形代数}
+
+\prob{
+  下記に示す3次の正方行列について、固有値ならびに固有ベクトルを全て求めよ。
+  \begin{gather}
+    \bA = \begin{pmatrix}
+      1 & -1 & 4 \\
+      3 & 2 & -1 \\
+      2 & 1 & -1
+    \end{pmatrix}
+  \end{gather}
+}
+\begin{ans*}
+  固有方程式$\det(\bA - \grl\bE) = 0$より
+  \begin{align}
+    \det(\bA - \grl\bE)
+    &= (1-\grl)(2-\grl)(-1-\grl) + 2 + 12 - 8(2-\grl) + (1-\grl) + 3(-1-\grl) \\
+    &= -\grl^3 + 2\grl^2 + 5\grl - 6 \\
+    &= -(\grl - 1)(\grl + 2)(\grl - 3) = 0
+  \end{align}
+  より固有値は$\grl = 1,\,-2,\,3$である。
+  固有ベクトルを$\bu = (x,\,y,\,z)^{\top}$とする。
+  \begin{enumerate}[label=(\roman*)]
+    \item $\grl = 1$のとき
+    \begin{gather}
+      \pmat{
+        0 & -1 & 4 \\
+        3 & 1 & -1 \\
+        2 & 1 & -2
+      }\bu = \bzv \\
+      \begin{dcases*}
+        -y + 4z = 0 \\
+        3x + y - z = 0
+      \end{dcases*} \\
+      \bu = t\pmat{
+        -1 \\ 4 \\ 1
+      }\quad(t\in\bbR\backslash\{0\})
+    \end{gather}
+    \item $\grl = -2$のとき
+    \begin{gather}
+      \pmat{
+        3 & -1 & 4 \\
+        3 & 4 & -1 \\
+        2 & 1 & 1
+      }\bu = \bzv \\
+      \begin{dcases*}
+        3x - y + 4z = 0 \\
+        2x + y + z = 0
+      \end{dcases*} \\
+      \bu = t\pmat{
+        -1 \\ 1 \\ 1
+      }\quad(t\in\bbR\backslash\{0\})
+    \end{gather}
+    \item $\grl = 3$のとき
+    \begin{gather}
+      \pmat{
+        -2 & -1 & 4 \\
+        3 & -1 & -1 \\
+        2 & 1 & -4
+      }\bu = \bzv \\
+      \begin{dcases*}
+        -2x - y + 4z = 0 \\
+        3x - y - z = 0
+      \end{dcases*} \\
+      \bu = t\pmat{
+        1 \\ 2 \\ 1
+      }\quad(t\in\bbR\backslash\{0\})
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  3次の正方行列$\bA,\,\bB$に関する下記のそれぞれの式について、任意の行列に対して成立するか否かを示せ。
+  その際、成分表示が必要であれば、$a_{ij},\,b_{ij}\,(i,\,j=1,\,2,\,3)$などとせよ。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+    \item $\bA\bB = \bB\bA$
+    \item $(\bA\bB)^{t} = \bB^t \bA^t$
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 成立しない。
+    成分で表すと\dm{(\bA\bB)_{ij} = \sum_{k=1}^{3}a_{ik}b_{kj}},
+    \dm{(\bB\bA)_{ij} = \sum_{k=1}^{3}b_{ik}a_{kj}}であり、一般には一致しない。
+    実際、
+    \begin{gather}
+      \bA = \pmat{
+        0 & 1 & 0 \\
+        0 & 0 & 0 \\
+        0 & 0 & 0
+      },\quad
+      \bB = \pmat{
+        0 & 0 & 0 \\
+        1 & 0 & 0 \\
+        0 & 0 & 0
+      }
+    \end{gather}
+    とすると
+    \begin{gather}
+      \bA\bB = \pmat{
+        1 & 0 & 0 \\
+        0 & 0 & 0 \\
+        0 & 0 & 0
+      }
+      \neq
+      \pmat{
+        0 & 0 & 0 \\
+        0 & 1 & 0 \\
+        0 & 0 & 0
+      } = \bB\bA
+    \end{gather}
+    \item 成立する。
+    $(i,\,j)$成分を比較すると
+    \begin{align}
+      \bigl((\bA\bB)^{t}\bigr)_{ij}
+      &= (\bA\bB)_{ji} \\
+      &= \sum_{k=1}^{3}a_{jk}b_{ki} \\
+      &= \sum_{k=1}^{3}(\bB^t)_{ik}(\bA^t)_{kj} \\
+      &= (\bB^t\bA^t)_{ij}
+    \end{align}
+    であり、任意の$i,\,j$で一致するので$(\bA\bB)^{t} = \bB^t \bA^t$である。
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  下記の連立一次方程式を係数行列を用いて表示し、掃き出し法により解け。
+  その際、拡大係数行列の形式で表示しても良い。
+  \begin{gather}
+    3x + 6y - 5z = -3 \\
+    x - 2y + z = 3 \\
+    5x - 7y + 2z = 9
+  \end{gather}
+}
+\begin{ans*}
+  係数行列を用いて表すと
+  \begin{gather}
+    \pmat{
+      3 & 6 & -5 \\
+      1 & -2 & 1 \\
+      5 & -7 & 2
+    }
+    \pmat{
+      x \\ y \\ z
+    }
+    =
+    \pmat{
+      -3 \\ 3 \\ 9
+    }
+  \end{gather}
+  拡大係数行列に行基本変形を施して
+  \begin{align}
+    \left[\begin{array}{ccc|c}
+      3 & 6 & -5 & -3 \\
+      1 & -2 & 1 & 3 \\
+      5 & -7 & 2 & 9
+    \end{array}\right]
+    &\lra \left[\begin{array}{ccc|c}
+      1 & -2 & 1 & 3 \\
+      3 & 6 & -5 & -3 \\
+      5 & -7 & 2 & 9
+    \end{array}\right] \\
+    &\lra \left[\begin{array}{ccc|c}
+      1 & -2 & 1 & 3 \\
+      0 & 12 & -8 & -12 \\
+      0 & 3 & -3 & -6
+    \end{array}\right] \\
+    &\lra \left[\begin{array}{ccc|c}
+      1 & -2 & 1 & 3 \\
+      0 & 1 & -1 & -2 \\
+      0 & 3 & -2 & -3
+    \end{array}\right] \\
+    &\lra \left[\begin{array}{ccc|c}
+      1 & -2 & 1 & 3 \\
+      0 & 1 & -1 & -2 \\
+      0 & 0 & 1 & 3
+    \end{array}\right] \\
+    &\lra \left[\begin{array}{ccc|c}
+      1 & -2 & 0 & 0 \\
+      0 & 1 & 0 & 1 \\
+      0 & 0 & 1 & 3
+    \end{array}\right] \\
+    &\lra \left[\begin{array}{ccc|c}
+      1 & 0 & 0 & 2 \\
+      0 & 1 & 0 & 1 \\
+      0 & 0 & 1 & 3
+    \end{array}\right]
+  \end{align}
+  よって、求める解は
+  \begin{gather}
+    x = 2,\,y = 1,\,z = 3
+  \end{gather}
+\end{ans*}
+
+

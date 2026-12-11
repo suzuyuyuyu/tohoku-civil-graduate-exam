@@ -1,0 +1,323 @@
+\section{2025春}
+
+\setcounter{yearcounter}{2025}
+
+\subsection{微分積分}
+\prob{%
+  次の式は、深海の波の速度\dm{v}を与える。
+  最小速度を与える波長\dm{\grl}を求めなさい。
+  \begin{gather}
+    v = \sqrt{\frac{g\grl}{2\pi} + \frac{2\pi T}{\rho\grl}}
+  \end{gather}
+  ここで、\dm{g}は重力加速度、\dm{\grl}は波長、\dm{T}は水の表面張力、\dm{\rho}は密度である。
+  ただし、\dm{\grl>0}。
+}
+\begin{ans*}
+  $v>0$であるので、$v$が最小となるとき$v^2$も最小となる。
+  \begin{gather}
+    F(\grl) := v^2 = \frac{g\grl}{2\pi} + \frac{2\pi T}{\rho\grl}
+  \end{gather}
+  とおくと
+  \begin{gather}
+    F'(\grl) = \frac{g}{2\pi} - \frac{2\pi T}{\rho\grl^2},\quad
+    F''(\grl) = \frac{4\pi T}{\rho\grl^3} > 0
+  \end{gather}
+  より$F$は$\grl>0$で下に凸であり、$F'(\grl) = 0$となる点で最小となる。
+  \begin{gather}
+    \frac{g}{2\pi} = \frac{2\pi T}{\rho\grl^2} \\
+    \grl^2 = \frac{4\pi^2 T}{\rho g}
+  \end{gather}
+  $\grl>0$より、求める波長は
+  \begin{gather}
+    \grl = 2\pi\sqrt{\frac{T}{\rho g}}
+  \end{gather}
+\end{ans*}
+
+\prob{%
+  次の重積分について。以下の問に答えなさい。
+  \dm{e}は自然対数の底（ネイピア数）である。
+  \begin{gather}
+    \iint_D \frac{x+y}{y^2}e^{x+y}\,dxdy,\quad D = \Dset{(x,y)\relmiddle 0\leq x\leq y,\,1\leq y\leq 2}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 次の変数変換のヤコビアン\dm{\frac{\pd(u,v)}{\pd(x,y)}}を求めなさい。
+    \begin{gather}
+      \begin{dcases*}
+        u = x + y \\
+        v = \frac{x}{y}
+      \end{dcases*}\quad(x>0,\,y>0)
+    \end{gather}
+    \item 問(1)の変数変換によって積分領域\dm{D}が\dm{(u,v)}平面の領域\dm{S}へ写されるとする。
+    上記の重積分を領域\dm{S}での重積分に書きかえなさい。
+    \item 問(2)で求めた重積分を計算しなさい。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item
+    \begin{align}
+      \frac{\pd(u,v)}{\pd(x,y)}
+      &= \vmat{
+        \disp\ppar{u}{x} & \disp\ppar{u}{y} \\[8pt]
+        \disp\ppar{v}{x} & \disp\ppar{v}{y}
+      }
+      = \vmat{
+        1 & 1 \\[3pt]
+        \disp\frac{1}{y} & \disp -\frac{x}{y^2}
+      } \\
+      &= -\frac{x}{y^2} - \frac{1}{y} \\
+      &= -\frac{x+y}{y^2}
+    \end{align}
+    \item $u,\,v$について解くと
+    \begin{gather}
+      x = \frac{uv}{1+v},\quad y = \frac{u}{1+v}
+    \end{gather}
+    である。$0\leq x\leq y$より$0\leq v\leq 1$、$1\leq y\leq 2$より$1+v\leq u\leq 2(1+v)$であるので
+    \begin{gather}
+      S = \Dset{(u,v)\relmiddle 0\leq v\leq 1,\,1+v\leq u\leq 2(1+v)}
+    \end{gather}
+    また、(1)より
+    \begin{gather}
+      dxdy = \left|\frac{\pd(u,v)}{\pd(x,y)}\right|^{-1}dudv = \frac{y^2}{x+y}\,dudv
+    \end{gather}
+    であるので
+    \begin{align}
+      \iint_D \frac{x+y}{y^2}e^{x+y}\,dxdy
+      &= \iint_S \frac{x+y}{y^2}e^{u}\cdot\frac{y^2}{x+y}\,dudv \\
+      &= \iint_S e^{u}\,dudv
+    \end{align}
+    \item
+    \begin{align}
+      \iint_S e^{u}\,dudv
+      &= \int_{0}^{1}\int_{1+v}^{2+2v}e^{u}\,dudv \\
+      &= \int_{0}^{1}\bigl(e^{2+2v} - e^{1+v}\bigr)dv \\
+      &= \biggl[\frac{1}{2}e^{2+2v} - e^{1+v}\biggr]_{0}^{1} \\
+      &= \frac{1}{2}e^4 - e^2 - \frac{1}{2}e^2 + e \\
+      &= \frac{1}{2}e^4 - \frac{3}{2}e^2 + e
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+
+\prob{%
+  以下の問に答えなさい。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 次式で表れる楕円的放物面\dm{A}、柱面\dm{B}および平面\dm{C}によって囲まれた部分の体積を求めなさい。
+    ただし、\dm{a,b,c>0}。
+    \begin{gather}
+      A\colon z = \frac{x^2}{a^2} + \frac{y^2}{b^2},\quad B\colon c = \sqrt{x^2+y^2},\quad C\colon z = 0
+    \end{gather}
+    \item 3重積分により、閉曲面\dm{D}の囲む立体の体積を求めなさい。
+    ただし、\dm{a,b,c>0}。
+    \begin{gather}
+      D\colon \Bigl(\frac{x}{a}\Bigr)^{\frac{2}{3}} + \Bigl(\frac{y}{b}\Bigr)^{\frac{2}{3}} + \Bigl(\frac{z}{c}\Bigr)^{\frac{2}{3}} = 1
+    \end{gather}
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 求める体積$V_1$は、円板$x^2+y^2\leq c^2$上で$z=0$から$\disp z=\frac{x^2}{a^2}+\frac{y^2}{b^2}$までの部分の体積である。
+    極座標変換$x = r\cos\grt,\,y = r\sin\grt$を考えると
+    \begin{align}
+      V_1
+      &= \iint_{x^2+y^2\leq c^2}\biggl(\frac{x^2}{a^2}+\frac{y^2}{b^2}\biggr)dxdy \\
+      &= \int_{0}^{2\pi}\int_{0}^{c} r^3\biggl(\frac{\cos^2\grt}{a^2}+\frac{\sin^2\grt}{b^2}\biggr)drd\grt \\
+      &= \frac{c^4}{4}\biggl(\frac{\pi}{a^2}+\frac{\pi}{b^2}\biggr) \\
+      &= \frac{\pi c^4(a^2+b^2)}{4a^2b^2}
+    \end{align}
+    \item 立体は各座標面について対称であるので、$x,y,z\geq 0$の部分の体積の8倍を考える。
+    次の変数変換
+    \begin{gather}
+      \begin{dcases*}
+        x = a(r\sin\phi\cos\grt)^3 \\
+        y = b(r\sin\phi\sin\grt)^3 \\
+        z = c(r\cos\phi)^3
+      \end{dcases*}
+      \quad\Bigl(0\leq r\leq 1,\,0\leq\phi\leq\frac{\pi}{2},\,0\leq\grt\leq\frac{\pi}{2}\Bigr)
+    \end{gather}
+    を考えると、$\disp\Bigl(\frac{x}{a}\Bigr)^{\frac{2}{3}} + \Bigl(\frac{y}{b}\Bigr)^{\frac{2}{3}} + \Bigl(\frac{z}{c}\Bigr)^{\frac{2}{3}} = r^2$であり、ヤコビアンは
+    \begin{gather}
+      \frac{\pd(x,y,z)}{\pd(r,\phi,\grt)} = 27abc\,r^8\sin^5\phi\cos^2\phi\sin^2\grt\cos^2\grt
+    \end{gather}
+    である。ここで、
+    \begin{gather}
+      \int_{0}^{\pi/2}\sin^5\phi\cos^2\phi\,d\phi = \int_{0}^{1}(1-t^2)^2t^2\,dt = \frac{1}{3}-\frac{2}{5}+\frac{1}{7} = \frac{8}{105}\quad(t=\cos\phi) \\
+      \int_{0}^{\pi/2}\sin^2\grt\cos^2\grt\,d\grt = \frac{1}{8}\int_{0}^{\pi/2}(1-\cos4\grt)\,d\grt = \frac{\pi}{16}
+    \end{gather}
+    であるので、求める体積$V_2$は
+    \begin{align}
+      V_2
+      &= 8\int_{0}^{\pi/2}\int_{0}^{\pi/2}\int_{0}^{1}27abc\,r^8\sin^5\phi\cos^2\phi\sin^2\grt\cos^2\grt\,drd\phi d\grt \\
+      &= 8\cdot 27abc\cdot\frac{1}{9}\cdot\frac{8}{105}\cdot\frac{\pi}{16} \\
+      &= \frac{4}{35}\pi abc
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+
+
+\newpage
+\subsection{線形代数}
+\prob{%
+  次に示す線形写像\dm{f}について以下の問に答えよ。
+  \begin{gather}
+    f\colon \pmat{x \\ y \\ z} \mapsto \pmat{3x+2y-z \\ x+4y-2z}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 線形写像\dm{f}の表現行列を求めよ。
+    \item 線形写像\dm{f}の像\dm{\Im f}を求めよ。
+    \item 線形写像\dm{f}の核\dm{\Ker f}を求めよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item
+    \begin{gather}
+      \pmat{3x+2y-z \\ x+4y-2z} = \pmat{
+        3 & 2 & -1 \\
+        1 & 4 & -2
+      }\pmat{x \\ y \\ z}
+    \end{gather}
+    より、表現行列$\bA$は
+    \begin{gather}
+      \bA = \pmat{
+        3 & 2 & -1 \\
+        1 & 4 & -2
+      }
+    \end{gather}
+    \item
+    \begin{gather}
+      \bA \lra \pmat{
+        1 & 4 & -2 \\
+        0 & -10 & 5
+      } \lra \pmat{
+        1 & 0 & 0 \\
+        0 & 1 & -1/2
+      }
+    \end{gather}
+    より$\rank\bA = 2$であるので、$\dim\Im f = 2$であり
+    \begin{gather}
+      \Im f = \bbR^2
+    \end{gather}
+    \item (2)の行基本変形より、$\bA\bx = \bzv$は$x = 0,\,\disp y = \frac{1}{2}z$と同値であるので
+    \begin{gather}
+      \Ker f = \Dset{t\pmat{0 \\ 1 \\ 2}\relmiddle t\in\bbR}
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+\prob{%
+  次に示す2次形式の標準形を求めよ。
+  \begin{gather}
+    g(x,y) = 2x^2 - y^2 - 4xy
+  \end{gather}
+}
+\begin{ans*}
+  ${}$
+  \begin{gather}
+    g(x,y) = \pmat{x & y}\bA\pmat{x \\ y},\quad
+    \bA = \pmat{
+      2 & -2 \\
+      -2 & -1
+    }
+  \end{gather}
+  と表せる。
+  固有方程式$\det(\bA - \grl\bE) = 0$より
+  \begin{gather}
+    (2-\grl)(-1-\grl) - 4 = \grl^2 - \grl - 6 = (\grl - 3)(\grl + 2) = 0 \\
+    \grl = 3,\,-2
+  \end{gather}
+  それぞれの正規化された固有ベクトルは
+  \begin{align}
+    \grl = 3 \text{\:のとき} & \bu_1 = \frac{1}{\sqrt{5}}\pmat{2 \\ -1} \\
+    \grl = -2 \text{\:のとき} & \bu_2 = \frac{1}{\sqrt{5}}\pmat{1 \\ 2}
+  \end{align}
+  であるので、直交行列$\bP := [\bu_1,\,\bu_2]$を用いて
+  \begin{gather}
+    \pmat{x \\ y} = \bP\pmat{X \\ Y}
+  \end{gather}
+  と変換すると、$\bP^{\top}\bA\bP = \mathrm{diag}(3,\,-2)$より、求める標準形は
+  \begin{gather}
+    g = 3X^2 - 2Y^2
+  \end{gather}
+\end{ans*}
+
+\prob{%
+  次に示す4次元ベクトル\dm{\ba,\bb,\bc,\bd}を考える。
+  ベクトル\dm{\ba}と\dm{\bb}が張る部分空間を\dm{V}、ベクトル\dm{\bc}と\dm{\bd}が張る部分空間を\dm{W}とする。
+  以下の問に答えよ。
+  \begin{gather}
+    \ba = \pmat{1 \\ 2 \\ 0 \\ -1},\quad
+    \bb = \pmat{3 \\ 2 \\ 1 \\ 0},\quad
+    \bc = \pmat{5 \\ 1 \\ 2 \\ 2},\quad
+    \bd = \pmat{1 \\ -3 \\ 2 \\ 2}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 4つのベクトルの組\dm{\{\ba,\bb,\bc,\bd\}}は1次独立であるか、1次従属であるかを示せ。
+    その根拠も示すこと。
+    \item \dm{V}と\dm{W}それぞれの基底および次元を求めよ。
+    \item \dm{V+W}の基底および次元を求めよ。
+    \item \dm{V\cap W}の基底および次元を求めよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\bM := [\ba,\,\bb,\,\bc,\,\bd]$について行基本変形を行うと
+    \begin{align}
+      \bM
+      &= \pmat{
+        1 & 3 & 5 & 1 \\
+        2 & 2 & 1 & -3 \\
+        0 & 1 & 2 & 2 \\
+        -1 & 0 & 2 & 2
+      }
+      \lra \pmat{
+        1 & 3 & 5 & 1 \\
+        0 & -4 & -9 & -5 \\
+        0 & 1 & 2 & 2 \\
+        0 & 3 & 7 & 3
+      } \\
+      &\lra \pmat{
+        1 & 3 & 5 & 1 \\
+        0 & 1 & 2 & 2 \\
+        0 & 0 & -1 & 3 \\
+        0 & 0 & 1 & -3
+      }
+      \lra \pmat{
+        1 & 0 & 0 & -8 \\
+        0 & 1 & 0 & 8 \\
+        0 & 0 & 1 & -3 \\
+        0 & 0 & 0 & 0
+      }
+    \end{align}
+    より$\rank\bM = 3 < 4$であるので、$\{\ba,\bb,\bc,\bd\}$は1次従属である。
+    実際、上の結果より
+    \begin{gather}
+      8\ba - 8\bb + 3\bc + \bd = \bzv
+    \end{gather}
+    が成り立つ。
+    \item $\ba$と$\bb$、$\bc$と$\bd$はそれぞれ互いに平行でないので1次独立である。
+    よって、$V$の基底は$\{\ba,\,\bb\}$で$\dim V = 2$、
+    $W$の基底は$\{\bc,\,\bd\}$で$\dim W = 2$である。
+    \item $V+W$は$\ba,\bb,\bc,\bd$が張る部分空間である。
+    (1)の行基本変形より$\ba,\bb,\bc$は1次独立で、$\bd = -8\ba + 8\bb - 3\bc$であるので、
+    $V+W$の基底は$\{\ba,\,\bb,\,\bc\}$で$\dim(V+W) = 3$である。
+    \item 次元公式より
+    \begin{gather}
+      \dim(V\cap W) = \dim V + \dim W - \dim(V+W) = 2 + 2 - 3 = 1
+    \end{gather}
+    また、(1)の関係式より
+    \begin{gather}
+      8(\ba - \bb) = -(3\bc + \bd) = \pmat{-16 \\ 0 \\ -8 \\ -8}
+    \end{gather}
+    であり、これは$V$と$W$の両方に属する。
+    よって、$V\cap W$の基底は
+    \begin{gather}
+      \Bigl\{\pmat{2 \\ 0 \\ 1 \\ 1}\Bigr\}
+    \end{gather}
+    で、$\dim(V\cap W) = 1$である。
+  \end{enumerate}
+\end{ans*}
+

@@ -1,0 +1,259 @@
+\section{2003秋}
+\subsection{微分積分}
+\prob{
+  次の偏導関数を求めなさい。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+    \item $\log\sqrt{(x - a)^2 + (y - b)^2}$
+    \item $\disp y^2 \tan^{-1}\biggl(\frac{x}{y}\biggr)$
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item \dm{f = \log\sqrt{(x - a)^2 + (y - b)^2} = \frac{1}{2}\log\bigl\{(x - a)^2 + (y - b)^2\bigr\}}とおくと
+    \begin{gather}
+      \frac{\pd f}{\pd x} = \frac{x - a}{(x - a)^2 + (y - b)^2},\quad
+      \frac{\pd f}{\pd y} = \frac{y - b}{(x - a)^2 + (y - b)^2}
+    \end{gather}
+    \item \dm{g = y^2 \tan^{-1}\biggl(\frac{x}{y}\biggr)}とおくと
+    \begin{align}
+      \frac{\pd g}{\pd x}
+      &= y^{2}\cdot\frac{1}{1 + (x/y)^{2}}\cdot\frac{1}{y} \\
+      &= \frac{y^{3}}{x^{2} + y^{2}} \\
+      \frac{\pd g}{\pd y}
+      &= 2y\tan^{-1}\biggl(\frac{x}{y}\biggr) + y^{2}\cdot\frac{1}{1 + (x/y)^{2}}\cdot\biggl(-\frac{x}{y^{2}}\biggr) \\
+      &= 2y\tan^{-1}\biggl(\frac{x}{y}\biggr) - \frac{xy^{2}}{x^{2} + y^{2}}
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  次の積分を求めなさい。
+  \begin{gather}
+    \iint_{D} \bigl(x^2 + y^2\bigr)^{-n} \,dxdy \quad D = \Dset{(x, y) \relmiddle b^2 \leq x^2 + y^2 \leq a^2}
+  \end{gather}
+}
+\begin{ans*}
+  $0 < b < a$とする。
+  極座標変換$x = r\cos\grt,\,y = r\sin\grt$を考えると、
+  \begin{gather}
+    D = \Dset{(r,\grt)\relmiddle b\leq r\leq a,\, 0\leq\grt\leq 2\pi}
+  \end{gather}
+  であり、$dxdy = r\,drd\grt$も考えて、
+  \begin{align}
+    \iint_{D} \bigl(x^2 + y^2\bigr)^{-n} \,dxdy
+    &= \int_{0}^{2\pi}\int_{b}^{a} r^{1-2n}\,drd\grt \\
+    &= 2\pi\int_{b}^{a} r^{1-2n}\,dr
+  \end{align}
+  よって、
+  \begin{enumerate}[label=(\roman*)]
+    \item $n\neq 1$のとき
+    \begin{align}
+      2\pi\int_{b}^{a} r^{1-2n}\,dr
+      &= 2\pi\left[\frac{r^{2-2n}}{2 - 2n}\right]_{b}^{a} \\
+      &= \frac{\pi}{1 - n}\bigl(a^{2-2n} - b^{2-2n}\bigr)
+    \end{align}
+    \item $n = 1$のとき
+    \begin{align}
+      2\pi\int_{b}^{a} \frac{1}{r}\,dr
+      &= 2\pi\log\frac{a}{b}
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  次の微分方程式を解きなさい。
+  \begin{gather}
+    y'' - 3y' + 2y = e^x + \sin x
+  \end{gather}
+}
+\begin{ans*}
+  補助方程式$\grl^{2} - 3\grl + 2 = (\grl - 1)(\grl - 2) = 0$より、
+  斉次方程式の一般解は任意定数$C_{1},\,C_{2}$を用いて
+  \begin{gather}
+    y = C_{1}e^{x} + C_{2}e^{2x}
+  \end{gather}
+  である。
+
+  次に特殊解を求める。$e^{x}$は補助方程式の単根$\grl = 1$に対応するので、
+  特殊解を$y_{p} = Axe^{x} + B\cos x + D\sin x$とおくと
+  \begin{gather}
+    y_{p}' = A(1 + x)e^{x} - B\sin x + D\cos x \\
+    y_{p}'' = A(2 + x)e^{x} - B\cos x - D\sin x
+  \end{gather}
+  より、
+  \begin{gather}
+    y_{p}'' - 3y_{p}' + 2y_{p} = -Ae^{x} + (B - 3D)\cos x + (3B + D)\sin x
+  \end{gather}
+  である。これが$e^{x} + \sin x$と恒等的に等しいので、
+  \begin{gather}
+    -A = 1,\quad B - 3D = 0,\quad 3B + D = 1 \\
+    \therefore A = -1,\quad B = \frac{3}{10},\quad D = \frac{1}{10}
+  \end{gather}
+  以上より、求める一般解は
+  \begin{gather}
+    y = C_{1}e^{x} + C_{2}e^{2x} - xe^{x} + \frac{1}{10}(3\cos x + \sin x)
+  \end{gather}
+\end{ans*}
+
+\newpage
+\subsection{線形代数}
+\prob{
+  以下の\ref{2003autumn_l_c1}、\ref{2003autumn_l_c2}は$(m\tm n)$行列$\bA$に関する事実である。
+  \begin{enumerate}[label={[c\arabic*]}, ref={[c\arabic*]}, itemsep=1pt]
+    \item \label{2003autumn_l_c1}
+    $\bA$による像ベクトル$\bA\bx \in R^{m}$（$\bx \in R^{n}$）全体の集合を$\bA$の像といい、
+    $\im \bA$と表す。$\im \bA$は$R^{m}$の部分空間になる。
+    $\bA$の$n$個の列ベクトルを$\ba_{1},\, \ba_{2}, \cdots,\, \ba_{n}$と表すならば、
+    任意のベクトル$\by\in\im\bA$はその一次結合$\by = \beta_{1}\ba_{1} + \beta_{2}\ba_{2} + \cdots + \beta_{n}\ba_{n}$によって表される。
+    \item \label{2003autumn_l_c2}
+    $\bA\bx = \bzv$となるようなベクトル$\bx\in R^{n}$の集合を$\bA$の核といい、$\ker \bA$と表す。
+    $\ker \bA$は$R^{n}$の部分空間になる。
+  \end{enumerate}
+
+  \ref{2003autumn_l_c1}、\ref{2003autumn_l_c2}を参考にして以下の設問に答えよ。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+    \item 方程式$\bA\bx = \bb$の解$\bx$が存在するならば$\bb$はどの空間に属しているか？
+    \item $\im \bA$に含まれる任意のベクトル$\by$と、
+    $\bA$の転置行列の核$\ker \bA^{T}$に含まれる任意ベクトル$\bz$の内積について
+    $\by^{T}\bz = 0$が成立することを証明せよ。
+    \item
+    $\disp \bA = \begin{bmatrix} 1 & -1 \\ 1 & 2 \\ 2 & 1 \end{bmatrix}$、
+    $\disp \bb = \begin{Bmatrix} p \\ q \\ r \end{Bmatrix}$のとき、解$\bx$が存在するために$\bb$の成分
+    $p,\, q,\, r$が満たすべき関係式を求めよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\bb = \bA\bx$と表せるので、$\bb$は$\bA$の像$\im\bA$に属する。
+    \item $\by\in\im\bA$より、ある$\bx\in R^{n}$を用いて$\by = \bA\bx$と表せる。
+    また、$\bz\in\ker\bA^{T}$より$\bA^{T}\bz = \bzv$である。ゆえに、
+    \begin{align}
+      \by^{T}\bz
+      &= (\bA\bx)^{T}\bz \\
+      &= \bx^{T}\bA^{T}\bz \\
+      &= \bx^{T}\bzv \\
+      &= 0
+    \end{align}
+    \item 解$\bx$が存在するのは$\rank\bA = \rank[\bA|\bb]$のときである。
+    拡大係数行列$[\bA|\bb]$を行基本変形すると
+    \begin{align}
+      [\bA|\bb]
+      &= \left[\begin{array}{cc|c}
+        1 & -1 & p \\
+        1 & 2 & q \\
+        2 & 1 & r
+      \end{array}\right] \\
+      &\lra \left[\begin{array}{cc|c}
+        1 & -1 & p \\
+        0 & 3 & q - p \\
+        0 & 3 & r - 2p
+      \end{array}\right] \\
+      &\lra \left[\begin{array}{cc|c}
+        1 & -1 & p \\
+        0 & 3 & q - p \\
+        0 & 0 & r - p - q
+      \end{array}\right]
+    \end{align}
+    $\rank\bA = 2$であるので、求める関係式は
+    \begin{gather}
+      r = p + q
+    \end{gather}
+    である。なお、$\ker\bA^{T}$は$\{-1,\,-1,\,1\}^{T}$で張られるので、
+    これは(2)の$\bb^{T}\{-1,\,-1,\,1\}^{T} = 0$とも一致する。
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  正方行列$\disp \bB = \begin{bmatrix}
+    \disp \frac{34}{25} & -\disp \frac{12}{25} \\[10pt]
+    -\disp \frac{12}{25} & \disp \frac{41}{25}
+  \end{bmatrix}$について、以下の設問に答えよ。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+    \item $\bB$の固有値$\grl_{1},\,\grl_{2}\,(\grl_{1}\geq \grl_{2})$と、
+    これらに対応する単位長さの固有ベクトル$\bn_{1},\,\bn_{2}$を求めよ。
+    \item 上の$\bB$は
+    $(\be_{1}=\{ 1 ~ 0 \}^{T},\, \be_{2}=\{ 0 ~ 1 \}^{T})$
+    を基底としたときの表現行列である。$\bB$の固有ベクトルの組$(\bn_{1},\,\bn_{2})$を基底として選んだときの$\bB$の表現行列を示せ。
+    \item $\bB$の多項式
+    \begin{gather}
+      f(\bB) = \bB^{n+3} - 4\bB^{n+2} + 5\bB^{n+1} - 2\bB^{n} + \bB^{2} - 2\bB + 2\bI
+    \end{gather}
+    を計算せよ。なお、$\bI$は恒等行列$\disp \bI = \begin{bmatrix}
+      1 & 0 \\ 0 & 1
+    \end{bmatrix}$を表す。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 固有方程式$\det(\bB - \grl\bI) = 0$より
+    \begin{align}
+      \det(\bB - \grl\bI)
+      &= \biggl(\frac{34}{25} - \grl\biggr)\biggl(\frac{41}{25} - \grl\biggr) - \frac{144}{625} \\
+      &= \grl^{2} - 3\grl + 2 \\
+      &= (\grl - 2)(\grl - 1) = 0
+    \end{align}
+    \begin{gather}
+      \therefore \grl_{1} = 2,\quad \grl_{2} = 1
+    \end{gather}
+    \begin{enumerate}[label=(\roman*)]
+      \item $\grl_{1} = 2$のとき固有ベクトル$\bu = \{x,\,y\}^{T}$は
+      \begin{gather}
+        \frac{1}{25}\bmat{
+          -16 & -12 \\
+          -12 & -9
+        }\bu = \bzv \\
+        4x + 3y = 0 \\
+        \bn_{1} = \frac{1}{5}\Bmat{3 \\ -4}
+      \end{gather}
+      \item $\grl_{2} = 1$のとき固有ベクトル$\bu = \{x,\,y\}^{T}$は
+      \begin{gather}
+        \frac{1}{25}\bmat{
+          9 & -12 \\
+          -12 & 16
+        }\bu = \bzv \\
+        3x - 4y = 0 \\
+        \bn_{2} = \frac{1}{5}\Bmat{4 \\ 3}
+      \end{gather}
+    \end{enumerate}
+    ただし、$\bn_{1},\,\bn_{2}$はそれぞれ符号を反転したものでもよい。
+    \item $\bB\bn_{1} = 2\bn_{1},\,\bB\bn_{2} = \bn_{2}$であるので、
+    基底$(\bn_{1},\,\bn_{2})$に関する表現行列は
+    \begin{gather}
+      \bmat{
+        2 & 0 \\
+        0 & 1
+      }
+    \end{gather}
+    である。実際、$\bP = [\bn_{1},\,\bn_{2}]$とおくと$\bP^{-1} = \bP^{T}$であり、
+    \begin{gather}
+      \bP^{-1}\bB\bP = \bmat{
+        2 & 0 \\
+        0 & 1
+      }
+    \end{gather}
+    となる。
+    \item $\bB$の固有多項式は$\grl^{2} - 3\grl + 2$であるので、ケーリー・ハミルトンの定理より
+    \begin{gather}
+      \bB^{2} - 3\bB + 2\bI = \bm{O}
+    \end{gather}
+    である。ここで、
+    \begin{gather}
+      \bB^{3} - 4\bB^{2} + 5\bB - 2\bI = (\bB - \bI)(\bB^{2} - 3\bB + 2\bI) = \bm{O}
+    \end{gather}
+    であるので、
+    \begin{align}
+      f(\bB)
+      &= \bB^{n}\bigl(\bB^{3} - 4\bB^{2} + 5\bB - 2\bI\bigr) + \bB^{2} - 2\bB + 2\bI \\
+      &= \bB^{2} - 2\bB + 2\bI \\
+      &= (3\bB - 2\bI) - 2\bB + 2\bI \\
+      &= \bB \\
+      &= \frac{1}{25}\bmat{
+        34 & -12 \\
+        -12 & 41
+      }
+    \end{align}
+  \end{enumerate}
+\end{ans*}
