@@ -1,0 +1,99 @@
+\newpage
+\section{2024秋}
+\setcounter{yearcounter}{2024}
+
+\subsection{構造工学}
+\spprob{
+  下図のように、ヤング率$E=\SI{240}{GPa}$、ポアソン比$\nu=0.20$の等方線形弾性材料からなる
+  $\SI{100}{mm}\tm\SI{100}{mm}$の正方形平板が上下端を$y$\dspace 方向に固定されている（高さ$h$一定）。
+  平面応力状態を仮定して、以下の問いに答えなさい。
+  なお、応力とひずみの間には以下の関係式があるものとする。
+  \begin{align*}
+    \ve_x = \frac{\grs_x}{E} - \nu\frac{\grs_y}{E},\quad
+    \ve_y = \frac{\grs_y}{E} - \nu\frac{\grs_x}{E},\quad
+    \grg_{xy} = \frac{\tau_{xy}}{G}
+  \end{align*}
+  ここで、$\ve_x,\,\ve_y$は、それぞれ$x$と$y$方向の垂直ひずみ、および$\grg_{xy}$はせん断ひずみである。
+  また、$\grs_x,\,\grs_y$は、それぞれ$x$と$y$方向の垂直応力、および$\tau_{xy}$はせん断応力である。
+  なお、$G$はせん断弾性係数で$G=E/\{2(1+\nu)\}$で与えられる。
+
+  \begin{enumerate}[label=(\arabic*)]
+    \item 下図(a)に示すように、高さ$h$を固定し、板の上下端と左右端を平行に保ったまま
+    $x$方向垂直応力が一様に$\grs_x=\SI{100}{MPa}$になるように負荷したときの、$y$方向垂直応力$\grs_y$を求めよ。
+    \item 問(1)の状態で、$x$方向垂直ひずみ$\ve_x$と、変形後の板の幅（$x$方向長さ）を求めよ。
+    \item 下図(b)に示すように、高さ$h$を固定し、板の上下端を平行に保ったまま上端を$x$方向に$\SI{0.03}{mm}$動かしたときの
+    せん断ひずみ$\grg_{xy}$とせん断応力$\tau_{xy}$を求めよ。
+    \item 問(1)から問(3)の応力が同時に作用するとき、最大および最小主応力を求めよ。
+    \item 問(4)で求めた最大主応力が作用する面の方向角$\grt$を$x$軸から反時計回りにとるとき、
+    $\tan\grt$もしくは$\tan2\grt$を求めよ。
+  \end{enumerate}
+
+  \begin{figure}[H]\centering
+    \includegraphics[width=.85\linewidth]{./src/fig/specialized/specialized_2024_autumn_1.png}
+  \end{figure}
+}
+
+\subsection{コンクリート工学}
+\spprob{
+  \begin{enumerate}[label=\arabic*.]
+    \item 普通ポルトランドセメントのクリンカー鉱物の含有比率や比表面積を考慮して、
+    以下に示すポルトランドセメントの特徴をそれぞれ100字程度で説明せよ。
+    \begin{enumerate}[label=(\arabic*)]
+      \item 早強ポルトランドセメント
+      \item 耐硫酸塩ポルトランドセメント
+      \item 低熱ポルトランドセメント
+    \end{enumerate}
+
+    \item 図-1に示す鉄筋コンクリートの断面に上側を圧縮、下側を引張とする曲げモーメントが作用している。
+    コンクリート圧縮縁のひずみ、圧縮鉄筋のひずみ、引張鉄筋のひずみがそれぞれ$\ve'_{\rm{c}},\,\ve'_{\rm{s}},\,\ve_{\rm{s}}$
+    であったとして以下の問いに答えよ。
+    ここで、圧縮鉄筋の総断面積$\colon A'_{\rm{s}}$、引張鉄筋の総断面積$\colon A_{\rm{s}}$、
+    コンクリートのヤング係数$\colon E_{\rm{c}}$、鉄筋のヤング係数$\colon E_{\rm{s}}$、
+    ヤング係数比$\colon n=E_{\rm{s}}/E_{\rm{c}}$、
+    引張鉄筋の有効高さ$\colon d$、圧縮鉄筋の有効高さ$\colon d'$、
+    鉄筋コンクリート断面の幅$\colon b$、鉄筋コンクリート断面の高さ$\colon h$とする。
+    また、中立軸の圧縮縁からの距離を$x$とする。
+    なお、図-1について、コンクリートと鉄筋はともに線形弾性体と仮定し、平面保持と完全付着の仮定が成立するものとする。
+    さらには、コンクリートの引張応力は考慮しないものとする。
+
+    \begin{figure}[H]\centering
+      \includegraphics[width=.4\linewidth]{./src/fig/specialized/specialized_2024_autumn_2.png}
+    \end{figure}
+
+    \begin{enumerate}[label=(\arabic*)]
+      \item ひずみ$\ve'_{\rm{c}},\,\ve'_{\rm{s}},\,\ve_{\rm{s}}$の間の関係式を答えよ。
+      \item コンクリートの圧縮合力と鉄筋の圧縮力、鉄筋の引張力をそれぞれ求めよ。
+      \item 問(2)の答えを用いて中立軸$x$を求めよ。
+      \item 換算断面積と圧縮縁回りの換算断面一次モーメントを答えよ。
+      \item 問(4)の答えを用いて中立軸$x$を求めよ。
+    \end{enumerate}
+  \end{enumerate}
+}
+
+\subsection{地盤工学}
+\spprob{
+  \begin{enumerate}[label=\arabic*.]
+    \item ある飽和粘土の一軸圧縮試験を行ったところ、軸圧縮応力$\grs_1=\SI{100}{kN/m^2}$のときに破壊した。
+    同じ粘土に対して、側方応力$\grs_3=\SI{150}{kN/m^2}$で非圧密非排水三軸圧縮試験（UU試験）を行ったとき、
+    破壊時の軸圧縮応力$\grs_1$を求めなさい。
+
+    \item 図-1に示すように、粘性土層の上を砂で$\SI{2}{m}$埋め立てた飽和地盤を考える。
+    粘性土層の上端と下端にピエゾメーターを立てたところ、水頭差$\Delta h$は$\SI{1.5}{m}$であった。
+    このとき以下の問いに答えよ。
+    なお、水の単位体積重量は$\SI{10}{kN/m^3}$としてよい。
+    \begin{enumerate}[label=(\arabic*)]
+      \item 図-1に示す3つの各層について、飽和単位体積重量$\grg_{\rm{sat}}$を求めよ。
+      \item 地表面から$\SI{2}{m}$の深さにおける①全応力、②間隙水圧、③有効応力の各値を求めよ。
+      \item 地表面から$\SI{6}{m}$の深さにおける①全応力、②間隙水圧、③有効応力の各値を求めよ。
+      \item 問い(2), (3)の結果に基づき、この地盤の地表面から深さ$\SI{6}{m}$までの範囲について、
+      ①全応力、②間隙水圧、③有効応力の各分布を値と共に図示しなさい。
+      なお、各層内は直線分布を仮定してよい。
+      \item 問い(4)までの結果に基づき、粘性土層における間隙水圧および有効応力は、
+      時間の経過とともにどのような変化が生じると考えられるか、地盤工学的な理由と共に述べよ。
+    \end{enumerate}
+  \end{enumerate}
+
+  \begin{figure}[H]\centering
+    \includegraphics[width=.7\linewidth]{./src/fig/specialized/specialized_2024_autumn_3.png}
+  \end{figure}
+}
