@@ -34,4 +34,7 @@ rubber.cache
 
 out/
 PastExamPapers/*
+# ビルドした PDF は GitHub Actions で Release と Pages に置く
+/*.pdf
+_site/
 __pycache__/
