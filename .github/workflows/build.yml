@@ -1,0 +1,89 @@
+# main への push ごとに PDF をビルドし、Release の作成と GitHub Pages の更新を行う
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+env:
+  PDFJS_VERSION: 6.5.438
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build PDFs
+        run: |
+          for doc in basic supplement essay specialized; do
+            latexmk -lualatex -interaction=nonstopmode "$doc.tex"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf
+          path: |
+            basic.pdf
+            supplement.pdf
+            essay.pdf
+            specialized.pdf
+
+  site:
+    needs: pdf
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pdf
+          path: _site
+
+      - name: Set version
+        id: version
+        run: |
+          echo "tag=v$(TZ=Asia/Tokyo date +%Y.%m.%d).${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "date=$(TZ=Asia/Tokyo date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Assemble site
+        run: |
+          sed -e "s/@VERSION@/${{ steps.version.outputs.tag }}/g" \
+              -e "s/@DATE@/${{ steps.version.outputs.date }}/g" \
+              site/index.html > _site/index.html
+          curl -sSfL -o pdfjs.zip \
+            "https://github.com/mozilla/pdf.js/releases/download/v${PDFJS_VERSION}/pdfjs-${PDFJS_VERSION}-dist.zip"
+          unzip -q pdfjs.zip -d _site/pdfjs
+          find _site/pdfjs -name '*.map' -delete
+          rm -f _site/pdfjs/web/compressed.tracemonkey-pldi-09.pdf _site/pdfjs/web/debugger.*
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.version.outputs.tag }}" \
+            --target "${{ github.sha }}" --latest \
+            --title "${{ steps.version.outputs.tag }}" --notes "" \
+            _site/basic.pdf _site/supplement.pdf _site/essay.pdf _site/specialized.pdf
+
+  deploy:
+    needs: site
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

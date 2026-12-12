@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>東北大学土木系院試</title>
+<style>
+  /* 地は Radix Colors の slate。選択と強調は #0612c2 とその混色 */
+  :root {
+    color-scheme: light dark;
+    --bg: #fcfcfd; --bar: #f9f9fb; --panel: #f0f0f3; --hover: #e8e8ec; --line: #d9d9e0;
+    --text: #1c2024; --sub: #60646c;
+    --blue: #0612c2;
+    --accent: var(--blue); --accent-text: var(--blue);
+    --accent-bg: color-mix(in oklab, var(--blue) 8%, var(--bg));
+    --accent-line: color-mix(in oklab, var(--blue) 35%, var(--bg));
+    --focus: color-mix(in oklab, var(--blue) 60%, white);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113; --bar: #18191b; --panel: #212225; --hover: #272a2d; --line: #363a3f;
+      --text: #edeef0; --sub: #b0b4ba;
+      /* 暗い地では #0612c2 のままだと沈むので、白を混ぜて明るくする */
+      --accent: color-mix(in oklab, var(--blue) 50%, white);
+      --accent-text: color-mix(in oklab, var(--blue) 40%, white);
+      --accent-bg: color-mix(in oklab, var(--blue) 30%, var(--bg));
+      --accent-line: color-mix(in oklab, var(--blue) 70%, var(--bg));
+      --focus: color-mix(in oklab, var(--blue) 50%, white);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .layout { display: flex; height: 100%; position: relative; }
+  aside { width: 340px; flex: none; overflow: hidden auto; padding: 0 12px 40px; background: var(--bg); }
+  .top { display: flex; align-items: center; height: 40px; }
+  .pin {
+    display: grid; place-items: center; width: 32px; height: 32px;
+    color: var(--sub); background: none; border: 0; border-radius: 3px; cursor: pointer;
+  }
+  .pin:hover { background: var(--hover); }
+  .pin svg { width: 20px; height: 20px; }
+  .pin[aria-pressed="true"] .off, .pin[aria-pressed="false"] .on { display: none; }
+  .head { padding: 16px 12px 0; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 0; }
+  .en { display: block; font-size: 16px; color: var(--sub); }
+  .meta, .note, .scope, .bar { font-size: 13px; }
+  .meta, .note, .scope { color: var(--sub); }
+  .meta { margin: 8px 0 24px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li a {
+    display: block; padding: 10px 6px; border-radius: 3px; color: inherit; text-decoration: none;
+    border: 0.5px solid transparent;
+  }
+  li a:hover { background: var(--bar); }
+  li a[aria-current] { background: var(--accent-bg); border-color: var(--accent-line); }
+  li a[aria-current] .name { color: var(--accent-text); }
+  .name { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .icon { width: 20px; height: 20px; flex: none; color: var(--sub); }
+  li a[aria-current] .icon, .where { color: var(--accent); }
+  .where { width: 16px; height: 16px; }
+  .scope { display: block; line-height: 1.6; padding-left: 30px; }
+  a { color: var(--accent-text); }
+  .note { margin-top: 32px; padding: 0 12px; }
+  .note p { margin: 0 0 8px; }
+
+  /* 固定を外すと左上のボタンの列だけ残し、ホバー（キーボードではフォーカス）で一覧を重ねて開く。
+     開くたびに位置が変わって見えないよう、PDF の種類のアイコンは出さない */
+  @media (min-width: 801px) {
+    .layout.rail { padding-left: 56px; }
+    .rail aside {
+      position: absolute; inset: 0 auto 0 0; z-index: 1; width: 56px;
+      transition: width 200ms ease-out;
+    }
+    .rail aside > * { width: 316px; }
+    .rail .icon { display: none; }
+    .rail li a { padding: 10px 12px; }
+    .rail .scope { padding-left: 0; }
+    .rail aside:is(:not(.hold):hover, :has(:focus-visible), :focus-visible) { width: 340px; border-right: 0.5px solid var(--line); }
+    .rail aside:not(:not(.hold):hover):not(:has(:focus-visible), :focus-visible) {
+      & > :not(.top) { opacity: 0; }  /* display: none だと Tab の移動中に閉じて、次のリンクへ進めない */
+    }
+  }
+
+  .viewer { flex: 1; display: flex; min-width: 0; border-left: 0.5px solid var(--line); }
+  .pane { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--panel); }
+  .pane + .pane { border-left: 0.5px solid var(--line); }
+  .pane[hidden] { display: none; }
+  .bar {
+    display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 6px 0 12px;
+    border-bottom: 0.5px solid var(--line); background: var(--bar); color: var(--sub);
+  }
+  .bar .side { display: none; width: 16px; height: 16px; flex: none; }
+  .split .bar .side { display: block; }
+  .split .pane.active .bar { background: var(--accent-bg); color: var(--accent-text); }
+  .split .pane.active .bar .side { color: var(--accent); }
+  .bar .title { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 600; }
+  .bar button {
+    display: grid; place-items: center; width: 28px; height: 28px; flex: none;
+    color: inherit; background: none; border: 0; border-radius: 4px; cursor: pointer;
+  }
+  .bar button:hover { background: var(--hover); }
+  .split .pane.active .bar button:hover { background: var(--accent-line); }
+  .bar button svg { width: 18px; height: 18px; }
+  .bar button[hidden] { display: none; }
+  .pane iframe { flex: 1; display: block; width: 100%; border: 0; }
+
+  /* 狭い画面では縦に並べ、PDF はブラウザでそのまま開く */
+  @media (max-width: 800px) {
+    .layout { display: block; height: auto; }
+    aside { width: auto; padding: 24px 12px; }
+    .top, .viewer { display: none; }
+  }
+</style>
+</head>
+<body>
+<!-- アイコン：一覧の固定、各 PDF、2 枚に分ける、閉じる、左右どちらに表示中か -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="i-side" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+    <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>
+  </symbol>
+  <symbol id="i-side-on" viewBox="0 0 24 24">
+    <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"/>
+    <path d="M5 4h4v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-basic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 5H6l6 7-6 7h12"/>
+  </symbol>
+  <symbol id="i-specialized" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 18h20M4 18l3-9h10l3 9M7 9l3 9 2-9 2 9 3-9"/>
+  </symbol>
+  <symbol id="i-essay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>
+  </symbol>
+  <symbol id="i-supplement" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 7c-2-1.5-5-2-8-2v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V5c-3 0-6 .5-8 2zM12 7v13"/>
+  </symbol>
+  <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+    <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+    <path d="M6 6l12 12M18 6 6 18"/>
+  </symbol>
+  <symbol id="i-pane-0" viewBox="0 0 24 24">
+    <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"/>
+    <path d="M5 4h7v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-pane-1" viewBox="0 0 24 24">
+    <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"/>
+    <path d="M12 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-pane-both" viewBox="0 0 24 24">
+    <rect x="3" y="4" width="18" height="16" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.75"/>
+  </symbol>
+</svg>
+
+<div class="layout">
+  <aside>
+    <div class="top">
+      <button class="pin" aria-pressed="true" aria-label="一覧を固定" title="一覧を固定">
+        <svg class="on" aria-hidden="true"><use href="#i-side-on"/></svg><svg class="off" aria-hidden="true"><use href="#i-side"/></svg>
+      </button>
+    </div>
+    <div class="head">
+      <h1>東北大学土木系院試<span class="en">tohoku civil graduate exam</span></h1>
+      <p class="meta">@VERSION@（@DATE@）</p>
+    </div>
+
+    <ul>
+      <li><a href="basic.pdf">
+        <span class="name"><svg class="icon" aria-hidden="true"><use href="#i-basic"/></svg><span class="label">基礎科目</span></span>
+        <span class="scope">2000〜2026年の微分積分と線形代数（2015春は問題が手元にありません）</span>
+      </a></li>
+      <li><a href="specialized.pdf">
+        <span class="name"><svg class="icon" aria-hidden="true"><use href="#i-specialized"/></svg><span class="label">専門科目</span></span>
+        <span class="scope">2022秋〜2024秋の構造工学・コンクリート工学・地盤工学の問題のみ（解答はありません）</span>
+      </a></li>
+      <li><a href="essay.pdf">
+        <span class="name"><svg class="icon" aria-hidden="true"><use href="#i-essay"/></svg><span class="label">小論文</span></span>
+        <span class="scope">2005〜2026年の問題のみ（2000〜2004、2014春、2015春はありません）</span>
+      </a></li>
+      <li><a href="supplement.pdf">
+        <span class="name"><svg class="icon" aria-hidden="true"><use href="#i-supplement"/></svg><span class="label">補足</span></span>
+        <span class="scope">解答で使う定理や解法のまとめ</span>
+      </a></li>
+    </ul>
+
+    <div class="note">
+      <p>解答の使用は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> に従ってください。試験問題の著作権は作成した先生方にあります。</p>
+      <p><a href="https://github.com/suzuyuyuyu/tohoku-civil-graduate-exam">ソース</a>　<a href="https://github.com/suzuyuyuyu/tohoku-civil-graduate-exam/releases">過去の版</a></p>
+    </div>
+  </aside>
+
+  <main class="viewer">
+    <section class="pane">
+      <div class="bar">
+        <svg class="side" aria-hidden="true"><use href="#i-pane-0"/></svg>
+        <span class="title"></span>
+        <button class="open-split" aria-label="2枚に分ける" title="2枚に分ける"><svg aria-hidden="true"><use href="#i-split"/></svg></button>
+        <button class="close" aria-label="この表示を閉じる" title="閉じる" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <iframe title="PDF（左）"></iframe>
+    </section>
+    <section class="pane" hidden>
+      <div class="bar">
+        <svg class="side" aria-hidden="true"><use href="#i-pane-1"/></svg>
+        <span class="title"></span>
+        <button class="open-split" aria-label="2枚に分ける" title="2枚に分ける"><svg aria-hidden="true"><use href="#i-split"/></svg></button>
+        <button class="close" aria-label="この表示を閉じる" title="閉じる" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <iframe title="PDF（右）"></iframe>
+    </section>
+  </main>
+</div>
+
+<script>
+  // 広い画面では右の PDF.js ビューアに開く（2 枚まで）。
+  // URL の #basic:12,supplement:3 で、開く PDF とページを指定できる
+  const wide = matchMedia("(min-width: 801px)");
+  const viewer = document.querySelector(".viewer");
+  const links = [...document.querySelectorAll("li a")];
+  const docOf = a => a.getAttribute("href").replace(".pdf", "");
+  const linkOf = doc => links.find(a => docOf(a) === doc);
+  const panes = [...document.querySelectorAll(".pane")].map(el => ({
+    el, frame: el.querySelector("iframe"), title: el.querySelector(".title"), doc: null, page: 1,
+  }));
+  let active = 0;
+
+  const shown = () => panes.filter(p => !p.el.hidden);
+
+  function render() {
+    const split = shown().length === 2;
+    viewer.classList.toggle("split", split);
+    panes.forEach((p, i) => {
+      p.el.classList.toggle("active", i === active);
+      p.el.querySelector(".open-split").hidden = split;
+      p.el.querySelector(".close").hidden = !split;
+    });
+    links.forEach(a => {
+      a.querySelector(".where")?.remove();
+      a.toggleAttribute("aria-current", panes[active].doc === docOf(a));
+      if (!split) return;
+      // 左右どちらに表示中かを、ビューアのバーと同じアイコンで示す
+      const on = panes.map((p, i) => !p.el.hidden && p.doc === docOf(a) ? i : -1).filter(i => i >= 0);
+      if (!on.length) return;
+      const [icon, label] = on.length === 2 ? ["both", "左右に表示中"] : [on[0], ["左に表示中", "右に表示中"][on[0]]];
+      a.querySelector(".name").insertAdjacentHTML("beforeend",
+        `<svg class="where" role="img" aria-label="${label}"><use href="#i-pane-${icon}"/></svg>`);
+    });
+    history.replaceState(null, "", "#" + shown().map(p => `${p.doc}:${p.page}`).join(","));
+  }
+
+  function select(i) {
+    if (i !== active && !panes[i].el.hidden) { active = i; render(); }
+  }
+
+  function load(i, doc, page = 1) {
+    const p = panes[i];
+    p.title.textContent = linkOf(doc).querySelector(".label").textContent;
+    if (p.doc === doc) return;
+    p.doc = doc;
+    p.page = page;
+    p.frame.src = `pdfjs/web/viewer.html?file=${encodeURIComponent(`../../${doc}.pdf`)}#page=${page}&pagemode=none`;
+  }
+
+  panes.forEach((p, i) => {
+    // ビューアは同じサイトに置いてあるので、中のクリックとページ移動を直接受け取れる
+    p.frame.addEventListener("load", async () => {
+      const win = p.frame.contentWindow;
+      win.document.addEventListener("pointerdown", () => select(i), true);
+      win.document.addEventListener("focusin", () => select(i));
+      const app = win.PDFViewerApplication;
+      if (!app) return;
+      await app.initializedPromise;
+      app.eventBus.on("pagechanging", e => { p.page = e.pageNumber; render(); });
+    });
+    p.el.querySelector(".bar").addEventListener("click", () => select(i));
+    p.el.querySelector(".open-split").addEventListener("click", e => {
+      e.stopPropagation();
+      const j = 1 - i;
+      panes[j].el.hidden = false;
+      panes[j].doc = null;
+      load(j, p.doc, p.page);  // まず同じ PDF の同じページを開き、別のセクションを見比べられるようにする
+      active = j;
+      render();
+    });
+    p.el.querySelector(".close").addEventListener("click", e => {
+      e.stopPropagation();
+      p.el.hidden = true;
+      active = 1 - i;
+      render();
+    });
+  });
+
+  links.forEach(a => a.addEventListener("click", e => {
+    if (!wide.matches) return;
+    e.preventDefault();
+    load(active, docOf(a));
+    render();
+  }));
+
+  // 一覧の固定。外した直後はホバー中でも閉じ、ポインタが一度離れるまで開かない
+  const layout = document.querySelector(".layout");
+  const aside = document.querySelector("aside");
+  const pin = document.querySelector(".pin");
+  function setPinned(on) {
+    layout.classList.toggle("rail", !on);
+    pin.setAttribute("aria-pressed", on);
+    localStorage.setItem("pinned", on);
+  }
+  setPinned(localStorage.getItem("pinned") !== "false");
+  pin.addEventListener("click", () => {
+    const on = pin.getAttribute("aria-pressed") !== "true";
+    setPinned(on);
+    if (on || !aside.matches(":hover")) return;
+    aside.classList.add("hold");
+    aside.addEventListener("pointerleave", () => aside.classList.remove("hold"), { once: true });
+  });
+
+  if (wide.matches) {
+    const opened = location.hash.slice(1).split(",")
+      .map(s => s.split(":")).filter(([doc]) => linkOf(doc)).slice(0, 2);
+    if (!opened.length) opened.push([docOf(links[0])]);
+    opened.forEach(([doc, page], i) => { panes[i].el.hidden = false; load(i, doc, Number(page) || 1); });
+    render();
+  }
+</script>
+</body>
+</html>
