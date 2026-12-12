@@ -207,12 +207,11 @@
 
 % -------------------------------------------------------%
 % 問題文の枠（~/template/latex-template/common/preamble.tex の Question 環境を元にした）
-\definecolor{myb}{RGB}{45,111,177}
 \makeatletter
 \newtcolorbox{probbox}[1]{enhanced,
   breakable,
   colback=white,
-  colframe=myb!80!black,
+  colframe=tohoku,
   attach boxed title to top left={yshift*=-\tcboxedtitleheight},
   fonttitle=\bfseries,
   title={#1},
@@ -242,15 +241,14 @@
   \begin{probbox}{\thesubsubsection}#1\end{probbox}%
   \setcounter{cpornot}{0}
 }
-% 小論文
+% 小論文と専門科目は 1 節に 1 問なので、番号の代わりに「問題」と出す
 \newcommand{\essayprob}[1]{%
-  % \clearpageornot
-  \begin{leftbar}#1\end{leftbar}
+  \begin{probbox}{問題}#1\end{probbox}%
   \setcounter{cpornot}{0}
 }
 % 専門科目問題(specialized problem)
 \newcommand{\spprob}[1]{%
-  \begin{leftbar}#1\end{leftbar}%
+  \begin{probbox}{問題}#1\end{probbox}%
 }
 
 % -------------------------------------------------------%

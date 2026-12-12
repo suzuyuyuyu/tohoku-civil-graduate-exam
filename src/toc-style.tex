@@ -7,7 +7,7 @@
 
 % section は番号を見せないので、見出し・罫線・ページ番号だけにする
 \titlecontents{section}[0pt]
-{\addvspace{14pt}\color{doc!60}\large\normalfont\scshape}
+{\addvspace{14pt}\color{tohoku}\large\normalfont\scshape}
 {}{}
 % 末尾の負の空白で、罫線ごと Page を本文の右端より外へ出す
 {\;\titlerule\;\large\normalfont\scshape Page \thecontentspage\hspace*{-1.5cm}}
@@ -32,11 +32,12 @@
 \renewcommand{\tableofcontents}{\begingroup%
   % sec.sty の section 装飾を目次見出しに付けない
   \titleformat{name=\section,numberless}[block]{\normalfont}{}{0pt}{}%
+  \hypersetup{linkcolor=tohoku}%
   \section*{%
     \vspace*{-20\p@}%
     \begin{tikzpicture}[remember picture, overlay]%
-      \pgftext[right,x=15cm,y=0.2cm]{\color{doc!60}\Huge\normalfont\scshape \contentsname}
-      \draw[fill=doc!60,draw=doc!60] (13,-.75) rectangle (20,1);
+      \pgftext[right,x=15cm,y=0.2cm]{\color{tohoku}\Huge\normalfont\scshape \contentsname}
+      \draw[fill=tohoku,draw=tohoku] (13,-.75) rectangle (20,1);
       \clip (13,-.75) rectangle (20,1);
       \pgftext[right,x=15cm,y=0.2cm]{\color{white}\Huge\normalfont\scshape \contentsname}
     \end{tikzpicture}}%
