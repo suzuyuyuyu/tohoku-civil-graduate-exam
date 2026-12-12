@@ -1,0 +1,89 @@
+\section{常微分方程式 例題}
+\begin{practice*}
+  \dm{x^2y'' + xy' + y = \log x}
+\end{practice*}
+\begin{ans*}
+  \dm{x = e^t}とおくと
+  \begin{gather}
+    \frac{dy}{dx} = \frac{dy}{dt}\frac{dt}{dx} = \frac{1}{x}\frac{dy}{dt} \\
+    \frac{d^2y}{dx^2}
+    = -\frac{1}{x^2}\frac{dy}{dt} + \frac{1}{x}\frac{dt}{dx}\frac{d^2y}{dt^2}
+    = \frac{1}{x^2}\biggl(\frac{d^2y}{dt^2} - \frac{dy}{dt}\biggr)
+  \end{gather}
+  であるので、
+  \begin{gather}
+    x^2\frac{d^2y}{dx^2} = \frac{d^2y}{dt^2} - \frac{dy}{dt} \\
+    x\frac{dy}{dx} = \frac{dy}{dt}
+  \end{gather}
+  を代入して与式は
+  \begin{gather}
+    \frac{d^2y}{dt^2} - \frac{dy}{dt} + \frac{dy}{dt} + y = t \\
+    \frac{d^2y}{dt^2} + y = t
+  \end{gather}
+  この斉次形の解は$y = C_{1}e^{it} + C_{2}e^{-it} = A\cos t + B\sin t$である。
+  ここに、特解$y=at+b$を仮定すると$a=1,\,b=0$であるので求める解は
+  \begin{gather}
+    y = A\cos t + B\sin t + t
+  \end{gather}
+  変数変換$t = \log x$より$A,\,B$を任意定数として
+  \begin{gather}
+    y = A\cos(\log x) + B\sin(\log x) + \log x
+  \end{gather}
+\end{ans*}
+
+\begin{practice*}
+  \dm{x^2y'' - 3xy' + 4y = x^2\log x}
+\end{practice*}
+\begin{ans*}
+  Euler の微分方程式なので\dm{x = e^t}とおく。
+  \begin{gather}
+    x^2\frac{d^2y}{dx^2} = \frac{d^2y}{dt^2} - \frac{dy}{dt},\quad
+    x\frac{dy}{dx} = \frac{dy}{dt}
+  \end{gather}
+  を代入して与式は
+  \begin{gather}
+    \frac{d^2y}{dt^2} - 4\frac{dy}{dt} + 4y = te^{2t}
+  \end{gather}
+  特性方程式$\grl^2 - 4\grl + 4 = (\grl - 2)^2 = 0$より、斉次形の解は$y = (C_1 + C_2t)e^{2t}$である。
+  右辺の$e^{2t}$と$te^{2t}$はどちらも斉次形の解に含まれるので、$y = u(t)e^{2t}$とおいて代入すると
+  \begin{gather}
+    \frac{d^2u}{dt^2} = t
+  \end{gather}
+  となる。特解として$u = t^3/6$をとれば
+  \begin{gather}
+    y = \biggl(C_1 + C_2t + \frac{t^3}{6}\biggr)e^{2t}
+  \end{gather}
+  $t = \log x$より$C_1,\,C_2$を任意定数として
+  \begin{gather}
+    y = x^2\biggl(C_1 + C_2\log x + \frac{(\log x)^3}{6}\biggr)
+  \end{gather}
+\end{ans*}
+
+\begin{practice*}
+  \dm{y'' + 2y' + y = e^{-x}\log x}
+\end{practice*}
+\begin{ans*}
+  特性方程式$\grl^2 + 2\grl + 1 = (\grl + 1)^2 = 0$より、
+  斉次形の基本解は$y_1 = e^{-x},\,y_2 = xe^{-x}$である。
+  右辺に$\log x$を含むので未定係数法は使いにくく、定数変化法を用いる。
+  Wronskian は
+  \begin{gather}
+    W = y_1y'_2 - y'_1y_2 = e^{-x}(1 - x)e^{-x} + e^{-x}\cdot xe^{-x} = e^{-2x}
+  \end{gather}
+  であるので、$r(x) = e^{-x}\log x$として
+  \begin{gather}
+    C'_1 = -\frac{y_2r}{W} = -x\log x,\quad
+    C'_2 = \frac{y_1r}{W} = \log x
+  \end{gather}
+  これらを積分して
+  \begin{gather}
+    C_1 = -\frac{x^2}{2}\log x + \frac{x^2}{4} + A,\quad
+    C_2 = x\log x - x + B
+  \end{gather}
+  よって$A,\,B$を任意定数として
+  \begin{align}
+    y
+    &= C_1e^{-x} + C_2xe^{-x} \\
+    &= e^{-x}\biggl(A + Bx + \frac{x^2}{2}\log x - \frac{3}{4}x^2\biggr)
+  \end{align}
+\end{ans*}

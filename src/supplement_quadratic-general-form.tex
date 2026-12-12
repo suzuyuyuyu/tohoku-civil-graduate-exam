@@ -1,0 +1,144 @@
+\newpage
+\section{2次形式と標準形}
+\subsection{2次形式の行列表示}
+$n$個の変数$x_1,\,x_2,\,\cdots,\,x_n$の2次の項だけからなる式
+\begin{gather}
+  Q(\bx) = \sum_{i=1}^{n}\sum_{j=1}^{n}a_{ij}x_{i}x_{j}\quad(a_{ij} = a_{ji})
+\end{gather}
+を2次形式という。
+$\bx = \{x_1,\,\cdots,\,x_n\}^{\top}$、$\bA = [a_{ij}]$とおけば$Q(\bx) = \bx^{\top}\bA\bx$と書ける。
+ここで$\bA$は対称行列（$\bA^{\top} = \bA$）にとる。
+交差項$x_ix_j\:(i\neq j)$の係数は$a_{ij}$と$a_{ji}$に半分ずつ分けて入れる。
+たとえば2変数では
+\begin{gather}
+  ax^2 + 2bxy + cy^2
+  = \Bmat{x & y}\bmat{a & b \\ b & c}\Bmat{x \\ y}
+\end{gather}
+である。$xy$の係数$2b$の半分が非対角成分になることに注意する。
+
+\subsection{直交行列による対角化と標準形}
+実対称行列$\bA$には次の性質がある。
+\begin{enumerate}[label=\arabic*.]
+  \item 固有値はすべて実数である。
+  \item 異なる固有値に属する固有ベクトルは互いに直交する。
+  \item 直交行列$\bP$（$\bP^{\top}\bP = \bE$）によって必ず対角化できる。
+\end{enumerate}
+$\bP$は、正規化した固有ベクトル$\bu_1,\,\cdots,\,\bu_n$を並べて$\bP := [\bu_1,\,\cdots,\,\bu_n]$とすればよい。
+重解の固有値に属する固有ベクトルは、Gram--Schmidt の正規直交化で互いに直交するように選ぶ。
+
+$\bx = \bP\bX$、$\bX = \{X_1,\,\cdots,\,X_n\}^{\top}$と変数変換すると
+\begin{gather}
+  Q = \bx^{\top}\bA\bx = \bX^{\top}\bP^{\top}\bA\bP\bX
+\end{gather}
+であるので、次の形を得る。これを2次形式の標準形という。
+\begin{remark}{2次形式の標準形}{quadratic-standard-form}
+  $\bA$の固有値を$\grl_1,\,\cdots,\,\grl_n$、対応する正規化された固有ベクトルを並べた直交行列を$\bP$とすると、
+  $\bP^{\top}\bA\bP = \mathrm{diag}(\grl_1,\,\cdots,\,\grl_n)$であり、$\bx = \bP\bX$によって
+  \begin{gather}
+    Q(\bx) = \bx^{\top}\bA\bx = \grl_1X_1^2 + \grl_2X_2^2 + \cdots + \grl_nX_n^2
+  \end{gather}
+  となる。
+\end{remark}
+2変数で$\det\bP = 1$となるように固有ベクトルの向きを選べば、$\bP$は回転行列
+\begin{gather}
+  \bP = \bmat{\cos\grt & -\sin\grt \\ \sin\grt & \cos\grt}
+\end{gather}
+になる。このとき$X$軸、$Y$軸は$x$軸、$y$軸を角$\grt$だけ回転したもので、それぞれ$\bu_1,\,\bu_2$の方向である。
+これらを主軸という。
+
+\subsection{正定値性}
+標準形から、2次形式の符号は固有値の符号で決まる。
+\begin{itemize}
+  \item すべての固有値が正 $\eqa$ $\bx\neq\bzv$で常に$Q(\bx) > 0$（正定値）
+  \item すべての固有値が負 $\eqa$ $\bx\neq\bzv$で常に$Q(\bx) < 0$（負定値）
+  \item 正と負の固有値がある $\eqa$ $Q(\bx)$は正にも負にもなる（不定値）
+\end{itemize}
+固有値を求めずに判定するには首座小行列式を使う。
+$\bA$が正定値であることは、すべての首座小行列式が正であることと同値である。
+2変数では
+\begin{gather}
+  a > 0 \quad\text{かつ}\quad \det\bA = ac - b^2 > 0
+\end{gather}
+である。$\bA$が負定値であることは$-\bA$が正定値であることと同値であり、2変数では$a < 0$かつ$ac - b^2 > 0$である。
+詳しくは「極値と Hesse 行列と Hessian」の節の行列の符号を参照。
+
+\subsection{2次曲線の分類}
+2次曲線
+\begin{gather}
+  ax^2 + 2bxy + cy^2 + 2dx + 2ey + f = 0 \label{eq:supplement-conic}
+\end{gather}
+の形は次の手順で調べる。
+\begin{enumerate}[label=\arabic*.]
+  \item 2次の項を$\bx^{\top}\bA\bx$で表し、$\bA$の固有値$\grl_1,\,\grl_2$と正規化された固有ベクトル$\bu_1,\,\bu_2$を求める。
+  \item $\bx = \bP\bX$で回転すると$xy$の項が消えて$\grl_1X^2 + \grl_2Y^2 + (\text{1次の項}) + f = 0$となる。
+  1次の項は$x,\,y$を$X,\,Y$で表して代入する。
+  \item 平方完成して中心（または頂点）を原点に移し、標準形を得る。
+\end{enumerate}
+曲線の種類は$\grl_1\grl_2 = \det\bA = ac - b^2$の符号で決まる。
+\begin{table}[H]
+  \centering
+  \begin{tabular}{ccc}
+    \toprule
+    $\det\bA = \grl_1\grl_2$ & 標準形の例 & 曲線 \\
+    \midrule
+    $> 0$ & \dm{\frac{X^2}{\alpha^2} + \frac{Y^2}{\beta^2} = 1} & 楕円 \\[10pt]
+    $< 0$ & \dm{\frac{X^2}{\alpha^2} - \frac{Y^2}{\beta^2} = 1} & 双曲線 \\[10pt]
+    $= 0$ & $Y^2 = 4pX$ & 放物線 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+ただし、定数項によっては曲線にならないことがある。
+$\det\bA > 0$では1点や空集合、$\det\bA < 0$では交わる2直線、$\det\bA = 0$では平行な2直線や1直線、空集合になる場合がある。
+双曲線の漸近線は、標準形の右辺を$0$とおいた式から得られる。
+
+\begin{practice*}
+  次の2次曲線の標準形を求め、曲線の概形を描け。
+  \begin{gather}
+    5x^2 - 4xy + 8y^2 = 36
+  \end{gather}
+\end{practice*}
+\begin{ans*}
+  $\bx = \{x,\,y\}^{\top}$とおくと
+  \begin{gather}
+    \bx^{\top}\bA\bx = 36,\quad
+    \bA = \bmat{5 & -2 \\ -2 & 8}
+  \end{gather}
+  と表せる。固有方程式$\det(\bA - \grl\bE) = 0$より
+  \begin{gather}
+    (5 - \grl)(8 - \grl) - 4 = \grl^2 - 13\grl + 36 = (\grl - 4)(\grl - 9) = 0 \\
+    \grl = 4,\,9
+  \end{gather}
+  それぞれの正規化された固有ベクトルは
+  \begin{gather}
+    \grl = 4\colon\ \bu_{1} = \frac{1}{\sqrt{5}}\Bmat{2 \\ 1},\quad
+    \grl = 9\colon\ \bu_{2} = \frac{1}{\sqrt{5}}\Bmat{-1 \\ 2}
+  \end{gather}
+  である。
+  $\bP := [\bu_{1},\,\bu_{2}]$とすると$\det\bP = 1$であり、$\bP$は角\dm{\grt = \tan^{-1}\frac{1}{2}\approx 26.6\deg}の回転行列である。
+  $\bx = \bP\bX,\,\bX = \{X,\,Y\}^{\top}$とおくと、$\bP^{\top}\bA\bP = \mathrm{diag}(4,\,9)$より
+  \begin{gather}
+    4X^2 + 9Y^2 = 36
+  \end{gather}
+  ゆえに、求める標準形は
+  \begin{gather}
+    \frac{X^2}{9} + \frac{Y^2}{4} = 1
+  \end{gather}
+  である。
+  これは$X$軸（方向$\bu_1$）方向の半径が$3$、$Y$軸（方向$\bu_2$）方向の半径が$2$の楕円である。
+  概形は下図（破線は$X,\,Y$軸）。
+  \begin{figure}[H]\centering
+    \begin{tikzpicture}[scale=.8]
+      \draw[->] (-4,0) -- (4,0) node[right] {$x$};
+      \draw[->] (0,-3.5) -- (0,3.5) node[above] {$y$};
+      \begin{scope}[rotate=26.565]
+        \draw[dashed] (-4,0) -- (4,0) node[right] {$X$};
+        \draw[dashed] (0,-3.2) -- (0,3.2) node[above] {$Y$};
+        \draw[thick] (0,0) ellipse (3 and 2);
+        \fill (3,0) circle (1.5pt) (-3,0) circle (1.5pt) (0,2) circle (1.5pt) (0,-2) circle (1.5pt);
+      \end{scope}
+      \node[below right] at (0,0) {$O$};
+    \end{tikzpicture}
+  \end{figure}
+  $X$軸上の頂点は$xy$座標で\dm{\pm\biggl(\frac{6}{\sqrt{5}},\,\frac{3}{\sqrt{5}}\biggr)}、
+  $Y$軸上の頂点は\dm{\pm\biggl(-\frac{2}{\sqrt{5}},\,\frac{4}{\sqrt{5}}\biggr)}である。
+\end{ans*}

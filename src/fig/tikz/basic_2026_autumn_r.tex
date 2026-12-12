@@ -1,0 +1,14 @@
+% 2026秋 微分積分 積分領域 R
+\begin{tikzpicture}
+  \begin{axis}[exam axis, xmin=-0.1, xmax=1.5, ymin=-0.1, ymax=1.5]
+    \addplot[name path=f, draw=none, domain=0:1] {x^2};
+    \addplot[name path=g, draw=none, domain=0:1] {x^3};
+    \addplot[region] fill between[of=f and g];
+    \addplot[curve, domain=-0.1:1.18] {x^2} node[pos=1, right] {$y = x^2$};
+    \addplot[curve=gp2, domain=-0.1:1.12] {x^3} node[pos=1, left] {$y = x^3$};
+    \node[dot] at (1,1) {};
+    \node[right] at (1,0.95) {$(1,1)$};
+    \draw (0.65,0.35) -- (0.8,0.15) node[below right, inner sep=1pt] {$R$};
+    \origin
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+% 2014秋 線形代数 楕円 2X^2 + Y^2 = 1
+\begin{tikzpicture}
+  \begin{axis}[exam axis, xmin=-1.2, xmax=1.2, ymin=-1.2, ymax=1.2]
+    % 長軸 n2 = (4,3)/5 方向に半径 1、短軸 n1 = (3,-4)/5 方向に半径 1/\sqrt{2}
+    \addplot[curve, domain=0:360, variable=\t]
+      ({0.8*cos(\t) + 0.6/sqrt(2)*sin(\t)}, {0.6*cos(\t) - 0.8/sqrt(2)*sin(\t)});
+    \draw[curve=gp2, line width=.6pt] (-0.8,-0.6) -- (0.8,0.6)
+      node[above right, font=\footnotesize] {長軸 $2$};
+    \draw[curve=gp2, line width=.6pt] (-0.424,0.566) -- (0.424,-0.566)
+      node[below right, font=\footnotesize] {短軸 $\sqrt{2}$};
+    % 水平方向からの角度
+    \draw[line width=.4pt] (0.35,0) arc[start angle=0, end angle=36.87, radius=0.35];
+    \node[right, font=\footnotesize] at (0.38,0.1) {$\tan^{-1}\frac{3}{4}$};
+    \draw[line width=.4pt] (0.22,0) arc[start angle=0, end angle=-53.13, radius=0.22];
+    \node[right, font=\footnotesize] at (0.26,-0.18) {$-\tan^{-1}\frac{4}{3}$};
+    \node at (-0.2,-0.065) {$O$};
+  \end{axis}
+\end{tikzpicture}

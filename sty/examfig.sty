@@ -1,0 +1,56 @@
+% 解答の図（TikZ・pgfplots）の共通設定
+% 色は matplotlib の図（paperplot の gnuplot 配色）に合わせる
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{examfig}
+\RequirePackage{xcolor,tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,intersections,angles,quotes}
+\usepgfplotslibrary{fillbetween}
+
+% paperplot.colors("gnuplot") の順
+\definecolor{gp1}{HTML}{9400D3}% 紫
+\definecolor{gp2}{HTML}{009E73}% 緑
+\definecolor{gp3}{HTML}{56B4E9}% 水色
+\definecolor{gp4}{HTML}{E69F00}% 橙
+\definecolor{gp5}{HTML}{F0E442}% 黄
+\definecolor{gp6}{HTML}{0072B2}% 青
+\definecolor{gp7}{HTML}{E51E10}% 赤
+
+\tikzset{
+  % 座標軸（矢印つき）
+  ax/.style={-{Stealth[length=4pt,width=3pt]}, line width=.4pt},
+  % 曲線。色は gp1, gp2, … を順に使う
+  curve/.style={line width=.9pt, draw=#1},
+  curve/.default=gp1,
+  % 領域の塗り（曲線と同じ色を薄くする）
+  region/.style={fill=#1!25, draw=none},
+  region/.default=gp1,
+  % 補助線（漸近線、座標を示す線など）
+  aux/.style={dashed, line width=.4pt, draw=gray},
+  % 点（含む・含まない）
+  dot/.style={circle, fill=black, inner sep=0pt, minimum size=3.5pt},
+  odot/.style={circle, draw=black, fill=white, inner sep=0pt, minimum size=3.5pt},
+}
+
+% グラフ用の軸：枠を消し、原点を通る矢印つきの軸だけにする
+\pgfplotsset{
+  exam axis/.style={
+    axis lines=middle,
+    axis line style={-{Stealth[length=4pt,width=3pt]}, line width=.4pt},
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={anchor=west},
+    ylabel style={anchor=south},
+    ticks=none,
+    clip=false,
+    axis equal image,
+    width=.5\linewidth,
+    every axis plot/.append style={line width=.9pt},
+    samples=200,
+    cycle list={{gp1},{gp2},{gp3},{gp4},{gp6},{gp7}},
+  },
+}
+
+% 原点の O
+\newcommand{\origin}[1][below left]{\node[#1, inner sep=2pt] at (0,0) {$O$};}
+
+\endinput

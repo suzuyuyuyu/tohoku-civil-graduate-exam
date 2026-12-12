@@ -1,0 +1,68 @@
+\newpage
+\section{収束半径}
+\begin{theorem}{d'Alembert の収束判定法}{dalembert}
+  数列 $\{a_{n}\}$に対し、
+  \begin{gather}
+    \lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right| = r \label{eq:dalembert}
+  \end{gather}
+  が存在するとする。このとき，\dm{\sum_{n=0}^{\infty}a_{n}}
+  の収束・発散について
+  \begin{enumerate}[label=\cdot]
+    \item $0\leq r<1$ ならば絶対収束
+    \item $1<r$ ならば発散
+  \end{enumerate}
+  となる。
+\end{theorem}
+
+\begin{theorem}{Cauchy--Hadamard の収束判定法}{cauchy-hadamard}
+  数列 $\{a_{n}\}$に対し、
+  \begin{gather}
+    \lim_{n\to\infty}\sup \sqrt[n]{|a_{n}|} = r \label{eq:cauchy-hadamard}
+  \end{gather}
+  が存在するとする。このとき，\dm{\sum_{n=0}^{\infty}a_{n}}
+  の収束・発散について
+  \begin{enumerate}[label=\cdot]
+    \item $0\leq r<1$ ならば絶対収束
+    \item $1<r$ ならば発散
+  \end{enumerate}
+  となる。
+\end{theorem}
+
+
+
+これらの判定法をべき級数に適用すると、
+$x$についての収束半径が得られる。
+
+ある関数$f(x)$のべき級数展開を考える。
+\begin{gather}
+  f(x) = a_0 + a_1 x + a_2 x^2 + \cdots + a_n x^n + \cdots
+\end{gather}
+この級数が収束する条件を考える。
+各項$a_nx^n$にEq.~\eqref{eq:dalembert}を適用すると
+\begin{gather}
+  \lim_{n\to\infty}\left|\frac{a_{n+1}x^{n+1}}{a_nx^n}\right|
+  = |x|\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right| < 1
+\end{gather}
+のとき絶対収束する。Eq.~\eqref{eq:cauchy-hadamard}からも同様の条件が得られる。
+\begin{remark}{収束半径}{convergence-radius}
+  べき級数\dm{\sum_{n=0}^{\infty}a_nx^n}の収束半径$R$は
+  \begin{gather}
+    R = \lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|
+    \quad\text{または}\quad
+    \frac{1}{R} = \lim_{n\to\infty}\sup\sqrt[n]{|a_n|}
+  \end{gather}
+  で与えられる（極限が存在する場合）。
+  $|x| < R$で絶対収束し、$|x| > R$で発散する。
+\end{remark}
+$|x| = R$では収束・発散を判定できないので、個別に調べる。
+たとえば\dm{\sum_{n=1}^{\infty}\frac{x^n}{n}}は\dm{R = \lim_{n\to\infty}\frac{n+1}{n} = 1}である。
+$x = 1$では調和級数となり発散し、$x = -1$では交代級数となり$\log 2$に収束する。
+
+なお、Maclaurin 展開が収束しても、それが元の関数に一致するとは限らない。
+一致するのは、剰余項
+\begin{gather}
+  R_n(x) = \frac{f^{(n)}(\grt x)}{n!}x^n\quad(0 < \grt < 1)
+\end{gather}
+が$n\to\infty$で$0$に収束する場合である。
+たとえば$f(x) = e^x$では$|R_n(x)|\leq e^{|x|}|x|^n/n!\to 0$であるので、
+すべての$x$でMaclaurin 展開は$e^x$に一致する。

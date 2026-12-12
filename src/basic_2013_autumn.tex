@@ -1,0 +1,252 @@
+\section{2013秋}
+\subsection{微分積分}
+
+\prob{
+  次の極限を求めよ。
+  \begin{gather}
+    \lim_{x \to \frac{1}{2}} \frac{\log 2x}{ 2x - 1 }
+  \end{gather}
+}
+\begin{ans*}
+  $t = 2x - 1$とおくと、$x\to\frac{1}{2}$のとき$t\to 0$であるので
+  \begin{align}
+    \lim_{x \to \frac{1}{2}} \frac{\log 2x}{ 2x - 1 }
+    &= \lim_{t\to 0} \frac{\log (1 + t)}{t} \\
+    &= 1
+  \end{align}
+\end{ans*}
+
+\prob{
+  \begin{gather}
+    \sin \bigl(x^2y^2\bigr) = x
+  \end{gather}
+  のとき、$\disp \frac{dy}{dx}$を求めよ。
+}
+\begin{ans*}
+  両辺を$x$で微分して
+  \begin{gather}
+    \cos\bigl(x^2y^2\bigr)\biggl(2xy^2 + 2x^2y\frac{dy}{dx}\biggr) = 1 \\
+    \frac{dy}{dx} = \frac{1 - 2xy^2\cos\bigl(x^2y^2\bigr)}{2x^2y\cos\bigl(x^2y^2\bigr)}
+  \end{gather}
+\end{ans*}
+
+\prob{
+  次の定積分を求めよ。
+  \begin{gather}
+    \frac{1}{\pi} \int_{0}^{\pi} x\cos x \,dx
+  \end{gather}
+}
+\begin{ans*}
+  部分積分より
+  \begin{align}
+    \frac{1}{\pi} \int_{0}^{\pi} x\cos x \,dx
+    &= \frac{1}{\pi}\Bigl[x\sin x\Bigr]_{0}^{\pi} - \frac{1}{\pi}\int_{0}^{\pi}\sin x\,dx \\
+    &= \frac{1}{\pi}\Bigl[\cos x\Bigr]_{0}^{\pi} \\
+    &= -\frac{2}{\pi}
+  \end{align}
+\end{ans*}
+
+
+\prob{
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
+    \item 以下の座標変換のヤコビアンを求めよ。
+    \begin{gather}
+      \begin{dcases*}
+        x = r\sin\grt\cos\phi \\
+        y = r\sin\grt\sin\phi \\
+        z = r\cos\grt
+      \end{dcases*}
+    \end{gather}
+    \item 上記の座標変換を利用して、以下の積分の値を求めよ。
+    ただし、$D \colon x^2+y^2+z^2 \leq 1$とする。
+    \begin{gather}
+      \iiint_{D} \sqrt{x^2 + y^2 + z^2} \,dxdydz
+    \end{gather}
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 与えられた座標変換のJacobian $J$は
+    \begin{align}
+      J
+      &= \det\bmat{
+        \pd x/\pd r & \pd x/\pd\grt & \pd x/\pd\grp \\
+        \pd y/\pd r & \pd y/\pd\grt & \pd y/\pd\grp \\
+        \pd z/\pd r & \pd z/\pd\grt & \pd z/\pd\grp
+      } \\
+      &= \det\bmat{
+        \sin\grt\cos\grp & r\cos\grt\cos\grp & -r\sin\grt\sin\grp \\
+        \sin\grt\sin\grp & r\cos\grt\sin\grp & r\sin\grt\cos\grp \\
+        \cos\grt & -r\sin\grt & 0
+      } \\
+      &= \cos\grt\bigl(r^2\sin\grt\cos\grt\cos^2\grp + r^2\sin\grt\cos\grt\sin^2\grp\bigr)
+      + r\sin\grt\bigl(r\sin^2\grt\cos^2\grp + r\sin^2\grt\sin^2\grp\bigr) \\
+      &= r^2\sin\grt
+    \end{align}
+    \item 領域$D$は
+    \begin{gather}
+      D = \Dset{(r,\grt,\grp)\relmiddle 0\leq r\leq 1,\, 0\leq\grt\leq\pi,\, 0\leq\grp\leq 2\pi}
+    \end{gather}
+    に移り、(1)より$dxdydz = r^2\sin\grt\,drd\grt d\grp$であるので
+    \begin{align}
+      \iiint_{D} \sqrt{x^2 + y^2 + z^2} \,dxdydz
+      &= \int_{0}^{2\pi}\int_{0}^{\pi}\int_{0}^{1} r\cdot r^2\sin\grt\,drd\grt d\grp \\
+      &= 2\pi\Bigl[-\cos\grt\Bigr]_{0}^{\pi}\biggl[\frac{r^4}{4}\biggr]_{0}^{1} \\
+      &= \pi
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  次の連立微分方程式を解け。
+  \begin{gather}
+    \begin{dcases*}
+      \frac{d^2x}{dt^2} + 2x - y = 0 \\
+      \frac{d^2y}{dt^2} - x + 2y = 0
+    \end{dcases*}
+  \end{gather}
+}
+\begin{ans*}
+  2式の和と差をとると
+  \begin{gather}
+    \frac{d^2}{dt^2}(x+y) + (x+y) = 0 \\
+    \frac{d^2}{dt^2}(x-y) + 3(x-y) = 0
+  \end{gather}
+  であるので、任意定数$A,\,B,\,C,\,D$を用いて
+  \begin{gather}
+    x + y = A\cos t + B\sin t \\
+    x - y = C\cos\sqrt{3}t + D\sin\sqrt{3}t
+  \end{gather}
+  と表せる。
+  ゆえに、あらためて任意定数$C_1,\,C_2,\,C_3,\,C_4$を用いて
+  \begin{gather}
+    \begin{dcases*}
+      x = C_1\cos t + C_2\sin t + C_3\cos\sqrt{3}t + C_4\sin\sqrt{3}t \\
+      y = C_1\cos t + C_2\sin t - C_3\cos\sqrt{3}t - C_4\sin\sqrt{3}t
+    \end{dcases*}
+  \end{gather}
+\end{ans*}
+
+\newpage
+\subsection{線形代数}
+\prob{
+  未知数$x,\,y,\,z$についての次の連立方程式は、
+  唯一の解を持たないが、$g = 3f - 2h$の場合には解が存在し得ることがわかっている。
+  \begin{gather}
+    % \begin{aligned}
+      ax + bz = f \\
+      3x + 2y + cz = g \\
+      -y + dz = h
+    % \end{aligned}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
+    \item $a$と$c$を$b,\,d,\,f,\,h$で表せ。
+    \item 解を$b,\,d,\,f,\,h$と任意の定数を用いて求めよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 唯一の解を持たないので、係数行列の階数は3未満である。
+    また、$g = 3f - 2h$のときに解が存在するので、
+    係数行列についても(第2式)$=3\tm$(第1式)$-2\tm$(第3式)が成り立つ。
+    \begin{gather}
+      3(ax + bz) - 2(-y + dz) = 3ax + 2y + (3b - 2d)z
+    \end{gather}
+    と第2式の左辺$3x + 2y + cz$の係数を比較して
+    \begin{gather}
+      a = 1,\quad c = 3b - 2d
+    \end{gather}
+    このとき、たしかに
+    \begin{gather}
+      \det\bmat{
+        1 & 0 & b \\
+        3 & 2 & 3b - 2d \\
+        0 & -1 & d
+      } = (2d + 3b - 2d) - 3b = 0
+    \end{gather}
+    である。
+    \item (1)より第2式は第1式と第3式から得られるので、
+    第1式と第3式を解けばよい。$z = t$（$t$は任意定数）とおくと
+    \begin{gather}
+      \Bmat{x \\ y \\ z}
+      = \Bmat{f \\ -h \\ 0} + t\Bmat{-b \\ d \\ 1}
+    \end{gather}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
+    \item\label{2013autumn:l2-1}
+    次の2次形式
+    \begin{gather}
+      F(x,y) = 7x^2 + 8xy + y^2
+    \end{gather}
+    の標準形を求めよ。
+    \item 次の式
+    \begin{gather}
+      G(x,y) = F(x,y) + 8x + 2y + 2 = 0
+    \end{gather}
+    は、2次曲線を表している可能性がある。
+    問2.\ref{2013autumn:l2-1}の結果を用いて2次曲線になるかどうかを確認せよ。
+    もし2次曲線である場合には、その形の名称を示した上で、問2.\ref{2013autumn:l2-1}の2次形式の主軸を用いた略図を示せ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item
+    \begin{gather}
+      F(x,y) = \Bmat{x & y}\bmat{7 & 4 \\ 4 & 1}\Bmat{x \\ y}
+    \end{gather}
+    と表せる。この行列を$\bA$とおくと、固有方程式$\det(\bA - \grl\bE) = 0$より
+    \begin{gather}
+      (7 - \grl)(1 - \grl) - 16 = (\grl - 9)(\grl + 1) = 0 \\
+      \grl = 9,\,-1
+    \end{gather}
+    \begin{enumerate}[label=(\roman*)]
+      \item $\grl = 9$のとき、正規化された固有ベクトル$\bu_1$は
+      \begin{gather}
+        \bmat{-2 & 4 \\ 4 & -8}\bu_1 = \bzv \\
+        \bu_1 = \frac{1}{\sqrt{5}}\Bmat{2 \\ 1}
+      \end{gather}
+      \item $\grl = -1$のとき、正規化された固有ベクトル$\bu_2$は
+      \begin{gather}
+        \bmat{8 & 4 \\ 4 & 2}\bu_2 = \bzv \\
+        \bu_2 = \frac{1}{\sqrt{5}}\Bmat{-1 \\ 2}
+      \end{gather}
+    \end{enumerate}
+    $\bP := [\bu_1,\,\bu_2]$として、
+    \dm{\Bmat{x \\ y} = \bP\Bmat{X \\ Y}}と変換すると、標準形は
+    \begin{gather}
+      F = 9X^2 - Y^2
+    \end{gather}
+    \item (1)の変換より
+    \begin{gather}
+      x = \frac{2X - Y}{\sqrt{5}},\quad y = \frac{X + 2Y}{\sqrt{5}}
+    \end{gather}
+    であるので
+    \begin{gather}
+      8x + 2y = \frac{18X - 4Y}{\sqrt{5}}
+    \end{gather}
+    よって
+    \begin{align}
+      G
+      &= 9X^2 - Y^2 + \frac{18}{\sqrt{5}}X - \frac{4}{\sqrt{5}}Y + 2 \\
+      &= 9\biggl(X + \frac{1}{\sqrt{5}}\biggr)^2 - \biggl(Y + \frac{2}{\sqrt{5}}\biggr)^2 + 1
+    \end{align}
+    ここで、\dm{X' = X + \frac{1}{\sqrt{5}},\,Y' = Y + \frac{2}{\sqrt{5}}}とおくと
+    \begin{gather}
+      G = 0 \eqa Y'^2 - 9X'^2 = 1
+    \end{gather}
+    となるので、$G = 0$は2次曲線であり、双曲線である。
+    中心は$(X,Y) = (-1/\sqrt{5},\,-2/\sqrt{5})$すなわち$(x,y) = (0,-1)$で、
+    主軸$Y'$上の$Y' = \pm 1$に頂点をもち、漸近線は$Y' = \pm 3X'$である。
+    ただし、$X'$軸、$Y'$軸の方向はそれぞれ$\bu_1,\,\bu_2$である。
+    略図は下図。
+    \begin{figure}[H]\centering
+      \input{./src/fig/tikz/basic_2013_autumn_g.tex}
+    \end{figure}
+  \end{enumerate}
+\end{ans*}

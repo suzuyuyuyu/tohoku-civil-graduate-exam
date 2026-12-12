@@ -1,0 +1,122 @@
+% -------------------------------------------------------%
+% パッケージのインポート
+
+\usepackage{graphicx} % 図の挿入(includegraphics)
+\usepackage{examfig} % TikZ の図の共通設定（sty/examfig.sty）
+\usepackage{wrapfig}
+\usepackage{booktabs,multirow,tabularx}
+\usepackage{float} % [H]で厳密に位置を固定
+
+\usepackage{bm}
+\usepackage{amsmath} % 数式用
+\usepackage{amssymb} % もっと数式記号(iintとか)
+\usepackage{mathtools} % もっと数式(アクセント)
+\usepackage{accents} % \undertildeで下付きチルダ
+\usepackage{nccmath} % 数式左寄せ環境fleqn
+\usepackage{empheq} % わからん
+
+\usepackage{amsthm} % 定理，証明など
+
+\usepackage{siunitx} % 単位書き方(si)
+\sisetup{
+  group-separator = {,},
+  group-digits = integer,
+  group-minimum-digits = 4,
+  per-mode=symbol
+}
+
+\DeclarePairedDelimiter{\rbra}{\lparen}{\rparen}
+\usepackage{physics2}
+\usephysicsmodule{ab}
+\usepackage[italic]{derivative}
+
+\usepackage{url}
+
+\usepackage{hyperref,theoremref,xcolor}
+\definecolor{clink}{RGB}{0,60,110}%
+\hypersetup{
+  pdftitle={tohoku-civil-graduate-exam-maths},
+  colorlinks=true, linkcolor=clink!90,
+  bookmarksnumbered=true,
+  bookmarksopen=true
+}
+
+\usepackage{enumitem} % enumerate
+% 式が並んでも詰まって見えないように、項目の間と行の間を少し空ける
+\setlength{\lineskiplimit}{3pt}
+\setlength{\lineskip}{3pt}
+\setlist[enumerate,itemize]{
+  itemsep=.4\baselineskip,
+  itemindent=4em,
+  leftmargin=.5em,
+  listparindent=1em,
+  labelsep=.7em,
+  itemindent=1.2em
+}
+% \usepackage{comment} % コメントアウト(comment環境)
+
+\usepackage{framed}
+\usepackage{ascmac}
+\usepackage{fancybox}
+\usepackage{tcolorbox} % 問題文の枠
+\tcbuselibrary{most}
+
+% ページスタイルのため
+\usepackage{fancyhdr}
+% ヘッダー左に section、右に subsection の見出しだけを出す（番号は付けない）
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\subsectionmark}[1]{\markright{#1}}
+% メインのページスタイル
+\fancypagestyle{mainPS}{%
+  \fancyhf{}%
+  \fancyhead[L]{\leftmark}%
+  \fancyhead[R]{\rightmark}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0.0pt}%
+}
+% supplement のページスタイル
+\fancypagestyle{supplementPS}{%
+  \fancyhf{}%
+  \fancyfoot[C]{supplement\:\raisebox{1pt}{-}\thepage}%
+  \renewcommand{\headrulewidth}{0.0pt}%
+}
+\usepackage{lastpage}
+\usepackage{color}
+
+\usepackage{setspace}
+
+% -------------------------------------------------------%
+
+% ページ番号に西暦を入れる用のカウンター
+\newcounter{yearcounter}
+
+% yearcounterとpageを変更
+% セクション始まりにこの2つを書けばページ番号を振り直せる
+% \setcounter{yearcounter}{2020}
+% \setcounter{page}{1}
+
+% これは多分使わない
+% yearcounterを1増加させる
+\newcommand{\incyearcounter}{\stepcounter{yearcounter}}
+
+
+% 1ならなにもしない、それ以外なら改ページする変数とコマンド
+% cpornot
+\newcounter{cpornot}
+\setcounter{cpornot}{1}
+\newcommand{\clearpageornot}{%
+  \ifnum\value{cpornot}=1
+    % skip
+  \else
+    \newpage
+  \fi
+}
+
+% -------------------------------------------------------%
+% 2:問題番号を表示しない 3:する
+\setcounter{tocdepth}{2}
+% \setcounter{tocdepth}{3}
+
+% -------------------------------------------------------%
+% 目次の書式
+\input{toc-style}

@@ -1,0 +1,27 @@
+% 2021春 微分積分 f(x) = [x]/x のグラフ
+\begin{tikzpicture}
+  \begin{axis}[exam axis, xmin=-0.4, xmax=3.6, ymin=-0.3, ymax=1.4, width=.7\linewidth, axis equal image=false, height=.5\linewidth]
+    \draw[aux] (0,1) -- (2,1);
+    \draw[aux] (0,2/3) -- (3,2/3);
+    \draw[aux] (0,1/2) -- (2,1/2);
+    \draw[aux] (1,0) -- (1,1);
+    \draw[aux] (2,0) -- (2,1);
+    \draw[aux] (3,0) -- (3,2/3);
+    \draw[curve] (0,0) -- (1,0);
+    \addplot[curve, domain=1:2] {1/x};
+    \addplot[curve, domain=2:3] {2/x};
+    \node[odot] at (0,0) {};
+    \node[odot] at (1,0) {};
+    \node[dot] at (1,1) {};
+    \node[odot] at (2,1/2) {};
+    \node[dot] at (2,1) {};
+    \node[odot] at (3,2/3) {};
+    \node[below] at (1,0) {$1$};
+    \node[below] at (2,0) {$2$};
+    \node[below] at (3,0) {$3$};
+    \node[left] at (0,1) {$1$};
+    \node[left] at (0,2/3) {$\frac{2}{3}$};
+    \node[left] at (0,1/2) {$\frac{1}{2}$};
+    \origin
+  \end{axis}
+\end{tikzpicture}

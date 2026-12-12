@@ -1,0 +1,16 @@
+% 2014春 微分積分 積分領域 D
+\begin{tikzpicture}
+  \begin{axis}[exam axis, xmin=-1.5, xmax=2.2, ymin=-2.4, ymax=3]
+    % 楕円の弧 (0,2)--(1,0) と弦で囲まれた部分
+    \addplot[region, domain=0:90, samples=60, variable=\t] ({cos(\t)}, {2*sin(\t)}) -- cycle;
+    \addplot[curve, domain=0:360, variable=\t] ({cos(\t)}, {2*sin(\t)});
+    \addplot[curve=gp2, domain=-0.4:1.4] {2 - 2*x} node[pos=1, right] {$2x + y = 2$};
+    \node[dot] at (0,2) {};
+    \node[dot] at (1,0) {};
+    \node[above right] at (0,2) {$(0,2)$};
+    \node[above right] at (1,0) {$(1,0)$};
+    \node at (0.62,1.05) {$D$};
+    \node[right] at (0.85,1.6) {$x^2 + \frac{y^2}{4} = 1$};
+    \origin
+  \end{axis}
+\end{tikzpicture}

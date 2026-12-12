@@ -1,0 +1,197 @@
+\section{2001秋}
+\subsection{微分積分}
+\prob{
+  積の関数$f(x) = g(x)\cdot h(x)$の$n$次導関数を$g(x)$や$h(x)$およびそれらの導関数を用いて表せ。
+  また、下記の関数の$n$次導関数を求めよ。
+  \begin{gather}
+    x^{5} e^{x}
+  \end{gather}
+}
+\begin{ans*}
+  Leibniz の公式より
+  \begin{gather}
+    f^{(n)}(x) = \sum_{k=0}^{n}\binom{n}{k}g^{(n-k)}(x)\,h^{(k)}(x)
+  \end{gather}
+  と表せる。ここで、$g(x) = e^{x},\,h(x) = x^{5}$とおくと、$g^{(n-k)}(x) = e^{x}$であり、
+  \begin{gather}
+    h^{(k)}(x) =
+    \begin{dcases*}
+      \frac{5!}{(5-k)!}x^{5-k} & ($0\leq k\leq 5$) \\
+      0 & ($k\geq 6$)
+    \end{dcases*}
+  \end{gather}
+  であるので、
+  \begin{align}
+    \bigl(x^{5}e^{x}\bigr)^{(n)}
+    &= \sum_{k=0}^{5}\binom{n}{k}\frac{5!}{(5-k)!}x^{5-k}e^{x} \\
+    \begin{split}
+      &= \bigl\{x^{5} + 5nx^{4} + 10n(n-1)x^{3} + 10n(n-1)(n-2)x^{2} \\
+      &\hspace*{30pt} + 5n(n-1)(n-2)(n-3)x + n(n-1)(n-2)(n-3)(n-4)\bigr\}e^{x}
+    \end{split}
+  \end{align}
+  である。ただし、$k>n$に対して$\binom{n}{k} = 0$とする。
+\end{ans*}
+
+\prob{
+  次の積分を求めよ。
+  \begin{gather}
+    \int \frac{1}{x^3 + 4x^2 + 5x + 2} dx
+  \end{gather}
+}
+\begin{ans*}
+  $x^3 + 4x^2 + 5x + 2 = (x + 1)^{2}(x + 2)$より、部分分数分解して
+  \begin{gather}
+    \frac{1}{(x + 1)^{2}(x + 2)} = \frac{1}{x + 2} - \frac{1}{x + 1} + \frac{1}{(x + 1)^{2}}
+  \end{gather}
+  と表せる。ゆえに、
+  \begin{align}
+    \int \frac{1}{x^3 + 4x^2 + 5x + 2}\,dx
+    &= \int \biggl(\frac{1}{x + 2} - \frac{1}{x + 1} + \frac{1}{(x + 1)^{2}}\biggr)dx \\
+    &= \log|x + 2| - \log|x + 1| - \frac{1}{x + 1} + C \\
+    &= \log\left|\frac{x + 2}{x + 1}\right| - \frac{1}{x + 1} + C
+  \end{align}
+\end{ans*}
+
+\newpage
+\subsection{線形代数}
+\prob{
+  次の行列について以下の問いに答えなさい。
+  \begin{gather}
+    \bA = \begin{bmatrix}
+      \gra & \beta & \beta \\
+      \beta & \gra & \beta \\
+      \beta & \beta & \gra
+    \end{bmatrix}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
+    \item \label{2001autumn_l1_1}この行列のすべての固有値を求め、その重複度を答えなさい。
+    \item \label{2001autumn_l1_2}\ref{2001autumn_l1_1}で求めた固有値に対応するすべての固有ベクトルを求めなさい。
+    \item \ref{2001autumn_l1_2}で求めた固有ベクトルを用いて$\bA$を対角化しなさい。
+    \item $\gra$と$\beta$の間の関係に応じて、行列$\bA$の階数を求めなさい。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 固有方程式$\det(\bA - \grl\bI) = 0$より
+    \begin{align}
+      \det(\bA - \grl\bI)
+      &= (\gra - \grl)^{3} + 2\beta^{3} - 3\beta^{2}(\gra - \grl) \\
+      &= (\gra + 2\beta - \grl)(\gra - \beta - \grl)^{2} = 0
+    \end{align}
+    \begin{gather}
+      \therefore \grl = \gra + 2\beta,\,\gra - \beta
+    \end{gather}
+    $\beta\neq 0$のとき、$\grl = \gra + 2\beta$の重複度は1、$\grl = \gra - \beta$の重複度は2である。
+    なお、$\beta = 0$のときは$\bA = \gra\bI$であり、固有値$\grl = \gra$の重複度は3である。
+    \item
+    \begin{enumerate}[label=(\roman*)]
+      \item $\grl = \gra + 2\beta$のとき固有ベクトル$\bu = \{x,\,y,\,z\}^{\rm{T}}$は
+      \begin{gather}
+        \beta\bmat{
+          -2 & 1 & 1 \\
+          1 & -2 & 1 \\
+          1 & 1 & -2
+        }\bu = \bzv \\
+        \bu = t\Bmat{1 \\ 1 \\ 1}\quad(t\in\bbR\backslash\{0\})
+      \end{gather}
+      \item $\grl = \gra - \beta$のとき固有ベクトル$\bu = \{x,\,y,\,z\}^{\rm{T}}$は
+      \begin{gather}
+        \beta\bmat{
+          1 & 1 & 1 \\
+          1 & 1 & 1 \\
+          1 & 1 & 1
+        }\bu = \bzv \\
+        x + y + z = 0 \\
+        \bu = s\Bmat{-1 \\ 1 \\ 0} + t\Bmat{-1 \\ 0 \\ 1}\quad(s,t\in\bbR \land (s,t)\neq(0,0))
+      \end{gather}
+    \end{enumerate}
+    ただし、$\beta\neq 0$とした。$\beta = 0$のときは零でない任意のベクトルが固有ベクトルである。
+    \item (2)の固有ベクトルを並べた行列$\bP$とその逆行列は
+    \begin{gather}
+      \bP = \bmat{
+        1 & -1 & -1 \\
+        1 & 1 & 0 \\
+        1 & 0 & 1
+      },\quad
+      \bP^{-1} = \frac{1}{3}\bmat{
+        1 & 1 & 1 \\
+        -1 & 2 & -1 \\
+        -1 & -1 & 2
+      }
+    \end{gather}
+    であるので、
+    \begin{align}
+      \bP^{-1}\bA\bP
+      &= \frac{1}{3}\bmat{
+        \gra + 2\beta & \gra + 2\beta & \gra + 2\beta \\
+        -(\gra - \beta) & 2(\gra - \beta) & -(\gra - \beta) \\
+        -(\gra - \beta) & -(\gra - \beta) & 2(\gra - \beta)
+      }\bP \\
+      &= \bmat{
+        \gra + 2\beta & 0 & 0 \\
+        0 & \gra - \beta & 0 \\
+        0 & 0 & \gra - \beta
+      }
+    \end{align}
+    と対角化できる。
+    \item (3)より$\bA$は対角化可能であるので、$\rank\bA$は重複度を込めた零でない固有値の個数に等しい。
+    よって、
+    \begin{enumerate}[label=(\roman*)]
+      \item $\gra\neq -2\beta$かつ$\gra\neq\beta$のとき、$\rank\bA = 3$
+      \item $\gra = -2\beta\neq 0$のとき、$\rank\bA = 2$
+      \item $\gra = \beta\neq 0$のとき、$\rank\bA = 1$
+      \item $\gra = \beta = 0$のとき、$\rank\bA = 0$
+    \end{enumerate}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  $n$次元ベクトルの鏡映を行う$n\tm n$の行列が$\bP = \bI - \gra\bv\bv^{\rm{T}}$のように定義されている。
+  ただし、$\bv$は$n$鏡映面に垂直な$n$次元ベクトル、$\bI$は$n\tm n$の単位行列、
+  $\disp\gra = \frac{\raisebox{-2pt}{2}}{\bv^{\rm{T}}\bv}$である。以下の問いに答えなさい。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
+    \item $\bP$は直交行列であることを示しなさい。
+    \item $\bP$が任意の$n$次元ベクトル$\bu$に対して
+    鏡映変換$\bP\bu$を施すとき、$\bu$の鏡映面に対して垂直な成分はその方向が反転するだけであり、
+    鏡映面内の成分は変化しないことを示せ。
+  \end{enumerate}
+}
+\begin{correction*}
+  原文の「$n$鏡映面」は「鏡映面」の誤りと考えられるので、以下では「鏡映面に垂直な$n$次元ベクトル」として解く。（「$n$」は直後の「$n$次元」の重複と考えられるため。）
+\end{correction*}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\bP^{\rm{T}} = \bI - \gra(\bv\bv^{\rm{T}})^{\rm{T}} = \bI - \gra\bv\bv^{\rm{T}} = \bP$であり、
+    $\gra\bv^{\rm{T}}\bv = 2$であるので、
+    \begin{align}
+      \bP^{\rm{T}}\bP
+      &= \bigl(\bI - \gra\bv\bv^{\rm{T}}\bigr)\bigl(\bI - \gra\bv\bv^{\rm{T}}\bigr) \\
+      &= \bI - 2\gra\bv\bv^{\rm{T}} + \gra^{2}\bv(\bv^{\rm{T}}\bv)\bv^{\rm{T}} \\
+      &= \bI - 2\gra\bv\bv^{\rm{T}} + 2\gra\bv\bv^{\rm{T}} \\
+      &= \bI
+    \end{align}
+    よって、$\bP$は直交行列である。
+    \item $\bu$を鏡映面に垂直な成分$\bu_{\perp}$と鏡映面内の成分$\bu_{\parallel}$に分けると、
+    実数$c$を用いて
+    \begin{gather}
+      \bu = \bu_{\perp} + \bu_{\parallel},\quad \bu_{\perp} = c\bv,\quad \bv^{\rm{T}}\bu_{\parallel} = 0
+    \end{gather}
+    と表せる。ここで、
+    \begin{align}
+      \bP\bu_{\perp}
+      &= c\bv - \gra c\bv(\bv^{\rm{T}}\bv) \\
+      &= c\bv - 2c\bv \\
+      &= -\bu_{\perp} \\
+      \bP\bu_{\parallel}
+      &= \bu_{\parallel} - \gra\bv(\bv^{\rm{T}}\bu_{\parallel}) \\
+      &= \bu_{\parallel}
+    \end{align}
+    であるので、
+    \begin{gather}
+      \bP\bu = -\bu_{\perp} + \bu_{\parallel}
+    \end{gather}
+    となる。ゆえに、鏡映面に垂直な成分は方向が反転するだけであり、鏡映面内の成分は変化しない。
+  \end{enumerate}
+\end{ans*}

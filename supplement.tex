@@ -1,0 +1,92 @@
+\documentclass[10pt, a4paper]{ltjsarticle}
+\usepackage{sec}
+\usepackage{tcbox}
+
+\input{preamble}
+\input{commands}
+
+\title{東北大学 土木系 院試 基礎科目 補足}
+\author{鈴木\thanks{https://github.com/suzuyuyuyu}}
+\date{%
+  Last update: \today
+}
+
+\begin{document}
+
+\pagestyle{empty}
+% タイトル
+\maketitle
+% 目次
+\tableofcontents
+
+\pagestyle{supplementPS}
+
+% =============================================================
+% 微分積分
+% - - - - - - - - - - - - -
+
+% ロピタルの定理
+\input{supplement_lhopital.tex}
+
+% 微分方程式の解法
+\input{supplement_ode.tex}
+
+% 非線形常微分方程式（ベルヌーイ型）
+\input{supplement_non-linear_bernoulli.tex}
+
+% 非線形常微分方程式（ラグランジュ型）
+\input{supplement_non-linear_lagrange.tex}
+
+% 線形常微分方程式（オイラー型）
+\input{supplement_linear_euler.tex}
+
+% 完全微分方程式
+\input{supplement_complete-differential-eq.tex}
+
+% 積分因子法
+\input{supplement_integrating-factor-method.tex}
+
+% 未定係数法
+\input{supplement_undetermined-coefficients.tex}
+
+% 定数変化法
+\input{supplement_variation-of-constants.tex}
+
+% 変数分離法と同次形
+\input{supplement_ode_various.tex}
+
+% 微分方程式の例題
+\input{supplement_ode_practice.tex}
+
+% 収束半径
+\input{supplement_convergence-radius.tex}
+
+% 極値
+\input{supplement_extremum.tex}
+
+% ワイエルシュトラス置換
+\input{supplement_weierstrass.tex}
+
+% 重積分の変数変換
+\input{supplement_variable-transformation.tex}
+
+% =============================================================
+% 線形代数
+% - - - - - - - - - - - - -
+\newpage
+% 対角化
+\input{supplement_diagonalization.tex}
+
+% 2次形式と標準形
+\input{supplement_quadratic-general-form.tex}
+
+
+\newpage
+% 参考文献
+\begin{thebibliography}{99}
+  \bibitem{ref:teisuhenkaho}『二階非斉次常微分方程式の解法』\url{https://www2.yukawa.kyoto-u.ac.jp/~norihiro.tanahashi/pdf/ODE/note_7.pdf}
+  % \bibitem{ref:ensyu-DE}『』
+  % \bibitem{ref:positive-definite}梅谷俊治『しっかり学ぶ数理最適化』
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,10 @@
+% 2019秋 微分積分 カージオイド r = 2a(1+cos θ) で囲まれる領域 R（a = 1 として描く）
+\begin{tikzpicture}
+  \begin{axis}[exam axis, axis on top, width=.35\linewidth, xmin=-1, xmax=4.8, ymin=-3, ymax=3]
+    \addplot[region, domain=0:360, samples=200] ({2*(1+cos(x))*cos(x)}, {2*(1+cos(x))*sin(x)}) -- cycle;
+    \addplot[curve, domain=0:360, samples=200] ({2*(1+cos(x))*cos(x)}, {2*(1+cos(x))*sin(x)});
+    \node[below right] at (4,0) {$4a$};
+    \node at (1.6,0.9) {$R$};
+    \origin[below right]
+  \end{axis}
+\end{tikzpicture}

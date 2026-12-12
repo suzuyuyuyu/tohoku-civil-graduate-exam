@@ -1,0 +1,17 @@
+% 2022春 線形代数 2次曲線 X^2 + Y^2/4 = 1（X 軸は x 軸から π/6 回転）
+\begin{tikzpicture}
+  \begin{axis}[exam axis, xmin=-2, xmax=2.1, ymin=-2.3, ymax=2.3, width=.7\linewidth]
+    % (x, y) = X (cos π/6, sin π/6) + Y (-sin π/6, cos π/6)
+    \draw[aux, ax] ({-2*sqrt(3)/2}, -1) -- ({2*sqrt(3)/2}, 1) node[above right] {\(X\)};
+    \draw[aux, ax] (1.2, {-1.2*sqrt(3)}) -- (-1.2, {1.2*sqrt(3)}) node[above left] {\(Y\)};
+    \addplot[curve, domain=0:360, variable=\t]
+      ({cos(t)*sqrt(3)/2 - sin(t)}, {cos(t)/2 + sin(t)*sqrt(3)});
+    \addplot[domain=0:30, samples=20, line width=.4pt] ({0.3*cos(x)}, {0.3*sin(x)});
+    \node[anchor=south west, font=\small, inner sep=1pt] at (0.3,0) {$\theta = \frac{\pi}{6}$};
+    \node[anchor=north west] at (0.95, 0.5) {$X = 1$};
+    \node[anchor=south east] at (-0.95, -0.5) {$X = -1$};
+    \node[left, xshift=-4pt] at (-1, {sqrt(3)}) {$Y = 2$};
+    \node[right, xshift=4pt] at (1, {-sqrt(3)}) {$Y = -2$};
+    \origin
+  \end{axis}
+\end{tikzpicture}

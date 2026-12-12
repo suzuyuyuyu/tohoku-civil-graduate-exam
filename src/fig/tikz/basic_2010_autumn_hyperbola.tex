@@ -1,0 +1,21 @@
+% 2010秋 線形代数 双曲線 X^2/4 - Y^2/6 = 1
+\begin{tikzpicture}
+  \begin{axis}[exam axis, xmin=-5, xmax=5, ymin=-5, ymax=5]
+    % X 軸（u1 方向）と Y 軸（u2 方向）
+    \draw[aux] (-2.236,-4.472) -- (2.236,4.472) node[right] {\(X\)};
+    \draw[aux] (4.472,-2.236) -- (-4.472,2.236) node[above] {\(Y\)};
+    % 漸近線 x = (2 \pm \sqrt{6}) y
+    \draw[aux, dotted] (-4.894,-1.1) -- (4.894,1.1);
+    \draw[aux, dotted] (2.2,-4.9) -- (-2.2,4.9);
+    % X = \pm 2\cosh s, Y = \sqrt{6}\sinh s
+    \addplot[curve, domain=-1.2:1.2, variable=\s]
+      ({(2*cosh(\s) - 2*sqrt(6)*sinh(\s))/sqrt(5)}, {(4*cosh(\s) + sqrt(6)*sinh(\s))/sqrt(5)});
+    \addplot[curve, domain=-1.2:1.2, variable=\s]
+      ({-(2*cosh(\s) - 2*sqrt(6)*sinh(\s))/sqrt(5)}, {-(4*cosh(\s) + sqrt(6)*sinh(\s))/sqrt(5)});
+    \node[dot] at (0.894,1.789) {};
+    \node[dot] at (-0.894,-1.789) {};
+    \node[right, font=\footnotesize] at (0.95,1.5) {$\left(\frac{2}{\sqrt{5}},\,\frac{4}{\sqrt{5}}\right)$};
+    \node[left, font=\footnotesize] at (-1.6,-2.6) {$\left(-\frac{2}{\sqrt{5}},\,-\frac{4}{\sqrt{5}}\right)$};
+    \origin
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,255 @@
+\section{2011秋}
+\subsection{微分積分}
+\prob{
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
+    \item 次の関数を$x$で微分しなさい。
+    \begin{gather}
+      \sqrt{\frac{a^2 + x^2}{a^2 - x^2}}
+    \end{gather}
+    \item 次の関係があるとき、$\disp \frac{d^2 y}{dx^2}$を$x$と$y$で表しなさい。
+    \begin{gather}
+      x = \sin^2 (x + y),\quad |x| < 1.
+    \end{gather}
+  \end{enumerate}
+}
+\begin{correction*}
+  原文の(2)の「$|x| < 1$」は「$0 < x < 1$」の誤りと考えられるので、以下では「$0 < x < 1$」として解く。
+  （$x = \sin^2(x + y) \geq 0$であり、$x = 0$では$\sin 2(x + y) = 0$となって$dy/dx$が存在しないため。）
+\end{correction*}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item \dm{f = \sqrt{\frac{a^2 + x^2}{a^2 - x^2}}}とおき、両辺の対数をとって$x$で微分すると
+    \begin{align}
+      \frac{f'}{f}
+      &= \frac{1}{2}\biggl( \frac{2x}{a^2 + x^2} + \frac{2x}{a^2 - x^2} \biggr) \\
+      &= \frac{2a^2x}{(a^2 + x^2)(a^2 - x^2)}
+    \end{align}
+    よって
+    \begin{align}
+      f'
+      &= \frac{2a^2x}{(a^2 + x^2)(a^2 - x^2)}\sqrt{\frac{a^2 + x^2}{a^2 - x^2}} \\
+      &= \frac{2a^2x}{(a^2 - x^2)\sqrt{a^4 - x^4}}
+    \end{align}
+    \item 両辺を$x$で微分して
+    \begin{gather}
+      1 = 2\sin(x + y)\cos(x + y)\biggl( 1 + \frac{dy}{dx} \biggr) = \sin 2(x + y)\biggl( 1 + \frac{dy}{dx} \biggr) \\
+      \frac{dy}{dx} = \frac{1}{\sin 2(x + y)} - 1
+    \end{gather}
+    さらに$x$で微分して
+    \begin{align}
+      \frac{d^2 y}{dx^2}
+      &= -\frac{2\cos 2(x + y)}{\sin^2 2(x + y)}\biggl( 1 + \frac{dy}{dx} \biggr) \\
+      &= -\frac{2\cos 2(x + y)}{\sin^3 2(x + y)}
+    \end{align}
+    ここで、$\sin^2(x + y) = x$より
+    $\cos 2(x + y) = 1 - 2x,\,\sin^2 2(x + y) = 4x(1 - x)$であるので
+    \begin{gather}
+      \frac{d^2 y}{dx^2} = \frac{2x - 1}{2x(1 - x)\sin 2(x + y)}
+    \end{gather}
+    とも表せる。
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  次の積分を求めなさい。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
+    \item $\disp \int \frac{\bigl( a + b\sqrt{x + 1} \bigr)^2}{\sqrt{x + 1}} dx$
+    \item $\disp \int x \ln \sqrt{x} dx$
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item $t = \sqrt{x + 1}$とおくと$dx = 2t\,dt$であるので
+    \begin{align}
+      \int \frac{\bigl( a + b\sqrt{x + 1} \bigr)^2}{\sqrt{x + 1}} dx
+      &= \int \frac{(a + bt)^2}{t}\cdot 2t\,dt \\
+      &= 2\int (a^2 + 2abt + b^2t^2)\,dt \\
+      &= 2a^2t + 2abt^2 + \frac{2}{3}b^2t^3 + C \\
+      &= 2a^2\sqrt{x + 1} + 2ab(x + 1) + \frac{2}{3}b^2(x + 1)^{3/2} + C
+    \end{align}
+    \item
+    \begin{align}
+      \int x \ln \sqrt{x} dx
+      &= \frac{1}{2}\int x\ln x\,dx \\
+      &= \frac{1}{2}\biggl( \frac{x^2}{2}\ln x - \int\frac{x^2}{2}\cdot\frac{1}{x}\,dx \biggr) \\
+      &= \frac{x^2}{4}\ln x - \frac{x^2}{8} + C
+    \end{align}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  次の微分方程式を解きなさい。
+  \begin{gather}
+    \frac{d^3y}{dx^3} - 3\frac{dy}{dx} + 2y = 5e^{3x}
+  \end{gather}
+}
+\begin{ans*}
+  補助方程式
+  \begin{gather}
+    \grl^3 - 3\grl + 2 = (\grl - 1)^2(\grl + 2) = 0
+  \end{gather}
+  より$\grl = 1\,(\text{重解}),\,-2$であるので、
+  同次方程式の一般解は任意定数$A,\,B,\,C$を用いて
+  \begin{gather}
+    y = (A + Bx)e^{x} + Ce^{-2x}
+  \end{gather}
+  特解を$y = ke^{3x}$とおくと
+  \begin{gather}
+    (27 - 9 + 2)ke^{3x} = 5e^{3x} \\
+    k = \frac{1}{4}
+  \end{gather}
+  よって、求める一般解は
+  \begin{gather}
+    y = (A + Bx)e^{x} + Ce^{-2x} + \frac{1}{4}e^{3x}
+  \end{gather}
+\end{ans*}
+
+\newpage
+\subsection{線形代数}
+\prob{
+  次の行列が与えられている
+  \begin{gather}
+    \bA = \begin{bmatrix}
+      1 & 1 & 3 \\
+      1 & 5 & 1 \\
+      3 & 1 & 1
+    \end{bmatrix}
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
+    \item 行列$\bA$のすべての固有値と固有ベクトルを求めなさい。
+    \item 問(1)の結果を用いて、行列$\bA$を対角化しなさい。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 固有方程式$\det(\bA - \grl\bE) = 0$より
+    \begin{align}
+      \det(\bA - \grl\bE)
+      &= (1-\grl)(5-\grl)(1-\grl) + 3 + 3 - 9(5-\grl) - (1-\grl) - (1-\grl) \\
+      &= -\grl^3 + 7\grl^2 - 36 \\
+      &= -(\grl + 2)(\grl - 3)(\grl - 6) = 0
+    \end{align}
+    より固有値は$\grl = -2,\,3,\,6$である。
+    固有ベクトルを$\bu = \{x,\,y,\,z\}^{\top}$とする。
+    \begin{enumerate}[label=(\roman*)]
+      \item $\grl = -2$のとき
+      \begin{gather}
+        \bmat{
+          3 & 1 & 3 \\
+          1 & 7 & 1 \\
+          3 & 1 & 3
+        }\bu = \bzv \\
+        \begin{dcases*}
+          3x + y + 3z = 0 \\
+          x + 7y + z = 0
+        \end{dcases*} \\
+        \bu = t\Bmat{
+          1 \\ 0 \\ -1
+        }\quad(t\in\bbR\backslash\{0\})
+      \end{gather}
+      \item $\grl = 3$のとき
+      \begin{gather}
+        \bmat{
+          -2 & 1 & 3 \\
+          1 & 2 & 1 \\
+          3 & 1 & -2
+        }\bu = \bzv \\
+        \begin{dcases*}
+          -2x + y + 3z = 0 \\
+          x + 2y + z = 0
+        \end{dcases*} \\
+        \bu = t\Bmat{
+          1 \\ -1 \\ 1
+        }\quad(t\in\bbR\backslash\{0\})
+      \end{gather}
+      \item $\grl = 6$のとき
+      \begin{gather}
+        \bmat{
+          -5 & 1 & 3 \\
+          1 & -1 & 1 \\
+          3 & 1 & -5
+        }\bu = \bzv \\
+        \begin{dcases*}
+          -5x + y + 3z = 0 \\
+          x - y + z = 0
+        \end{dcases*} \\
+        \bu = t\Bmat{
+          1 \\ 2 \\ 1
+        }\quad(t\in\bbR\backslash\{0\})
+      \end{gather}
+    \end{enumerate}
+    \item $\bA$は対称行列であり、(1)の固有ベクトルは互いに直交する。
+    これらを正規化して並べた直交行列
+    \begin{gather}
+      \bP = \bmat{
+        1/\sqrt{2} & 1/\sqrt{3} & 1/\sqrt{6} \\
+        0 & -1/\sqrt{3} & 2/\sqrt{6} \\
+        -1/\sqrt{2} & 1/\sqrt{3} & 1/\sqrt{6}
+      }
+    \end{gather}
+    を用いると、$\bP^{-1} = \bP^{\top}$より
+    \begin{align}
+      \bP^{-1}\bA\bP
+      &= \bP^{\top}\bA\bP \\
+      &= \bmat{
+        1/\sqrt{2} & 0 & -1/\sqrt{2} \\
+        1/\sqrt{3} & -1/\sqrt{3} & 1/\sqrt{3} \\
+        1/\sqrt{6} & 2/\sqrt{6} & 1/\sqrt{6}
+      }
+      \bmat{
+        -2/\sqrt{2} & 3/\sqrt{3} & 6/\sqrt{6} \\
+        0 & -3/\sqrt{3} & 12/\sqrt{6} \\
+        2/\sqrt{2} & 3/\sqrt{3} & 6/\sqrt{6}
+      } \\
+      &= \bmat{
+        -2 & 0 & 0 \\
+        0 & 3 & 0 \\
+        0 & 0 & 6
+      }
+    \end{align}
+    と対角化できる。
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  次の二次形式の標準形を求めなさい。
+  \begin{gather}
+    4 x^2 - 10xy + 4 y^2
+  \end{gather}
+}
+\begin{ans*}
+  $\bx = \{x,\,y\}^{\top}$とおくと、与えられた二次形式は
+  \begin{gather}
+    4x^2 - 10xy + 4y^2 = \bx^{\top}\bA\bx,\quad
+    \bA = \bmat{
+      4 & -5 \\
+      -5 & 4
+    }
+  \end{gather}
+  と表せる。
+  固有方程式$\det(\bA - \grl\bE) = 0$より
+  \begin{gather}
+    (4 - \grl)^2 - 25 = (\grl + 1)(\grl - 9) = 0 \\
+    \grl = -1,\,9
+  \end{gather}
+  それぞれの正規化された固有ベクトルは
+  \begin{gather}
+    \grl = -1\colon\ \bu_{1} = \frac{1}{\sqrt{2}}\Bmat{
+      1 \\ 1
+    },\quad
+    \grl = 9\colon\ \bu_{2} = \frac{1}{\sqrt{2}}\Bmat{
+      -1 \\ 1
+    }
+  \end{gather}
+  である。
+  直交行列$\bP := [\bu_{1},\,\bu_{2}]$を用いて$\bx = \bP\bX,\,\bX = \{X,\,Y\}^{\top}$とおくと、
+  $\bP^{\top}\bA\bP = \mathrm{diag}(-1,\,9)$より、求める標準形は
+  \begin{gather}
+    4x^2 - 10xy + 4y^2 = -X^2 + 9Y^2
+  \end{gather}
+\end{ans*}
+
+

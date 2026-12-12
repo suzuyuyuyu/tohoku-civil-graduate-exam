@@ -1,0 +1,288 @@
+\section{2015秋}
+
+\setcounter{yearcounter}{2015}
+
+\subsection{微分積分}
+\prob{
+  関数
+  \begin{gather}
+    f(x) = \sin\bigl\{\log\bigl(e^{x^2}\bigr)\bigr\} + x^2e^{x+\sqrt{x}} + x^2\tan x + \sin^{-1}x
+  \end{gather}
+  の導関数を求めよ。ただし、$\sin^{-1}x = \arcsin x$である。
+}
+\begin{ans*}
+  ${}$
+  $\log\bigl(e^{x^2}\bigr) = x^2$であるので、$f(x) = \sin x^2 + x^2e^{x+\sqrt{x}} + x^2\tan x + \sin^{-1}x$であり、
+  \begin{align}
+    f'(x)
+    &= 2x\cos x^2
+    + \biggl\{2x + x^2\biggl(1 + \frac{1}{2\sqrt{x}}\biggr)\biggr\}e^{x+\sqrt{x}}
+    + 2x\tan x + \frac{x^2}{\cos^2 x}
+    + \frac{1}{\sqrt{1-x^2}} \\
+    &= 2x\cos x^2
+    + \biggl(x^2 + 2x + \frac{1}{2}x\sqrt{x}\biggr)e^{x+\sqrt{x}}
+    + 2x\tan x + \frac{x^2}{\cos^2 x}
+    + \frac{1}{\sqrt{1-x^2}}
+  \end{align}
+\end{ans*}
+
+\prob{
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
+    \item 関数
+    \begin{gather}
+      I(a) = e^{a}\int_{0}^{\pi/2}x\sin x\,dx - 2a\int_{0}^{\pi/2}\cos^2 x\,dx
+    \end{gather}
+    を計算せよ。
+    \item $a\geq 0$のときに、$I(a)$の極大・極小値を求めよ。
+    \item 関数$I(a)$を図示せよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 部分積分と半角の公式より
+    \begin{align}
+      \int_{0}^{\pi/2}x\sin x\,dx
+      &= \Bigl[-x\cos x\Bigr]_{0}^{\pi/2} + \int_{0}^{\pi/2}\cos x\,dx \\
+      &= 1 \\
+      \int_{0}^{\pi/2}\cos^2 x\,dx
+      &= \int_{0}^{\pi/2}\frac{1 + \cos 2x}{2}\,dx \\
+      &= \frac{\pi}{4}
+    \end{align}
+    であるので
+    \begin{gather}
+      I(a) = e^{a} - \frac{\pi}{2}a
+    \end{gather}
+    \item
+    \begin{gather}
+      I'(a) = e^{a} - \frac{\pi}{2},\quad I''(a) = e^{a} > 0
+    \end{gather}
+    より、$I'(a) = 0$となる\dm{a = \log\frac{\pi}{2}\,(>0)}で$I(a)$は極小となり、極大値はない。
+    よって、極小値は
+    \begin{gather}
+      I\biggl(\log\frac{\pi}{2}\biggr) = \frac{\pi}{2}\biggl(1 - \log\frac{\pi}{2}\biggr)
+    \end{gather}
+    である。
+    \item $I(0) = 1$であり、$a\to-\infty$で$I(a)$は直線\dm{-\frac{\pi}{2}a}に漸近し、
+    $a\to\infty$で$I(a)\to\infty$となるので、$I(a)$の概形は下図
+    \begin{figure}[H]\centering
+      \input{./src/fig/tikz/basic_2015_autumn_i.tex}
+    \end{figure}
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  微分方程式
+  \begin{gather}
+    \frac{d^4y}{dx^4} + 3\frac{d^3y}{dx^3} + 3\frac{d^2y}{dx^2} + 5\frac{dy}{dx} - 12y = -24x - 26
+  \end{gather}
+  の解を求めよ。
+}
+\begin{ans*}
+  ${}$
+  補助方程式は
+  \begin{gather}
+    \grl^4 + 3\grl^3 + 3\grl^2 + 5\grl - 12 = (\grl - 1)(\grl + 3)(\grl^2 + \grl + 4) = 0 \\
+    \grl = 1,\,-3,\,\frac{-1\pm\sqrt{15}i}{2}
+  \end{gather}
+  であるので、同次方程式の一般解は任意定数$C_1,\,C_2,\,C_3,\,C_4$を用いて
+  \begin{gather}
+    y = C_1e^{x} + C_2e^{-3x} + e^{-x/2}\biggl(C_3\cos\frac{\sqrt{15}}{2}x + C_4\sin\frac{\sqrt{15}}{2}x\biggr)
+  \end{gather}
+  である。
+  また、特解を$y = Ax + B$とおくと
+  \begin{gather}
+    5A - 12(Ax + B) = -24x - 26 \\
+    A = 2,\quad B = 3
+  \end{gather}
+  以上より、求める解は
+  \begin{gather}
+    y = C_1e^{x} + C_2e^{-3x} + e^{-x/2}\biggl(C_3\cos\frac{\sqrt{15}}{2}x + C_4\sin\frac{\sqrt{15}}{2}x\biggr) + 2x + 3
+  \end{gather}
+\end{ans*}
+
+\newpage
+\subsection{線形代数}
+\prob{
+  つぎの連立方程式を解け。
+  \begin{gather}
+    \begin{dcases*}
+      5x + 3y + 7z = 9 \\
+      2x + y + 2z = 3 \\
+      7x + 4y + 9z = 12
+    \end{dcases*}
+  \end{gather}
+}
+\begin{ans*}
+  ${}$
+  拡大係数行列を行基本変形すると
+  \begin{align}
+    \left(\begin{array}{ccc|c}
+      5 & 3 & 7 & 9 \\
+      2 & 1 & 2 & 3 \\
+      7 & 4 & 9 & 12
+    \end{array}\right)
+    &\lra \left(\begin{array}{ccc|c}
+      1 & 1 & 3 & 3 \\
+      2 & 1 & 2 & 3 \\
+      0 & 0 & 0 & 0
+    \end{array}\right) \\
+    &\lra \left(\begin{array}{ccc|c}
+      1 & 0 & -1 & 0 \\
+      0 & 1 & 4 & 3 \\
+      0 & 0 & 0 & 0
+    \end{array}\right)
+  \end{align}
+  となる（第3式は第1式と第2式の和）。
+  よって、$z = t\:(t\in\bbR)$とおくと
+  \begin{gather}
+    \pmat{x \\ y \\ z} = \pmat{0 \\ 3 \\ 0} + t\pmat{1 \\ -4 \\ 1}\quad(t\in\bbR)
+  \end{gather}
+\end{ans*}
+
+\prob{
+  つぎに示す3次元空間の3つのベクトル$\ba,\,\bb,\,\bc$および3次正方行列$\bA$について、
+  以下の問いに答えよ。
+  \begin{gather}
+    \ba = \pmat{1 \\ -3 \\ 2},\quad
+    \bb = \pmat{2 \\ -3 \\ 2},\quad
+    \bc = \pmat{5 \\ 1 \\ 0},\quad
+    \bA = \pmat{
+      2 & 0 & -1 \\
+      1 & -3 & 0 \\
+      5 & 0 & -3
+    }
+  \end{gather}
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
+    \item ベクトル$\ba,\,\bb,\,\bc$が張る平行六面体$V$の体積を求めよ。
+    \item 行列$\bA$を表現行列とする3次元空間の線形変換$f_{\bA}$により、
+    この平行六面体$V$が平行六面体$f_{\bA}(V)$にうつるとする。
+    このとき、平行六面体$f_{\bA}(V)$の体積を求めよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 体積は$\ba,\,\bb,\,\bc$を並べた行列の行列式の絶対値であり、
+    第2列から第1列を引いて
+    \begin{align}
+      \det[\ba,\,\bb,\,\bc]
+      &= \vmat{
+        1 & 2 & 5 \\
+        -3 & -3 & 1 \\
+        2 & 2 & 0
+      } \\
+      &= \vmat{
+        1 & 1 & 5 \\
+        -3 & 0 & 1 \\
+        2 & 0 & 0
+      } \\
+      &= 2
+    \end{align}
+    であるので、$V$の体積は$2$である。
+    \item $f_{\bA}(V)$は$\bA\ba,\,\bA\bb,\,\bA\bc$が張る平行六面体であり、
+    \begin{gather}
+      \det[\bA\ba,\,\bA\bb,\,\bA\bc] = \det\bigl(\bA[\ba,\,\bb,\,\bc]\bigr) = \det\bA\det[\ba,\,\bb,\,\bc]
+    \end{gather}
+    である。ここで、第2列で余因子展開して
+    \begin{gather}
+      \det\bA = -3\vmat{
+        2 & -1 \\
+        5 & -3
+      } = -3\tm(-6 + 5) = 3
+    \end{gather}
+    であるので、$f_{\bA}(V)$の体積は$3\tm 2 = 6$である。
+  \end{enumerate}
+\end{ans*}
+
+\prob{
+  3次の対称行列$\bB$および3次元ベクトル$\bn = (x,y,z)^{\top}$を用いて表される2次形式
+  \begin{gather}
+    f(\bn) = \bn^{\top}\bB\bn = x^2 - 2y^2 + z^2 + 4xy + 4yz - 2zx
+  \end{gather}
+  を考える。ここで、上付き添字$\top$は転置を表す。このとき、以下の問いに答えよ。
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
+    \item 行列$\bB$を求めよ。
+    \item 行列$\bB$の固有値をすべて求めよ。また、各固有値の重複度を答えよ。
+    \item 行列$\bB$を対角化するような直交行列$\bP$をひとつ求め、その$\bP$を用いて$\bB$を対角化せよ。
+    \item 2次形式$f(\bn)$の標準形を求めよ。
+  \end{enumerate}
+}
+\begin{ans*}
+  ${}$
+  \begin{enumerate}[label=(\arabic*)]
+    \item 交差項の係数を半分ずつ対称な位置に振り分けて
+    \begin{gather}
+      \bB = \pmat{
+        1 & 2 & -1 \\
+        2 & -2 & 2 \\
+        -1 & 2 & 1
+      }
+    \end{gather}
+    \item 固有方程式$\det(\grl\bE - \bB) = 0$より
+    \begin{align}
+      \det(\grl\bE - \bB)
+      &= \vmat{
+        \grl - 1 & -2 & 1 \\
+        -2 & \grl + 2 & -2 \\
+        1 & -2 & \grl - 1
+      } \\
+      &= \grl^3 - 12\grl + 16 \\
+      &= (\grl - 2)^2(\grl + 4) = 0
+    \end{align}
+    よって、固有値は$\grl = 2$（重複度2）、$\grl = -4$（重複度1）である。
+    \item
+    \begin{enumerate}[label=(\roman*)]
+      \item $\grl = 2$のとき、固有ベクトル$\bu$は
+      \begin{gather}
+        \pmat{
+          -1 & 2 & -1 \\
+          2 & -4 & 2 \\
+          -1 & 2 & -1
+        }\bu = \bzv \\
+        x - 2y + z = 0
+      \end{gather}
+      を満たす。互いに直交する2つをとって正規化すると
+      \begin{gather}
+        \bu_{1} = \frac{1}{\sqrt{2}}\pmat{1 \\ 0 \\ -1},\quad
+        \bu_{2} = \frac{1}{\sqrt{3}}\pmat{1 \\ 1 \\ 1}
+      \end{gather}
+      \item $\grl = -4$のとき、固有ベクトル$\bu$は
+      \begin{gather}
+        \pmat{
+          5 & 2 & -1 \\
+          2 & 2 & 2 \\
+          -1 & 2 & 5
+        }\bu = \bzv
+      \end{gather}
+      より、正規化して
+      \begin{gather}
+        \bu_{3} = \frac{1}{\sqrt{6}}\pmat{1 \\ -2 \\ 1}
+      \end{gather}
+    \end{enumerate}
+    $\bu_{1},\,\bu_{2},\,\bu_{3}$は正規直交系であるので、
+    \begin{gather}
+      \bP = [\bu_{1},\,\bu_{2},\,\bu_{3}] = \pmat{
+        \disp\frac{1}{\sqrt{2}} & \disp\frac{1}{\sqrt{3}} & \disp\frac{1}{\sqrt{6}} \\[7pt]
+        0 & \disp\frac{1}{\sqrt{3}} & \disp-\frac{2}{\sqrt{6}} \\[7pt]
+        \disp-\frac{1}{\sqrt{2}} & \disp\frac{1}{\sqrt{3}} & \disp\frac{1}{\sqrt{6}}
+      }
+    \end{gather}
+    は直交行列であり、$\bP^{-1} = \bP^{\top}$を用いて
+    \begin{gather}
+      \bP^{\top}\bB\bP = \pmat{
+        2 & 0 & 0 \\
+        0 & 2 & 0 \\
+        0 & 0 & -4
+      }
+    \end{gather}
+    と対角化できる。
+    \item $\bn = \bP\bn'$、$\bn' = (X,Y,Z)^{\top}$とおくと、(3)より
+    \begin{align}
+      f(\bn)
+      &= \bn'^{\top}\bP^{\top}\bB\bP\bn' \\
+      &= 2X^2 + 2Y^2 - 4Z^2
+    \end{align}
+    が標準形である。
+  \end{enumerate}
+\end{ans*}
