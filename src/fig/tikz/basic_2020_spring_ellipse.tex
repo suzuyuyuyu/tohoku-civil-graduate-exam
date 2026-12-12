@@ -1,0 +1,11 @@
+% 2020春 微分積分 楕円 x^2/a^2 + y^2/b^2 = 1
+\begin{tikzpicture}
+  \begin{axis}[exam axis, xmin=-2.5, xmax=2.5, ymin=-1.6, ymax=1.6, width=.6\linewidth]
+    \addplot[curve, domain=0:360, variable=\t] ({2*cos(t)}, {1.2*sin(t)});
+    \node[below left] at (-2,0) {$-a$};
+    \node[below right] at (2,0) {$a$};
+    \node[above right] at (0,1.2) {$b$};
+    \node[below right] at (0,-1.2) {$-b$};
+    \origin
+  \end{axis}
+\end{tikzpicture}

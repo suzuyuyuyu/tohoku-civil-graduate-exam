@@ -4,7 +4,7 @@
 \subsection{微分積分}
 \prob{
   次の極限値を求めなさい。
-  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
     \item \dm{\lim_{x\to\infty} \bigl(\sqrt{x^2 + 2x - 3} - x - 3\bigr)}
     \item \dm{\lim_{x\to 0} (\sin x + \cos x)^{1/x}}
   \end{enumerate}
@@ -38,7 +38,7 @@
   \begin{gather}
     \iint_{D} y^2e^{xy}\,dxdy,\quad D = \Dset{(x,y) \relmiddle 0<x\leq y\leq 2x,\,1\leq xy\leq 4}
   \end{gather}
-  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
     \item 積分領域$D$を図示しなさい。
     \item \label{item:2017a-cal-2-2}次の変数変換のヤコビアン\dm{\frac{\partial(s,t)}{\partial(x,y)}}を求めなさい。
     \begin{align*}
@@ -60,7 +60,7 @@
     \item 積分領域$D$は直線$y=x,\,y=2x$と双曲線$xy=1,\,xy=4$で囲まれた下図の領域で、
     頂点は$(1,1),\,(2,2),\,\bigl(1/\sqrt{2},\,\sqrt{2}\bigr),\,\bigl(\sqrt{2},\,2\sqrt{2}\bigr)$である。
     \begin{figure}[H]\centering
-      \includegraphics[width=.5\linewidth]{./src/fig/basic/basic_2017_autumn_d.pdf}
+      \input{./src/fig/tikz/basic_2017_autumn_d.tex}
     \end{figure}
     \item
     \begin{align}
@@ -103,7 +103,7 @@
 
 \prob{
   次の微分方程式を解きなさい。
-  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=5pt]
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
     \item \dm{1 - y^2 - 2xyy' = 0}
     \item \dm{x^2y' + y - 2xy - x^2 = 0}
   \end{enumerate}
@@ -140,7 +140,7 @@
 
 \prob{
   $\gro$を$\gro^3 = 1$を満たすある数とするとき、下記の行列式を求めよ。
-  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=10pt]
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
     \item \dm{
       a = \vmat{
         1 & \gro & \gro^2 \\[5pt]
@@ -196,7 +196,7 @@
 \end{ans*}
 
 \prob{
-  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
     \item 下記の行列の階数を求めよ。
     \begin{gather}
       \bA = \pmat{
@@ -282,7 +282,7 @@
       1 & 1
     }
   \end{gather}
-  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
     \item この行列$\bA$の固有値と固有ベクトルを求めよ。
     \item $\bA^n$を求めよ。ただし、$n$は任意の自然数とする。
   \end{enumerate}

@@ -34,3 +34,4 @@ rubber.cache
 
 out/
 PastExamPapers/*
+__pycache__/

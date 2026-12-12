@@ -1,0 +1,13 @@
+% 2018春 微分積分 積分領域 E, H
+\begin{tikzpicture}
+  \begin{axis}[exam axis, axis on top, xmin=-1.5, xmax=1.6, ymin=-0.3, ymax=2.5]
+    \fill[gp1!25] (0,0) arc[start angle=-90, end angle=-270, radius=1];
+    \fill[gp3!25] (0,0) arc[start angle=-90, end angle=90, radius=1];
+    \draw[curve] (0,1) circle[radius=1];
+    \node[above right] at ({cos(45)},{1+sin(45)}) {$x^2+(y-1)^2=1$};
+    \node[above left, inner sep=2pt] at (0,2) {$2$};
+    \draw (-0.5,1.35) -- (-1.1,2.1) node[above left, inner sep=1pt] {$E$};
+    \node at (0.45,1) {$H$};
+    \origin
+  \end{axis}
+\end{tikzpicture}

@@ -27,7 +27,7 @@
 \end{ans*}
 
 \prob{
-  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
     \item 関数
     \begin{gather}
       I(a) = e^{a}\int_{0}^{\pi/2}x\sin x\,dx - 2a\int_{0}^{\pi/2}\cos^2 x\,dx
@@ -66,7 +66,7 @@
     \item $I(0) = 1$であり、$a\to-\infty$で$I(a)$は直線\dm{-\frac{\pi}{2}a}に漸近し、
     $a\to\infty$で$I(a)\to\infty$となるので、$I(a)$の概形は下図
     \begin{figure}[H]\centering
-      \includegraphics[width=.5\linewidth]{./src/fig/basic/basic_2015_autumn_i.pdf}
+      \input{./src/fig/tikz/basic_2015_autumn_i.tex}
     \end{figure}
   \end{enumerate}
 \end{ans*}
@@ -153,7 +153,7 @@
       5 & 0 & -3
     }
   \end{gather}
-  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
     \item ベクトル$\ba,\,\bb,\,\bc$が張る平行六面体$V$の体積を求めよ。
     \item 行列$\bA$を表現行列とする3次元空間の線形変換$f_{\bA}$により、
     この平行六面体$V$が平行六面体$f_{\bA}(V)$にうつるとする。
@@ -201,7 +201,7 @@
     f(\bn) = \bn^{\top}\bB\bn = x^2 - 2y^2 + z^2 + 4xy + 4yz - 2zx
   \end{gather}
   を考える。ここで、上付き添字$\top$は転置を表す。このとき、以下の問いに答えよ。
-  \begin{enumerate}[label=(\arabic*), ref=(\arabic*), itemsep=0pt]
+  \begin{enumerate}[label=(\arabic*), ref=(\arabic*)]
     \item 行列$\bB$を求めよ。
     \item 行列$\bB$の固有値をすべて求めよ。また、各固有値の重複度を答えよ。
     \item 行列$\bB$を対角化するような直交行列$\bP$をひとつ求め、その$\bP$を用いて$\bB$を対角化せよ。

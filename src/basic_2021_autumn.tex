@@ -132,7 +132,7 @@
       \end{dcases}
     \end{gather}
     \begin{figure}[H]\centering
-      \includegraphics[width=.75\linewidth]{./src/fig/basic/basic_2021_autumn_f.png}
+      \input{./src/fig/tikz/basic_2021_autumn_f.tex}
     \end{figure}
   \end{enumerate}
 \end{ans*}
@@ -191,13 +191,44 @@
   \item % pic ok
   ${}$
   \begin{figure}[H]\centering
-    \includegraphics[width=.6\linewidth]{./src/fig/basic/basic_2021_autumn_d.png}
+    \includegraphics[width=\linewidth]{./src/fig/basic/basic_2021_autumn_d.pdf}
   \end{figure}
 
-  \item 円錐を$z=x$で切断したうち、上側の体積である。
+  \item 点$(x,y)$の上で$z$は$x\leq z\leq 1-\sqrt{x^2+y^2}$の範囲にあるので、
+  $D$の$xy$平面への射影を$E$とすると、求める体積$V$は
+  \begin{gather}
+    V = \iint_{E}\Bigl(1-\sqrt{x^2+y^2}-x\Bigr)\,dxdy,\quad
+    E = \Dset{(x,y)\relmiddle x\geq 0,\,y\geq 0,\,x + \sqrt{x^2+y^2}\leq 1}
+  \end{gather}
+  である。極座標$x = r\cos\varphi,\,y = r\sin\varphi$に変換すると、
+  $x + \sqrt{x^2+y^2}\leq 1 \eqa r(1+\cos\varphi)\leq 1$であるので
+  \begin{gather}
+    E = \Dset{(r,\varphi)\relmiddle 0\leq\varphi\leq\frac{\pi}{2},\,0\leq r\leq\frac{1}{1+\cos\varphi}}
+  \end{gather}
+  となる。よって、
+  \begin{align}
+    V
+    &= \int_{0}^{\pi/2}\int_{0}^{\frac{1}{1+\cos\varphi}}\bigl(1 - r(1+\cos\varphi)\bigr)\,r\,drd\varphi \\
+    &= \int_{0}^{\pi/2}\left[\frac{r^2}{2} - \frac{1+\cos\varphi}{3}r^3\right]_{0}^{\frac{1}{1+\cos\varphi}} d\varphi \\
+    &= \frac{1}{6}\int_{0}^{\pi/2}\frac{d\varphi}{(1+\cos\varphi)^2}
+  \end{align}
+  である。ここで、Weierstrass 置換\footnote{supplement}\dm{t = \tan\frac{\varphi}{2}}を用いると
+  \dm{1+\cos\varphi = \frac{2}{1+t^2}},\,\dm{d\varphi = \frac{2}{1+t^2}dt}であるので
+  \begin{align}
+    V
+    &= \frac{1}{6}\int_{0}^{1}\frac{(1+t^2)^2}{4}\cdot\frac{2}{1+t^2}\,dt \\
+    &= \frac{1}{12}\int_{0}^{1}(1+t^2)\,dt \\
+    &= \frac{1}{12}\cdot\frac{4}{3} \\
+    &= \frac{1}{9}
+  \end{align}
+  \end{enumerate}
+\end{ans*}
+
+\begin{other*}
+  (2)について、$D$は円錐を$z=x$で切断したうちの上側であるので、$z$一定の断面で積分する。
   \dm{0\leq z < 1/2,\, 1/2 \leq z \leq 1}に分割して考える。
 
-  \dm{0\leq z < 1/2}の体積を$V_1$\dm{1/2\leq z \leq 1}の体積を$V_2$とし、
+  \dm{0\leq z < 1/2}の体積を$V_1$、\dm{1/2\leq z \leq 1}の体積を$V_2$とし、
   求める体積を$V = V_1 + V_2$とすると
   \begin{gather}
     V_1 = \int_{0}^{1/2}\int_{0}^{z}\sqrt{(1-z)^2 - x^2} \,dxdz \\
@@ -219,7 +250,7 @@
       &= x\sqrt{a^2 - x^2}
       - \int \sqrt{a^2 - x^2} \,dx + a^2\arcsin\frac{x}{a} \\
       \therefore
-      \int\sqrt{a^2 - x^2} &= \frac{1}{2}\Bigl(x\sqrt{a^2 - x^2} + a^2\arcsin\frac{x}{a}\Bigr) + C
+      \int\sqrt{a^2 - x^2}\,dx &= \frac{1}{2}\Bigl(x\sqrt{a^2 - x^2} + a^2\arcsin\frac{x}{a}\Bigr) + C
     \end{align}
   % \end{fleqn}
   を用いて
@@ -254,7 +285,7 @@
     &= -\frac{\pi}{96}
       + \frac{1}{6}\int_{1}^{0}\frac{1}{t}\biggl(\frac{t^2+1}{2}\biggr)^2 (-t)dt \quad(\sqrt{1-2z} = t) \\
     &= -\frac{\pi}{96} + \frac{1}{24}\int_{0}^{1}(t^2+1)^2 \,dt \\
-    &= -\frac{\pi}{96} + \frac{1}{24}\left[\frac{1}{5} + \frac{2}{3}t^3 + t\right]_{0}^{1} \\
+    &= -\frac{\pi}{96} + \frac{1}{24}\left[\frac{1}{5}t^5 + \frac{2}{3}t^3 + t\right]_{0}^{1} \\
     &= -\frac{\pi}{96} + \frac{7}{90}
   \end{align}
 
@@ -272,8 +303,7 @@
   \begin{gather}
     V = V_1 + V_2 = -\frac{\pi}{96} + \frac{1}{9} + \frac{\pi}{96} = \frac{1}{9}
   \end{gather}
-  \end{enumerate}
-\end{ans*}
+\end{other*}
 
 \newpage
 \subsection{線形代数}

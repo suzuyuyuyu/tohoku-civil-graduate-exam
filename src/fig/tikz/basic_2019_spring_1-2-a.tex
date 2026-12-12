@@ -1,0 +1,14 @@
+% 2019春 微分積分 積分領域 D1, D2
+\begin{tikzpicture}
+  \begin{axis}[exam axis, xmin=-0.3, xmax=1.4, ymin=-0.3, ymax=1.4]
+    \fill[region] (0,0) -- (1,0) -- (1,1) -- cycle;
+    \fill[region=gp3] (0,0) -- (1,1) -- (0,1) -- cycle;
+    \draw (1,0) -- (1,1) -- (0,1);
+    \addplot[curve, domain=0:1.2] {x} node[pos=1, right] {$y = x$};
+    \node[below] at (1,0) {$1$};
+    \node[left] at (0,1) {$1$};
+    \node at (0.68,0.3) {$D_1$};
+    \node at (0.3,0.68) {$D_2$};
+    \origin
+  \end{axis}
+\end{tikzpicture}

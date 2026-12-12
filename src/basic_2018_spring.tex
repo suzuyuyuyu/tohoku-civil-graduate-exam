@@ -49,7 +49,7 @@
   \begin{gather}
     f(x,y) = \frac{x}{\sqrt{x^2+y^2}}e^{\sqrt{x^2+y^2}}
   \end{gather}
-  \begin{enumerate}[label=(\alph*), ref=(\alph*), itemsep=5pt]
+  \begin{enumerate}[label=(\alph*), ref=(\alph*)]
     \item \label{item:2018s-cal-2-a}
     \dm{\iint_E f(x,y)\,dxdy,\quad E = \Dset{(x,y)\in\bbR^2\colon x^2+(y-1)^2\leq 1}}
     \item \label{item:2018s-cal-2-b}
@@ -60,7 +60,7 @@
   ${}$
   積分領域$E,\,H$は下図
   \begin{figure}[H]\centering
-    \includegraphics[width=.5\linewidth]{./src/fig/basic/basic_2018_spring_eh.pdf}
+    \input{./src/fig/tikz/basic_2018_spring_eh.tex}
   \end{figure}
   極座標変換$x = r\cos\grt,\,y = r\sin\grt$を考えると、$x^2+(y-1)^2\leq 1$は$r\leq 2\sin\grt$であり、
   \begin{gather}
@@ -140,7 +140,7 @@
       0 & 0 & 5\gra
     }
   \end{gather}
-  \begin{enumerate}[label=(\alph*), ref=(\alph*), itemsep=0pt]
+  \begin{enumerate}[label=(\alph*), ref=(\alph*)]
     \item 行列$\bA$の対角化行列$\bP$と対角化後の行列$\bB$を求めなさい。
     \item $\bA^n$と$\bB^n$の関係を示しなさい。
     \item \label{item:2018s-l-1-c}行列$\bB$が逆行列を持つ条件を答え、逆行列$\bB^{-1}$を求めなさい。

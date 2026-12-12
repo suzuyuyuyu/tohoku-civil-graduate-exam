@@ -2,6 +2,7 @@
 % パッケージのインポート
 
 \usepackage{graphicx} % 図の挿入(includegraphics)
+\usepackage{examfig} % TikZ の図の共通設定（sty/examfig.sty）
 \usepackage{wrapfig}
 \usepackage{booktabs,multirow,tabularx}
 \usepackage{float} % [H]で厳密に位置を固定
@@ -41,8 +42,11 @@
 }
 
 \usepackage{enumitem} % enumerate
+% 式が並んでも詰まって見えないように、項目の間と行の間を少し空ける
+\setlength{\lineskiplimit}{3pt}
+\setlength{\lineskip}{3pt}
 \setlist[enumerate,itemize]{
-  itemsep=0pt,
+  itemsep=.4\baselineskip,
   itemindent=4em,
   leftmargin=.5em,
   listparindent=1em,

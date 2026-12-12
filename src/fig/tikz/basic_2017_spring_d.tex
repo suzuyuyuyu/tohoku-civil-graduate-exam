@@ -1,0 +1,13 @@
+% 2017春 微分積分 積分領域 D
+\begin{tikzpicture}
+  \begin{axis}[exam axis, xmin=-0.3, xmax=2.6, ymin=-0.3, ymax=5]
+    \addplot[name path=f, draw=none, domain=1:2] {x^2};
+    \path[name path=xa] (1,0) -- (2,0);
+    \addplot[region] fill between[of=f and xa];
+    \addplot[curve, domain=0:2.2] {x^2} node[pos=1, right] {$y = x^2$};
+    \draw[aux] (1,0) node[below] {$1$} -- (1,1) -- (0,1) node[left] {$1$};
+    \draw[aux] (2,0) node[below] {$2$} -- (2,4) -- (0,4) node[left] {$4$};
+    \node at (1.55,1.1) {$D$};
+    \origin
+  \end{axis}
+\end{tikzpicture}

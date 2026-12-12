@@ -1,0 +1,19 @@
+% 2015秋 微分積分 I(a) = e^a - (\pi/2) a の概形
+\begin{tikzpicture}
+  \begin{axis}[exam axis, xlabel={$a$}, ylabel={$I$},
+      xmin=-2, xmax=2, ymin=-2, ymax=4]
+    % 漸近線 I = -(\pi/2) a
+    \draw[aux] (-2,pi) -- (1.27,-2) node[right] {$I = -\frac{\pi}{2}a$};
+    \addplot[curve, domain=-2:1.62] {exp(x) - pi/2*x}
+      node[pos=1, above] {$I = e^{a} - \frac{\pi}{2}a$};
+    \node[dot] at (0,1) {};
+    \node[left] at (0,1) {$1$};
+    % 極小点 (\log(\pi/2), (\pi/2)(1 - \log(\pi/2)))
+    \draw[aux] (0.4516,0) node[below right, xshift=-4pt] {$\log\frac{\pi}{2}$} -- (0.4516,0.8614);
+    \node[dot] (m) at (0.4516,0.8614) {};
+    \node[right, font=\footnotesize] at (0.85,1.9)
+      (lab) {$\frac{\pi}{2}\bigl(1 - \log\frac{\pi}{2}\bigr)$};
+    \draw[line width=.4pt] (m) -- (lab.west);
+    \origin
+  \end{axis}
+\end{tikzpicture}
