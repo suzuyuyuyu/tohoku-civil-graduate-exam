@@ -6,27 +6,27 @@
 <meta name="color-scheme" content="light dark">
 <title>東北大学土木系院試</title>
 <style>
-  /* 地は Radix Colors の slate。選択と強調は #0612c2 とその混色 */
+  /* 地は Radix Colors の slate。選択と強調は東北大学のカラー #3e1485（PDF の目次・問題の枠と同じ）とその混色 */
   :root {
     color-scheme: light dark;
     --bg: #fcfcfd; --bar: #f9f9fb; --panel: #f0f0f3; --hover: #e8e8ec; --line: #d9d9e0;
     --text: #1c2024; --sub: #60646c;
-    --blue: #0612c2;
-    --accent: var(--blue); --accent-text: var(--blue);
-    --accent-bg: color-mix(in oklab, var(--blue) 8%, var(--bg));
-    --accent-line: color-mix(in oklab, var(--blue) 35%, var(--bg));
-    --focus: color-mix(in oklab, var(--blue) 60%, white);
+    --tohoku: #3e1485;
+    --accent: var(--tohoku); --accent-text: var(--tohoku);
+    --accent-bg: color-mix(in oklab, var(--tohoku) 8%, var(--bg));
+    --accent-line: color-mix(in oklab, var(--tohoku) 35%, var(--bg));
+    --focus: color-mix(in oklab, var(--tohoku) 60%, white);
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #111113; --bar: #18191b; --panel: #212225; --hover: #272a2d; --line: #363a3f;
       --text: #edeef0; --sub: #b0b4ba;
-      /* 暗い地では #0612c2 のままだと沈むので、白を混ぜて明るくする */
-      --accent: color-mix(in oklab, var(--blue) 50%, white);
-      --accent-text: color-mix(in oklab, var(--blue) 40%, white);
-      --accent-bg: color-mix(in oklab, var(--blue) 30%, var(--bg));
-      --accent-line: color-mix(in oklab, var(--blue) 70%, var(--bg));
-      --focus: color-mix(in oklab, var(--blue) 50%, white);
+      /* 暗い地では #3e1485 のままだと沈むので、白を混ぜて明るくする */
+      --accent: color-mix(in oklab, var(--tohoku) 50%, white);
+      --accent-text: color-mix(in oklab, var(--tohoku) 40%, white);
+      --accent-bg: color-mix(in oklab, var(--tohoku) 30%, var(--bg));
+      --accent-line: color-mix(in oklab, var(--tohoku) 70%, var(--bg));
+      --focus: color-mix(in oklab, var(--tohoku) 50%, white);
     }
   }
   * { box-sizing: border-box; }
@@ -192,7 +192,7 @@
 
     <div class="note">
       <p>解答の使用は <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> に従ってください。試験問題の著作権は作成した先生方にあります。</p>
-      <p><a href="https://github.com/suzuyuyuyu/tohoku-civil-graduate-exam">ソース</a>　<a href="https://github.com/suzuyuyuyu/tohoku-civil-graduate-exam/releases">過去の版</a></p>
+      <p><a href="https://github.com/suzuyuyuyu/tohoku-civil-graduate-exam">GitHub</a> | <a href="https://github.com/suzuyuyuyu/tohoku-civil-graduate-exam/releases">Previous releases</a></p>
     </div>
   </aside>
 
