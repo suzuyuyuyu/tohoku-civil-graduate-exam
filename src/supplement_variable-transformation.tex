@@ -11,7 +11,7 @@
     }
   \end{gather}
 \end{remark}
-$J$をヤコビアン（Jacobian）という。
+$J$をJacobian という。
 $J$は負になることもあるので、積分では絶対値$|J|$をとる。
 3重積分でも同様に、$3\tm 3$の行列式$J = \pd(x,y,z)/\pd(u,v,w)$を用いる。
 
@@ -23,12 +23,12 @@ $J$は負になることもあるので、積分では絶対値$|J|$をとる。
 たとえば1次変換$u = ax + by,\,v = cx + dy$では$\pd(u,v)/\pd(x,y) = ad - bc$であるので、
 \dm{|J| = \frac{1}{|ad - bc|}}である。
 
-よく使う座標変換とそのヤコビアンは次のとおりである。
+よく使う座標変換とそのJacobian は次のとおりである。
 \begin{table}[H]
   \centering
   \begin{tabular}{lll}
     \toprule
-    座標系 & 変換 & ヤコビアン \\
+    座標系 & 変換 & Jacobian  \\
     \midrule
     極座標 & $x = r\cos\grt,\ y = r\sin\grt$ & $J = r$ \\
     円柱座標 & $x = r\cos\grt,\ y = r\sin\grt,\ z = z$ & $J = r$ \\
@@ -38,7 +38,7 @@ $J$は負になることもあるので、積分では絶対値$|J|$をとる。
 \end{table}
 積分範囲は、極座標と円柱座標では$r\geq 0,\,0\leq\grt < 2\pi$、
 球座標では$r\geq 0,\,0\leq\grt\leq\pi,\,0\leq\grp < 2\pi$である。
-極座標のヤコビアンは
+極座標のJacobian は
 \begin{gather}
   J = \det\bmat{
     \cos\grt & -r\sin\grt \\

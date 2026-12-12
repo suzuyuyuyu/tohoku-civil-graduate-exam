@@ -26,7 +26,7 @@
     g^{(k)}(x) = \cos\Bigl(x + \frac{k\pi}{2}\Bigr)
   \end{gather}
   である。
-  ライプニッツの公式において$f^{(n-k)}\neq 0$となるのは$k = n-2,\,n-1,\,n$のみであり、$f(0) = 0$であるので
+  Leibniz の公式において$f^{(n-k)}\neq 0$となるのは$k = n-2,\,n-1,\,n$のみであり、$f(0) = 0$であるので
   \begin{align}
     \frac{d^n}{dx^n}\bigl\{(x^2+x)\cos x\bigr\}\bigg|_{x=0}
     &= \binom{n}{n-2}f''(0)g^{(n-2)}(0) + \binom{n}{n-1}f'(0)g^{(n-1)}(0) + f(0)g^{(n)}(0) \\
@@ -179,7 +179,7 @@
       W = \Dset{s\pmat{1 \\ 1 \\ 0 \\ 0} + t\pmat{-1 \\ 0 \\ 0 \\ 1}\relmiddle s,\,t\in\bbR}
     \end{gather}
     と表せる。
-    \dm{\bv_1 = \{1,\,1,\,0,\,0\}^{\top},\,\bv_2 = \{-1,\,0,\,0,\,1\}^{\top}}としてグラム・シュミットの直交化を行うと
+    \dm{\bv_1 = \{1,\,1,\,0,\,0\}^{\top},\,\bv_2 = \{-1,\,0,\,0,\,1\}^{\top}}としてGram--Schmidt の直交化を行うと
     \begin{gather}
       \bu_1 = \frac{\bv_1}{\|\bv_1\|} = \frac{1}{\sqrt{2}}\pmat{1 \\ 1 \\ 0 \\ 0} \\
       \bv_2 - \ip{\bv_2,\bu_1}\bu_1 = \pmat{-1 \\ 0 \\ 0 \\ 1} + \frac{1}{2}\pmat{1 \\ 1 \\ 0 \\ 0} = \frac{1}{2}\pmat{-1 \\ 1 \\ 0 \\ 2},\quad
